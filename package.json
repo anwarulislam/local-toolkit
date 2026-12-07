@@ -12,7 +12,7 @@
     "lint": "bun --bun oxlint --deny-warnings src scripts tests",
     "format": "bun --bun prettier --write .",
     "format:check": "bun --bun prettier --check .",
-    "typecheck": "bun --bun tsc --noEmit",
+    "typecheck": "bun --bun next typegen && bun --bun tsc --noEmit",
     "check": "bun test && bun run lint && bun run format:check && bun run typecheck",
     "tool": "bun scripts/tool.ts",
     "test:browser": "bun scripts/smoke.ts",

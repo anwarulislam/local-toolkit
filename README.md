@@ -26,6 +26,8 @@ Visit [localhost on port 3000](http://localhost:3000). No database, account, API
 | `bun run build`        | Generate the production site in `out/`               |
 | `bun run preview`      | Serve the built site locally                         |
 
+The [CI workflow](.github/workflows/check.yml) runs installation, checks, static export and Chromium smoke tests on Linux, macOS and Windows when GitHub Actions is enabled.
+
 Use Bun for dependency installation, package scripts and tests on all platforms. Keep `bun.lock` in Git and use `bun add` or `bun add -d` to update it. Prettier is the formatter. Biome is the fallback if Prettier becomes unavailable.
 
 ## Deploy

@@ -1,3 +1,5 @@
+Use descriptive Git branch names without a Codex prefix. Use Bun for project commands and commit each integration separately.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

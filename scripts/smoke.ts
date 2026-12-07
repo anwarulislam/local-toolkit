@@ -1,3 +1,5 @@
+import { liveIds } from "../src/core/manifest"
+import { collections } from "../src/catalog"
 import { chromium } from "playwright-core"
 import assert from "node:assert/strict"
 import { startPreview } from "./preview"
@@ -7,7 +9,29 @@ const browser = await chromium.launch({
   headless: true,
 })
 try {
+  const routes = [
+    "/",
+    ...liveIds.map((id) => "/tools/" + id + "/"),
+    ...collections.map((c) => "/" + c.id + "/"),
+    "/settings/",
+    "/favorites/",
+    "/recent/",
+    "/privacy/",
+    "/sdk/index.js",
+  ]
+  for (const path of routes) {
+    const response = await fetch(new URL(path, server.url), { method: "HEAD" })
+    assert.equal(response.status, 200, path)
+  }
   const page = await browser.newPage()
+  const external: string[] = []
+  await page.context().route(/^https?:/, (route) => {
+    const url = new URL(route.request().url())
+    if (url.origin === server.url.origin) return route.continue()
+    external.push(url.host)
+    return route.abort()
+  })
+
   const failures: string[] = []
   page.on("pageerror", (e) => failures.push(e.message))
   await page.goto(new URL("/tools/json-formatter/", server.url).href)
@@ -114,13 +138,11 @@ try {
     ),
   )
 
-  await page
-    .getByLabel("Choose local files")
-    .setInputFiles({
-      name: "roundtrip.json",
-      mimeType: "application/json",
-      buffer: Buffer.from('{"handoff":true}'),
-    })
+  await page.getByLabel("Choose local files").setInputFiles({
+    name: "roundtrip.json",
+    mimeType: "application/json",
+    buffer: Buffer.from('{"handoff":true}'),
+  })
   await page.getByRole("button", { name: "Open tool", exact: true }).click()
   await page.waitForURL("**/tools/json-formatter/")
   await page.waitForFunction(() =>
@@ -137,8 +159,13 @@ try {
   await page.waitForFunction(
     () => document.querySelector("audio")?.duration === 1,
   )
+  assert.deepEqual(external, [])
   assert.deepEqual(failures, [])
-  console.info("Browser smoke checks passed")
+  console.info(
+    "Browser smoke checks passed for " +
+      routes.length +
+      " exported routes and assets",
+  )
 } finally {
   await browser.close()
   server.stop(true)
