@@ -161,6 +161,134 @@ try {
   await page.waitForFunction(
     () => document.querySelector("audio")?.duration === 1,
   )
+  // Open the uploader from outside the dashboard. The file is handed to Studio once.
+  await page.setViewportSize({ width: 1360, height: 900 })
+  await page.goto(new URL("/settings/", server.url).href)
+  assert.match(await page.title(), /Local Toolkit/)
+  await page.keyboard.press("Control+o")
+  const uploader = page.getByRole("dialog", { name: "Open files" })
+  await uploader.getByLabel("Choose local files").setInputFiles({
+    name: "Screenshot.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(fixture, "base64"),
+  })
+  await uploader
+    .getByRole("button", { name: "Screenshot Studio", exact: true })
+    .click()
+  await page.waitForURL("**/tools/screenshot-studio/")
+  const inspector = page.getByRole("complementary", {
+    name: "Screenshot Studio options",
+  })
+  await inspector.waitFor()
+  const rendered = page.getByAltText("Screenshot preview")
+  await rendered.waitFor()
+  assert.ok(
+    (await inspector.boundingBox())!.x > (await rendered.boundingBox())!.x,
+  )
+  await inspector
+    .getByLabel("Window frame", { exact: true })
+    .selectOption("None")
+  await inspector
+    .getByLabel("Canvas aspect", { exact: true })
+    .selectOption("1:1")
+  await inspector.getByLabel("Padding (%)", { exact: true }).fill("10")
+  await inspector
+    .getByLabel("Background style", { exact: true })
+    .selectOption("Solid")
+  await inspector.getByLabel("Start color", { exact: true }).fill("#db3322")
+  await page.waitForFunction(() => {
+    const img = document.querySelector<HTMLImageElement>("img.studio-preview")
+    return img?.naturalWidth === 176 && img.naturalHeight === 176
+  })
+  const downloadShot = page.waitForEvent("download")
+  await page.getByRole("button", { name: "Export screenshot" }).click()
+  const exported = await downloadShot
+  assert.equal(exported.suggestedFilename(), "screenshot.png")
+  const bytes = await Bun.file((await exported.path())!).arrayBuffer()
+  assert.equal(new DataView(bytes).getUint32(16), 176)
+  assert.equal(new DataView(bytes).getUint32(20), 176)
+  const pixels = await page.evaluate(async (b) => {
+    const img = await createImageBitmap(
+      new Blob([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))]),
+    )
+    const ctx = new OffscreenCanvas(img.width, img.height).getContext("2d")!
+    ctx.drawImage(img, 0, 0)
+    img.close()
+    return [
+      [0, 0],
+      [88, 88],
+    ].map(([x, y]) => Array.from(ctx.getImageData(x, y, 1, 1).data))
+  }, Buffer.from(bytes).toString("base64"))
+  assert.deepEqual(pixels, [
+    [219, 51, 34, 255],
+    [68, 119, 34, 255],
+  ])
+  await page.getByRole("button", { name: "Undo", exact: true }).click()
+  assert.notEqual(
+    await inspector.getByLabel("Start color", { exact: true }).inputValue(),
+    "#db3322",
+  )
+  await page.getByRole("button", { name: "Redo", exact: true }).click()
+  assert.equal(
+    await inspector.getByLabel("Start color", { exact: true }).inputValue(),
+    "#db3322",
+  )
+  await page.getByRole("button", { name: "New screenshot" }).click()
+  await page.getByText("Drop an image here", { exact: true }).waitFor()
+  assert.equal(await inspector.count(), 0)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByLabel("Open a local file").setInputFiles({
+    name: "mobile.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(fixture, "base64"),
+  })
+  const sheet = page.getByRole("dialog", { name: "Screenshot Studio options" })
+  await sheet.waitFor()
+  await sheet.getByLabel("Window frame", { exact: true }).selectOption("Phone")
+  await sheet.getByRole("button", { name: "Back to workspace" }).click()
+  await rendered.waitFor()
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  )
+  await page.getByRole("button", { name: "Open files", exact: true }).click()
+  await uploader.getByLabel("Choose local files").setInputFiles({
+    name: "replacement.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(fixture, "base64"),
+  })
+  await uploader
+    .getByRole("button", { name: "Screenshot Studio", exact: true })
+    .click()
+  await sheet.waitFor()
+  await sheet.getByRole("button", { name: "Back to workspace" }).click()
+  await page.getByText("replacement.png", { exact: true }).waitFor()
+  // A document-level drop from a collection page accepts opaque files.
+  await page.goto(new URL("/files/", server.url).href)
+  await page.evaluate(() => {
+    const transfer = new DataTransfer()
+    transfer.items.add(
+      new File([new Uint8Array([15, 32, 75, 200])], "misc.unrecognized"),
+    )
+    window.dispatchEvent(
+      new DragEvent("drop", {
+        dataTransfer: transfer,
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+  })
+  await uploader
+    .getByRole("button", { name: "File Inspector", exact: true })
+    .click()
+  await page.waitForURL("**/tools/file-inspector/")
+  await page.getByRole("button", { name: "Run tool" }).click()
+  assert.equal(
+    JSON.parse(await page.getByTestId("result").innerText()).name,
+    "misc.unrecognized",
+  )
+
   assert.deepEqual(external, [])
   assert.deepEqual(failures, [])
   console.info(

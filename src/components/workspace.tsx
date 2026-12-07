@@ -27,6 +27,11 @@ function useUrl(blob?: Blob) {
 }
 export function Workspace({ id }: { id: string }) {
   const spec = describeTool(id)
+  const studio = id === "screenshot-studio",
+    defaults = () =>
+      Object.fromEntries(spec.fields.map((f) => [f.key, f.initial])) as Options
+  const [past, setPast] = useState<Options[]>([]),
+    [future, setFuture] = useState<Options[]>([])
   const isFile = spec.input === "file" || spec.input === "files"
   const [inspector, setInspector] = useState(!isFile),
     [text, setText] = useState(""),
@@ -55,16 +60,20 @@ export function Workspace({ id }: { id: string }) {
   const outputUrl = useUrl(
     result?.value instanceof Blob ? result.value : undefined,
   )
-  function reset() {
+  function reset(keepPreview = false) {
     worker.current?.terminate()
     worker.current = null
-    setBusy(false)
-    setResult(null)
+    setBusy(keepPreview)
+    if (!keepPreview) setResult(null)
     setError("")
     setNotice("")
   }
   function change(k: string, v: Option) {
-    reset()
+    reset(studio)
+    if (studio) {
+      setPast((p) => [...p.slice(-39), options])
+      setFuture([])
+    }
     setOptions({ ...options, [k]: v })
   }
   async function load(f?: File) {
@@ -72,6 +81,11 @@ export function Workspace({ id }: { id: string }) {
     reset()
     const ticket = ++fileRead.current
     if (spec.input === "file") {
+      if (studio) {
+        setOptions(defaults())
+        setPast([])
+        setFuture([])
+      }
       setFile(f)
       setInspector(true)
       return
@@ -111,7 +125,7 @@ export function Workspace({ id }: { id: string }) {
     })
   }
   function run() {
-    reset()
+    reset(studio)
     const input =
       spec.input === "files" ? files : spec.input === "file" ? file : text
     if (input === null) return
@@ -142,6 +156,24 @@ export function Workspace({ id }: { id: string }) {
     } catch (e) {
       reset()
       setError(String(e))
+    }
+  }
+  useEffect(() => {
+    if (!studio || !file) return
+    const timer = setTimeout(run, 140)
+    return () => clearTimeout(timer)
+  }, [studio, file, options])
+  function travel(back: boolean) {
+    const source = back ? past : future
+    if (!source.length) return
+    reset(true)
+    setOptions(source.at(-1)!)
+    if (back) {
+      setPast(source.slice(0, -1))
+      setFuture((v) => [...v, options])
+    } else {
+      setFuture(source.slice(0, -1))
+      setPast((v) => [...v, options])
     }
   }
   function download() {
@@ -311,17 +343,52 @@ export function Workspace({ id }: { id: string }) {
           )}
           {spec.note && <p className="hint">{spec.note}</p>}
           <div className="toolbar">
-            <Button
-              disabled={
-                busy ||
-                (spec.input === "file" && !file) ||
-                (spec.input === "files" && !files.length)
-              }
-              onClick={run}
-            >
-              Run tool
-            </Button>
-            {busy && (
+            {studio && file && (
+              <>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={!past.length}
+                  onClick={() => travel(true)}
+                >
+                  Undo
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={!future.length}
+                  onClick={() => travel(false)}
+                >
+                  Redo
+                </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => {
+                    reset()
+                    setFile(null)
+                    setInspector(false)
+                    setPast([])
+                    setFuture([])
+                  }}
+                >
+                  New screenshot
+                </Button>
+              </>
+            )}
+            {!studio && (
+              <Button
+                disabled={
+                  busy ||
+                  (spec.input === "file" && !file) ||
+                  (spec.input === "files" && !files.length)
+                }
+                onClick={run}
+              >
+                Run tool
+              </Button>
+            )}
+            {busy && !studio && (
               <Button
                 variant="outline"
                 onClick={() => {
@@ -337,7 +404,7 @@ export function Workspace({ id }: { id: string }) {
         {(!isFile || hasFile) && (
           <section className="panel output">
             <div className="panel-title">
-              <h2>Result</h2>
+              <h2>{studio ? "Screenshot preview" : "Result"}</h2>
               <Badge variant="secondary" aria-live="polite">
                 {busy ? "Processing" : result ? "Ready" : "Waiting"}
               </Badge>
@@ -374,8 +441,8 @@ export function Workspace({ id }: { id: string }) {
                     <Compare source={sourceUrl} output={outputUrl} />
                   ) : (
                     <img
-                      className="result-image"
-                      alt="Processed result"
+                      className={studio ? "studio-preview" : "result-image"}
+                      alt={studio ? "Screenshot preview" : "Processed result"}
                       src={outputUrl}
                     />
                   )
@@ -391,8 +458,12 @@ export function Workspace({ id }: { id: string }) {
                   </dl>
                 )}
                 <div className="toolbar">
-                  <Button variant="outline" onClick={download}>
-                    Download
+                  <Button
+                    variant={studio ? "default" : "outline"}
+                    disabled={busy || !!error}
+                    onClick={download}
+                  >
+                    {studio ? "Export screenshot" : "Download"}
                   </Button>
                   {typeof result.value === "string" && (
                     <Button

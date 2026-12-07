@@ -1,4 +1,5 @@
 "use client"
+import { Slider } from "./ui/slider"
 import { useEffect, useId, useState } from "react"
 import { PanelRightClose, Settings2 } from "lucide-react"
 import {
@@ -13,6 +14,9 @@ import {
   Sheet,
   SheetContent,
   SheetHeader,
+  SheetClose,
+  SheetFooter,
+  SheetTrigger,
   SheetTitle,
   SheetDescription,
 } from "./ui/sheet"
@@ -32,7 +36,9 @@ function Control({
   f,
   value,
   change,
+  slider = false,
 }: {
+  slider?: boolean
   f: Definition
   value: Option
   change: (key: string, v: Option) => void
@@ -59,28 +65,40 @@ function Control({
           onCheckedChange={(v) => change(f.key, v === true)}
         />
       ) : (
-        <Input
-          id={id}
-          type={
-            f.type === "number"
-              ? "number"
-              : f.key.endsWith("Color")
-                ? "color"
-                : "text"
-          }
-          {...(f.type === "number"
-            ? { min: f.min, max: f.max, step: f.step }
-            : {})}
-          value={String(value)}
-          onChange={(e) =>
-            change(
-              f.key,
-              f.type === "number" && e.target.value !== ""
-                ? e.target.valueAsNumber
-                : e.target.value,
-            )
-          }
-        />
+        <>
+          {slider && f.type === "number" && (
+            <Slider
+              thumbLabel={f.label + " slider"}
+              value={[typeof value === "number" ? value : f.initial]}
+              min={f.min}
+              max={f.max}
+              step={f.step}
+              onValueChange={(v) => change(f.key, Array.isArray(v) ? v[0] : v)}
+            />
+          )}
+          <Input
+            id={id}
+            type={
+              f.type === "number"
+                ? "number"
+                : f.key.endsWith("Color")
+                  ? "color"
+                  : "text"
+            }
+            {...(f.type === "number"
+              ? { min: f.min, max: f.max, step: f.step }
+              : {})}
+            value={String(value)}
+            onChange={(e) =>
+              change(
+                f.key,
+                f.type === "number" && e.target.value !== ""
+                  ? e.target.valueAsNumber
+                  : e.target.value,
+              )
+            }
+          />
+        </>
       )}
     </Field>
   )
@@ -111,16 +129,37 @@ export function Inspector({
   const fields = spec.sections ?? [
     { title: "Parameters", keys: spec.fields.map((f) => f.key) },
   ]
+  function visible(key: string) {
+    if (spec.id !== "screenshot-studio") return true
+    if (key === "palette" || key === "angle")
+      return options.background === "Gradient"
+    if (key === "startColor")
+      return (
+        options.background === "Solid" ||
+        (options.background === "Gradient" && options.palette === "Custom")
+      )
+    if (key === "endColor")
+      return options.background === "Gradient" && options.palette === "Custom"
+    if (key === "theme") return options.frame !== "None"
+    if (key === "position" || key === "captionColor") return !!options.caption
+    return true
+  }
   const controls = (
     <FieldGroup>
       {fields.map((section) => (
         <FieldSet key={section.title}>
           <FieldLegend>{section.title}</FieldLegend>
-          {section.keys.map((key) => {
+          {section.keys.filter(visible).map((key) => {
             const f = spec.fields.find((f) => f.key === key)
             return (
               f && (
-                <Control key={key} f={f} value={options[key]} change={change} />
+                <Control
+                  slider={spec.id === "screenshot-studio"}
+                  key={key}
+                  f={f}
+                  value={options[key]}
+                  change={change}
+                />
               )
             )
           })}
@@ -141,8 +180,8 @@ export function Inspector({
   if (mobile)
     return (
       <div className="inspector-toggle">
-        {trigger}
         <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger render={trigger} />
           <SheetContent side="right" className="max-h-dvh overflow-y-auto">
             <SheetHeader>
               <SheetTitle>{name} options</SheetTitle>
@@ -150,7 +189,10 @@ export function Inspector({
                 Adjust settings for this tool.
               </SheetDescription>
             </SheetHeader>
-            <div className="px-4 pb-6">{controls}</div>
+            <div className="px-4">{controls}</div>
+            <SheetFooter>
+              <SheetClose render={<Button />}>Back to workspace</SheetClose>
+            </SheetFooter>
           </SheetContent>
         </Sheet>
       </div>

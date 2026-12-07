@@ -670,3 +670,9 @@ footer {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.studio-preview {
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  display: block;
+}
