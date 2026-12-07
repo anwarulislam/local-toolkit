@@ -35,6 +35,7 @@
 .app-sidebar .mast-actions {
   padding: 12px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
 }
 .app-sidebar .mast-actions > button {
@@ -1335,17 +1336,19 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   white-space: nowrap;
   transition: opacity 160ms;
 }
-.rail-small .app-sidebar .app-links > .nav-category,
-.rail-small .app-sidebar .app-links a {
-  justify-content: flex-start;
+.rail-small .app-sidebar :is(.nav-category, .app-links > a),
+.rail-small .app-sidebar .mast-actions > button {
+  justify-self: center;
+  justify-content: center;
+  margin-inline: auto;
+  padding-inline: 0;
+  gap: 0;
+  width: 36px;
+  height: 36px;
 }
-.rail-small .app-sidebar .brand span,
 .rail-small .app-sidebar .app-links .nav-caption,
-.rail-small .app-sidebar .mast-actions .search-caption,
 .rail-small .app-sidebar .app-links > a > span {
-  display: inline;
-  opacity: 0;
-  pointer-events: none;
+  display: none;
 }
 .rail-small .brand-mark {
   width: 0;
@@ -1565,13 +1568,13 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
     transition: opacity 160ms;
   }
   .rail-small .app-sidebar .brand-row {
-    justify-content: space-between;
+    justify-content: center;
+  }
+  .rail-small .app-sidebar .brand-row > button {
+    margin-left: 0;
   }
   .rail-small .app-sidebar .brand {
-    position: static;
-    visibility: visible;
-    width: auto;
-    pointer-events: none;
+    display: none;
   }
   .rail-small .app-sidebar .brand-mark {
     width: 32px;
@@ -1582,7 +1585,11 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   }
   .rail-small .app-sidebar .rail-label {
     display: block;
-    opacity: 0;
+    height: 1px;
+    margin: 8px 4px;
+    background: var(--border);
+    overflow: hidden;
+    font-size: 0;
   }
 }
 .category-flyout [cmdk-input]:focus-visible,

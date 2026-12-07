@@ -79,6 +79,34 @@ export async function checkNavigation(browser: Browser, base: URL) {
     })
     assert.ok(widths.some((w) => w > 65 && w < 247))
     assert.equal(Math.round(widths.at(-1)!), 64)
+    const compactSearch = rail.getByRole("button", {
+      name: "Search tools",
+      exact: true,
+    })
+    for (const control of [
+      compactSearch,
+      rail.getByRole("link", { name: "Home", exact: true }),
+      rail.getByRole("button", { name: "Images tools", exact: true }),
+      rail.getByRole("button", { name: "Expand navigation" }),
+    ]) {
+      const [bounds, box, icon] = await Promise.all([
+        rail.boundingBox(),
+        control.boundingBox(),
+        control.locator("svg").first().boundingBox(),
+      ])
+      assert.ok(bounds && box && icon)
+      assert.ok(
+        box.x >= bounds.x && box.x + box.width <= bounds.x + bounds.width,
+        "compact control must fit inside the rail",
+      )
+      assert.ok(
+        Math.abs(icon.x + icon.width / 2 - (bounds.x + bounds.width / 2)) <= 1,
+        "compact icons must share one center line",
+      )
+    }
+    await compactSearch.click()
+    await p.getByRole("dialog", { name: "Search Local Toolkit" }).waitFor()
+    await p.keyboard.press("Escape")
     await p.reload()
     await p.getByRole("button", { name: "Expand navigation" }).waitFor()
     await p.emulateMedia({ reducedMotion: "reduce" })

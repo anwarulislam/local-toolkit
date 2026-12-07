@@ -42,14 +42,20 @@ export function ShellActions() {
     <div className="mast-actions">
       <Button
         variant="outline"
+        size={l.collapsed ? "icon" : "default"}
+        title="Search tools"
         aria-label="Search tools"
         onClick={() => {
           setOpen(true)
         }}
       >
         <Search data-icon="inline-start" />
-        <span className="search-caption">Search tools</span>
-        <Shortcut letter="K" />
+        {!l.collapsed && (
+          <>
+            <span className="search-caption">Search tools</span>
+            <Shortcut letter="K" />
+          </>
+        )}
       </Button>
       <Link href="/settings/" aria-label="Settings">
         <Settings size={19} />
