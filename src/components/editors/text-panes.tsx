@@ -14,6 +14,7 @@ export function TextPanes({
   change,
   children,
   sourceActions,
+  hideResultText,
   resultActions,
 }: {
   id: string
@@ -23,6 +24,7 @@ export function TextPanes({
   result: string
   change: (s: string) => void
   children?: React.ReactNode
+  hideResultText?: boolean
   sourceActions?: React.ReactNode
   resultActions?: React.ReactNode
 }) {
@@ -112,12 +114,14 @@ export function TextPanes({
               {copied ? <Check /> : <Copy />}
             </Button>
           </div>
-          <Textarea
-            aria-label={resultLabel}
-            value={result}
-            readOnly
-            spellCheck={false}
-          />
+          {!hideResultText && (
+            <Textarea
+              aria-label={resultLabel}
+              value={result}
+              readOnly
+              spellCheck={false}
+            />
+          )}
           {children}
         </section>
       </div>

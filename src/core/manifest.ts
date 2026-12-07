@@ -1,3 +1,4 @@
+import { markdownSpecs } from "./engines/markdown-specs"
 import { sourceFormatSpecs } from "./engines/source-format-specs"
 import { measureSpecs } from "./engines/measure-specs"
 import { backgroundSpecs } from "./engines/background-specs"
@@ -47,6 +48,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  markdown: markdownSpecs,
   "source-format": sourceFormatSpecs,
   measure: measureSpecs,
   background: backgroundSpecs,

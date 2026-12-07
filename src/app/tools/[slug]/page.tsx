@@ -1,3 +1,5 @@
+import { MarkdownAuthor } from "@/components/editors/markdown-author"
+import { MarkdownToolsPage } from "@/components/editors/markdown-tools-page"
 import { SqlPage, FormatPage } from "@/components/editors/format-page"
 import { MeasurePage } from "@/components/design/measure-page"
 import { ScalePage } from "@/components/design/scale-page"
@@ -63,6 +65,12 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "markdown")
+    return ["markdown-preview", "markdown-editor"].includes(slug) ? (
+      <MarkdownAuthor key={slug} id={slug} />
+    ) : (
+      <MarkdownToolsPage key={slug} id={slug} />
+    )
   if (group === "source-format")
     return slug.startsWith("sql-") ? (
       <SqlPage key={slug} id={slug} />

@@ -47,6 +47,7 @@ export async function runTool(
   return (await engines[group]())(input, opts, id, context)
 }
 const engines: Record<Group, () => Promise<Engine>> = {
+  markdown: async () => (await import("./engines/markdown")).runMarkdown,
   "source-format": async () =>
     (await import("./engines/source-format")).runSourceFormat,
   measure: async () => (await import("./engines/measure")).runMeasure,

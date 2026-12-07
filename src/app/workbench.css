@@ -3509,3 +3509,13 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   border: 2px solid var(--primary);
   border-radius: var(--radius);
 }
+.editor-panes.md-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.md-author iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 55vh;
+  background: white;
+  border: 0;
+}
