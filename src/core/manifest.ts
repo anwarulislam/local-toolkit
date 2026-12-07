@@ -1,3 +1,4 @@
+import { sqlBuildSpecs } from "./engines/sql-build-specs"
 import { regexSpecs } from "./engines/regex-specs"
 import { cleanSpecs } from "./engines/clean-specs"
 import { markdownSpecs } from "./engines/markdown-specs"
@@ -50,6 +51,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  "sql-build": sqlBuildSpecs,
   regex: regexSpecs,
   clean: cleanSpecs,
   markdown: markdownSpecs,
