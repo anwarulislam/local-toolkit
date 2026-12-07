@@ -82,6 +82,7 @@ const engines: Record<Group, () => Promise<Engine>> = {
   "data-grid": async () => (await import("./engines/data-grid")).runGrid,
   diagnostics: async () =>
     (await import("./engines/diagnostics")).runDiagnostic,
+  playground: async () => (await import("./engines/playground")).runPlay,
   regex: async () => (await import("./engines/regex")).runRegex,
   clean: async () => (await import("./engines/clean")).runClean,
   markdown: async () => (await import("./engines/markdown")).runMarkdown,
