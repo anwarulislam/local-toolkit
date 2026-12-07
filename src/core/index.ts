@@ -72,6 +72,7 @@ const engines: Record<Group, () => Promise<Engine>> = {
   token: async () => (await import("./engines/token")).runToken,
   privacy: async () => (await import("./engines/privacy")).runPrivacy,
   keygen: async () => (await import("./engines/keygen")).runKeygen,
+  network: async () => (await import("./engines/network")).runNet,
   regex: async () => (await import("./engines/regex")).runRegex,
   clean: async () => (await import("./engines/clean")).runClean,
   markdown: async () => (await import("./engines/markdown")).runMarkdown,
