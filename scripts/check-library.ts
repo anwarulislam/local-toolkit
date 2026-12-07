@@ -82,6 +82,35 @@ export async function checkLibrary(browser: Browser, url: URL) {
       JSON.parse(await p.getByTestId("result").innerText()).name,
       "saved.txt",
     )
+    // Disabling copies must purge IndexedDB while retaining the history row.
+    await p.waitForFunction(() =>
+      JSON.parse(localStorage.getItem("local-toolkit:library:v1")!).files.some(
+        (f: { saved: boolean }) => f.saved,
+      ),
+    )
+    await goto("/settings/")
+    await p
+      .getByRole("checkbox", { name: "Keep copies of recent files" })
+      .uncheck()
+    await p.waitForFunction(
+      async () =>
+        await new Promise<boolean>((resolve, reject) => {
+          const open = indexedDB.open("local-toolkit-recent")
+          open.onerror = () => reject(open.error)
+          open.onsuccess = () => {
+            const db = open.result,
+              req = db.transaction("copies").objectStore("copies").count()
+            req.onsuccess = () => {
+              db.close()
+              resolve(req.result === 0)
+            }
+            req.onerror = () => {
+              db.close()
+              reject(req.error)
+            }
+          }
+        }),
+    )
     await goto("/recent/")
     await p
       .getByRole("button", { name: "Remove saved.txt from recent files" })

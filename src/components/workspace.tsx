@@ -167,7 +167,17 @@ export function Workspace({ id }: { id: string }) {
     const consume = () => {
       loadFiles(pageHandoff.take(id))
       const hint = consumeReopenHint(id)
-      if (hint) setReopen(hint)
+      if (hint) {
+        // A metadata-only reopen must never leave another file on the canvas.
+        fileRead.current++
+        reset()
+        setFile(null)
+        setFiles([])
+        setText("")
+        setSourceSize(null)
+        setInspector(!isFile && !matchMedia("(max-width:760px)").matches)
+        setReopen(hint)
+      }
     }
     const frame = requestAnimationFrame(consume)
     window.addEventListener("local-toolkit-open-files", consume)
