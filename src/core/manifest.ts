@@ -1,1 +1,20 @@
-export const liveIds: readonly string[] = []
+import { jsonSpecs } from "./engines/json-specs"
+export const groups = {
+  json: jsonSpecs,
+}
+export type Group = keyof typeof groups
+const entries = Object.entries(groups).flatMap(([group, items]) =>
+  items.map((spec) => ({ spec, group: group as Group })),
+)
+const index = new Map(entries.map((e) => [e.spec.id, e]))
+if (entries.length !== index.size) throw new Error("Duplicate tool IDs")
+export const specs = entries.map((e) => e.spec)
+export const liveIds: readonly string[] = specs.map((s) => s.id)
+export function lookupTool(id: string) {
+  const e = index.get(id)
+  if (!e) throw new Error("Unknown or unavailable tool: " + id)
+  return e
+}
+export function describeTool(id: string) {
+  return lookupTool(id).spec
+}

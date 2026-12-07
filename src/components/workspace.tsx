@@ -1,0 +1,369 @@
+"use client"
+import { useEffect, useRef, useState } from "react"
+import { Compare } from "./compare"
+import { describeTool } from "@/core/manifest"
+import type { Options, Result, Option } from "@/core/types"
+import { Button } from "./ui/button"
+import { Input } from "./ui/input"
+import { Textarea } from "./ui/textarea"
+function useUrl(blob?: Blob) {
+  const [url, setUrl] = useState("")
+  useEffect(() => {
+    if (!blob) {
+      setUrl("")
+      return
+    }
+    const u = URL.createObjectURL(blob)
+    setUrl(u)
+    return () => URL.revokeObjectURL(u)
+  }, [blob])
+  return url
+}
+export function Workspace({ id }: { id: string }) {
+  const spec = describeTool(id)
+  const [text, setText] = useState(""),
+    [files, setFiles] = useState<File[]>([]),
+    [file, setFile] = useState<File | null>(null),
+    [options, setOptions] = useState<Options>(() =>
+      Object.fromEntries(spec.fields.map((f) => [f.key, f.initial])),
+    ),
+    [result, setResult] = useState<Result | null>(null),
+    [error, setError] = useState(""),
+    [busy, setBusy] = useState(false),
+    [notice, setNotice] = useState("")
+  const worker = useRef<Worker | null>(null),
+    fileRead = useRef(0)
+  useEffect(
+    () => () => {
+      worker.current?.terminate()
+      fileRead.current++
+    },
+    [],
+  )
+  const sourceUrl = useUrl(spec.browser ? (file ?? undefined) : undefined)
+  const outputUrl = useUrl(
+    result?.value instanceof Blob ? result.value : undefined,
+  )
+  function reset() {
+    worker.current?.terminate()
+    worker.current = null
+    setBusy(false)
+    setResult(null)
+    setError("")
+    setNotice("")
+  }
+  function change(k: string, v: Option) {
+    reset()
+    setOptions({ ...options, [k]: v })
+  }
+  async function load(f?: File) {
+    if (!f) return
+    reset()
+    const ticket = ++fileRead.current
+    if (spec.input === "file") {
+      setFile(f)
+      return
+    }
+    try {
+      if (f.size > 8_000_000) throw new Error("Text file exceeds 8 MB")
+      const s = await f.text()
+      if (ticket === fileRead.current) setText(s)
+    } catch (e) {
+      if (ticket === fileRead.current) setError(String(e))
+    }
+  }
+  function loadFiles(list: FileList | null) {
+    if (!list?.length) return
+    if (spec.input === "files") {
+      reset()
+      setFiles((prev) => [...prev, ...Array.from(list)])
+    } else void load(list[0])
+  }
+  function moveFile(i: number, by: number) {
+    reset()
+    setFiles((prev) => {
+      const copy = [...prev]
+      ;[copy[i], copy[i + by]] = [copy[i + by], copy[i]]
+      return copy
+    })
+  }
+  function run() {
+    reset()
+    const input =
+      spec.input === "files" ? files : spec.input === "file" ? file : text
+    if (input === null) return
+    try {
+      const w = new Worker(new URL("../core/worker.ts", import.meta.url))
+      worker.current = w
+      setBusy(true)
+      function end() {
+        w.terminate()
+        worker.current = null
+        setBusy(false)
+      }
+      w.onmessage = ({ data }) => {
+        if (worker.current !== w) return
+        end()
+        if (data.ok) setResult(data.result)
+        else setError(data.error)
+      }
+      w.onerror = () => {
+        if (worker.current === w) {
+          end()
+          setError(
+            "The processing worker could not finish. Try a smaller input.",
+          )
+        }
+      }
+      w.postMessage({ id, input, options })
+    } catch (e) {
+      reset()
+      setError(String(e))
+    }
+  }
+  function download() {
+    if (!result) return
+    const u = URL.createObjectURL(
+      result.value instanceof Blob
+        ? result.value
+        : new Blob([result.value], { type: result.mime }),
+    )
+    const a = document.createElement("a")
+    a.href = u
+    a.download = result.filename
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(u), 1000)
+  }
+  return (
+    <div className="workgrid">
+      <section
+        className="panel"
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault()
+          loadFiles(e.dataTransfer.files)
+        }}
+        onPaste={(e) => {
+          const pasted = e.clipboardData.files[0]
+          if (pasted) {
+            e.preventDefault()
+            loadFiles(e.clipboardData.files)
+          }
+        }}
+      >
+        <div className="panel-title">
+          <h2>Input</h2>
+          {spec.example && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                reset()
+                fileRead.current++
+                setText(spec.example!)
+              }}
+            >
+              Use example
+            </Button>
+          )}
+        </div>
+        {spec.input !== "none" && (
+          <label className="field">
+            Open a local file
+            <Input
+              type="file"
+              accept={spec.accept}
+              multiple={spec.input === "files"}
+              onChange={(e) => {
+                loadFiles(e.target.files)
+                if (spec.input === "files") e.target.value = ""
+              }}
+            />
+          </label>
+        )}
+        {spec.input === "files" && (
+          <ol className="file-list">
+            {files.map((f, i) => (
+              <li key={i}>
+                <span>
+                  {i + 1}. {f.name}
+                </span>
+                <button
+                  type="button"
+                  disabled={i === 0}
+                  onClick={() => moveFile(i, -1)}
+                  aria-label={"Move " + f.name + " up"}
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  disabled={i === files.length - 1}
+                  onClick={() => moveFile(i, 1)}
+                  aria-label={"Move " + f.name + " down"}
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    reset()
+                    setFiles(files.filter((_, n) => i !== n))
+                  }}
+                  aria-label={"Remove " + f.name}
+                >
+                  ×
+                </button>
+              </li>
+            ))}
+          </ol>
+        )}
+        {spec.input === "text" && (
+          <label className="field">
+            Source text
+            <Textarea
+              spellCheck={false}
+              rows={10}
+              value={text}
+              onChange={(e) => {
+                reset()
+                fileRead.current++
+                setText(e.target.value)
+              }}
+              placeholder="Paste or type your input"
+            />
+          </label>
+        )}
+        {spec.note && <p className="hint">{spec.note}</p>}
+        <div className="fields">
+          {spec.fields.map((f) => (
+            <label className="field" key={f.key}>
+              {f.label}
+              {f.type === "select" ? (
+                <select
+                  value={String(options[f.key])}
+                  onChange={(e) => change(f.key, e.target.value)}
+                >
+                  {f.choices.map((c) => (
+                    <option key={c}>{c}</option>
+                  ))}
+                </select>
+              ) : f.type === "boolean" ? (
+                <input
+                  type="checkbox"
+                  checked={Boolean(options[f.key])}
+                  onChange={(e) => change(f.key, e.target.checked)}
+                />
+              ) : (
+                <Input
+                  type={f.type === "number" ? "number" : "text"}
+                  value={String(options[f.key])}
+                  {...(f.type === "number"
+                    ? { min: f.min, max: f.max, step: f.step }
+                    : {})}
+                  onChange={(e) =>
+                    change(
+                      f.key,
+                      f.type === "number"
+                        ? e.target.valueAsNumber
+                        : e.target.value,
+                    )
+                  }
+                />
+              )}
+            </label>
+          ))}
+        </div>
+        <div className="toolbar">
+          <Button
+            disabled={
+              busy ||
+              (spec.input === "file" && !file) ||
+              (spec.input === "files" && !files.length)
+            }
+            onClick={run}
+          >
+            Run tool
+          </Button>
+          {busy && (
+            <Button
+              variant="outline"
+              onClick={() => {
+                reset()
+                setNotice("Canceled")
+              }}
+            >
+              Cancel
+            </Button>
+          )}
+        </div>
+      </section>
+      <section className="panel output">
+        <div className="panel-title">
+          <h2>Result</h2>
+          <span className="chip" aria-live="polite">
+            {busy ? "Processing" : result ? "Ready" : "Waiting"}
+          </span>
+        </div>
+        {error && (
+          <p role="alert" className="error">
+            {error}
+          </p>
+        )}
+        {!result && !error && (
+          <p className="hint">Run the tool to see your result here.</p>
+        )}
+        {result && (
+          <>
+            {typeof result.value === "string" ? (
+              <pre data-testid="result">{result.value}</pre>
+            ) : outputUrl && result.mime.startsWith("image/") ? (
+              id === "image-compress" && sourceUrl ? (
+                <Compare source={sourceUrl} output={outputUrl} />
+              ) : (
+                <img
+                  className="result-image"
+                  alt="Processed result"
+                  src={outputUrl}
+                />
+              )
+            ) : null}
+            {result.metrics && (
+              <dl>
+                {Object.entries(result.metrics).map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <div className="toolbar">
+              <Button variant="outline" onClick={download}>
+                Download
+              </Button>
+              {typeof result.value === "string" && (
+                <Button
+                  variant="outline"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(String(result.value))
+                      setNotice("Copied")
+                    } catch {
+                      setNotice(
+                        "Clipboard unavailable. Select and copy the result manually.",
+                      )
+                    }
+                  }}
+                >
+                  Copy
+                </Button>
+              )}
+            </div>
+          </>
+        )}
+        <p role="status">{notice}</p>
+      </section>
+    </div>
+  )
+}
