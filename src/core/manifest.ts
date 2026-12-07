@@ -13,7 +13,9 @@ import { jsonSpecs } from "./engines/json-specs"
 import { effectsSpecs } from "./engines/effects-specs"
 import { codecsSpecs } from "./engines/codecs-specs"
 import { styledSpecs } from "./engines/styled-specs"
+import { worksheetSpecs } from "./engines/worksheet-specs"
 export const groups = {
+  worksheet: worksheetSpecs,
   styled: styledSpecs,
   codecs: codecsSpecs,
   effects: effectsSpecs,

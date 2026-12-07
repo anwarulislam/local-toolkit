@@ -1,4 +1,5 @@
 import { checkCodecs, checkTextStyles } from "./check-codecs"
+import { checkWorksheets } from "./check-worksheets"
 import { checkEffects } from "./check-effects"
 import { checkNavigation } from "./check-navigation"
 import {
@@ -492,6 +493,7 @@ try {
   await checkLibrary(browser, server.url)
   await checkNavigation(browser, server.url)
   await checkEffects(browser, server.url)
+  await checkWorksheets(browser, server.url)
   await checkCodecs(browser, server.url)
   await checkTextStyles(browser, server.url)
   assert.deepEqual(external, [])

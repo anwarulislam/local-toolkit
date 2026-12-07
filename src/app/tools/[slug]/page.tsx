@@ -1,5 +1,6 @@
 import { CodecWorkspace } from "@/components/editors/codec-workspace"
 import { StyledWorkspace } from "@/components/editors/styled-workspace"
+import { WorksheetPage } from "@/components/calculators/worksheet-page"
 import { BatchWorkspace } from "@/components/batch-workspace"
 import { EffectsWorkspace } from "@/components/effects-workspace"
 import { liveIds, lookupTool } from "@/core/manifest"
@@ -20,6 +21,7 @@ export default async function Tool({ params }: Props) {
   const { group } = lookupTool(slug)
   if (group === "codecs") return <CodecWorkspace key={slug} id={slug} />
   if (group === "styled") return <StyledWorkspace key={slug} id={slug} />
+  if (group === "worksheet") return <WorksheetPage key={slug} id={slug} />
   if (group === "batch") return <BatchWorkspace key={slug} id={slug} />
   if (group === "effects") return <EffectsWorkspace key={slug} id={slug} />
   return <Workspace key={slug} id={slug} />
