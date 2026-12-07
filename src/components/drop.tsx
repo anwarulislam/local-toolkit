@@ -250,11 +250,14 @@ export function GlobalUpload() {
         show([])
       }
     }
+    const openBlank = () => show([])
+    window.addEventListener("toolkit-global-upload", openBlank)
     window.addEventListener("dragover", drag)
     window.addEventListener("drop", drop)
     window.addEventListener("paste", paste)
     window.addEventListener("keydown", key)
     return () => {
+      window.removeEventListener("toolkit-global-upload", openBlank)
       window.removeEventListener("dragover", drag)
       window.removeEventListener("drop", drop)
       window.removeEventListener("paste", paste)
