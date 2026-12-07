@@ -1,3 +1,4 @@
+import { checkBase64 } from "./check-base64"
 import { checkCipher } from "./check-cipher"
 import { checkReferences } from "./check-references"
 import { checkGitTools } from "./check-git-tools"
@@ -545,6 +546,7 @@ try {
   await checkGitTools(browser, server.url)
   await checkReferences(browser, server.url)
   await checkCipher(browser, server.url)
+  await checkBase64(browser, server.url)
   await checkRegex(browser, server.url)
   await checkClean(browser, server.url)
   await checkMarkdown(browser, server.url)

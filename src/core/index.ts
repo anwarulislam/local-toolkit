@@ -31,6 +31,12 @@ export async function runTool(
     input !== ""
   )
     throw new TypeError("Expected a Blob, File, or empty input")
+  if (
+    spec.input === "text-or-file" &&
+    typeof input !== "string" &&
+    !(input instanceof Blob)
+  )
+    throw new TypeError("Expected text, a Blob or a File")
   if (spec.input === "text" && typeof input !== "string")
     throw new TypeError("Expected text input")
   if (spec.input === "file" && !(input instanceof Blob))
@@ -51,6 +57,7 @@ const engines: Record<Group, () => Promise<Engine>> = {
   "git-tools": async () => (await import("./engines/git-tools")).runGitTools,
   reference: async () => (await import("./engines/reference")).runReference,
   cipher: async () => (await import("./engines/cipher")).runCipher,
+  base64: async () => (await import("./engines/base64")).runB64,
   regex: async () => (await import("./engines/regex")).runRegex,
   clean: async () => (await import("./engines/clean")).runClean,
   markdown: async () => (await import("./engines/markdown")).runMarkdown,

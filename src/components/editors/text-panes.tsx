@@ -14,6 +14,7 @@ export function TextPanes({
   change,
   children,
   sourceActions,
+  receiveHandoff = true,
   hideResultText,
   resultActions,
 }: {
@@ -24,13 +25,18 @@ export function TextPanes({
   result: string
   change: (s: string) => void
   children?: React.ReactNode
+  receiveHandoff?: boolean
   hideResultText?: boolean
   sourceActions?: React.ReactNode
   resultActions?: React.ReactNode
 }) {
   const picker = useRef<HTMLInputElement>(null),
     [copied, setCopied] = useState(false)
-  const { load, notice, setNotice, cancel } = useTextSource(id, change)
+  const { load, notice, setNotice, cancel } = useTextSource(
+    id,
+    change,
+    receiveHandoff,
+  )
   useEffect(() => setCopied(false), [result])
   return (
     <>

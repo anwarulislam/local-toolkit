@@ -41,15 +41,17 @@ async function main() {
   if (file && values.text !== undefined)
     throw new Error("Choose either --input or --text.")
   const input =
-    spec.input === "optional-file"
-      ? (file ?? "")
-      : spec.input === "none"
-        ? ""
-        : spec.input === "files"
-          ? files
-          : spec.input === "file"
-            ? (file ?? new Blob([await Bun.stdin.arrayBuffer()]))
-            : (values.text ?? (await (file ?? Bun.stdin).text()))
+    spec.input === "text-or-file"
+      ? (files[0] ?? values.text ?? (await Bun.stdin.text()))
+      : spec.input === "optional-file"
+        ? (file ?? "")
+        : spec.input === "none"
+          ? ""
+          : spec.input === "files"
+            ? files
+            : spec.input === "file"
+              ? (file ?? new Blob([await Bun.stdin.arrayBuffer()]))
+              : (values.text ?? (await (file ?? Bun.stdin).text()))
   const options = JSON.parse(values.options ?? "{}") as Options
   const result = spec.browser
     ? await (await import("./browser-tool")).runInChromium(id, input, options)

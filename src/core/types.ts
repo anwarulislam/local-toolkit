@@ -21,7 +21,7 @@ export type Field =
   | { key: string; label: string; type: "text"; initial: string }
 export type Spec = {
   id: string
-  input: "text" | "file" | "optional-file" | "files" | "none"
+  input: "text" | "file" | "optional-file" | "text-or-file" | "files" | "none"
   accept: string
   fields: Field[]
   sections?: { title: string; keys: string[] }[]

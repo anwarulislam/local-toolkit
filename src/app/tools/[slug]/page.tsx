@@ -1,3 +1,4 @@
+import { Base64Page } from "@/components/base64/page"
 import { CipherPage } from "@/components/security/cipher-page"
 import { ReferenceRoutes } from "@/components/editors/reference-routes"
 import { GitToolsPage } from "@/components/git/page"
@@ -79,6 +80,7 @@ export default async function Tool({ params }: Props) {
   if (group === "git-tools") return <GitToolsPage id={slug} key={slug} />
   if (group === "reference") return <ReferenceRoutes id={slug} key={slug} />
   if (group === "cipher") return <CipherPage id={slug} key={slug} />
+  if (group === "base64") return <Base64Page id={slug} key={slug} />
   if (group === "regex")
     return ["regex-splitter", "regex-match-extractor"].includes(slug) ? (
       <RegexPartsPage id={slug} key={slug} />

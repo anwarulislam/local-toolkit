@@ -28,16 +28,18 @@ function extension(f: Descriptor) {
 }
 
 function accepts(rule: string, file: Descriptor) {
-  return rule.split(",").some((v) =>
-    v.startsWith(".")
-      ? extension(file) ===
-        v
-          .slice(1)
-          .toLowerCase()
-          .replace(/^jpeg$/, "jpg")
-      : v.endsWith("/*")
-        ? file.type.startsWith(v.slice(0, -1))
-        : !!v && file.type === v,
+  return rule.split(",").some(
+    (v) =>
+      v === "*/*" ||
+      (v.startsWith(".")
+        ? extension(file) ===
+          v
+            .slice(1)
+            .toLowerCase()
+            .replace(/^jpeg$/, "jpg")
+        : v.endsWith("/*")
+          ? file.type.startsWith(v.slice(0, -1))
+          : !!v && file.type === v),
   )
 }
 export function suggestTools(files: readonly Descriptor[]) {
