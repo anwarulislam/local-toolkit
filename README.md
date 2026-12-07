@@ -1,0 +1,72 @@
+# Browser Toolkit
+
+A collection of local-first tools built with Next.js, Tailwind CSS and shadcn/ui. Each processing engine can be called directly from JavaScript or TypeScript. The web app supplies controls, previews and downloads. The [implementation tracker](plans/README.md) lists the full catalog and its acceptance criteria.
+
+## Install and run
+
+Install [Bun](https://bun.sh/docs/installation) on macOS, Linux or Windows. Use Bun 1.3.14 to match this project's lockfile workflow. Open a terminal in the directory containing this README and run:
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+Visit [localhost on port 3000](http://localhost:3000). No database, account, API key or environment file is needed. If the port is busy, run `bun run dev --port 3001`. Stop the process with Ctrl+C.
+
+## Test, lint and format
+
+| Command                | Purpose                                              |
+| ---------------------- | ---------------------------------------------------- |
+| `bun test`             | Run engine, registry and integration tests           |
+| `bun run lint`         | Check code with Oxlint                               |
+| `bun run format`       | Format implementation files with Prettier            |
+| `bun run format:check` | Check formatting without changing files              |
+| `bun run typecheck`    | Check TypeScript                                     |
+| `bun run check`        | Run tests, lint, formatting checks and type checking |
+| `bun run build`        | Generate the production site in `out/`               |
+| `bun run preview`      | Serve the built site locally                         |
+
+Use Bun for dependency installation, package scripts and tests on all platforms. Keep `bun.lock` in Git and use `bun add` or `bun add -d` to update it. Prettier is the formatter. Biome is the fallback if Prettier becomes unavailable.
+
+## Deploy
+
+Select the directory containing this README as the hosting project's root. This standalone repository uses the default root. If you embed it in a monorepo, choose the toolkit subdirectory.
+
+| Host                                                                                                             | Setup                                                                                                                                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)                                                   | Import the repository. Use the **Other** preset for a plain static deployment. The included `vercel.json` sets the install command, build command and output directory.                                                                                                                                 |
+| [Cloudflare Pages](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/) | Create a Pages project and connect the repository. Use **None** for the preset, `bun run build` for the build and `out` for the output directory. Set `BUN_VERSION` to `1.3.14` on a build image with Bun support. Alternatively, build locally and use Pages Direct Upload for the contents of `out/`. |
+| Other static hosts                                                                                               | Run `bun install --frozen-lockfile` and `bun run build`. Publish everything inside `out/` at the domain root, enable directory indexes and use `404.html` for missing pages.                                                                                                                            |
+
+The hosted site needs HTTPS for browser capabilities such as clipboard access. Production serves static files. There is no Next.js server to start. To check a deployment, open a tool directly by URL, refresh it, process a local sample and open a nonexistent URL to verify the 404. Use [Next.js static export documentation](https://nextjs.org/docs/app/guides/static-exports) when adding routes.
+
+## Programmatic use
+
+Keep tool definitions and processing functions in `src/core/`. Call the same exported functions from a browser script, a worker, a Bun test or a different UI. Browser-only capabilities such as image decoding can be supplied through adapters. React components own interaction state and never define the underlying transformation.
+
+For example, run the JSON formatter from a shell on any supported OS:
+
+```sh
+bun run tool --list
+bun run tool json-formatter --describe
+bun run tool json-formatter --input example.json --output formatted.json
+```
+
+In TypeScript, import the same headless API from the project:
+
+```ts
+import { runTool } from "./src/core"
+
+const result = await runTool("json-formatter", '{"a":[1,2]}', {
+  indent: "4 spaces",
+})
+console.log(result.value)
+```
+
+To check the production UI in a real browser, run `bunx --bun playwright-core install chromium` once, then `bun run build` and `bun run test:browser`. Set `CHROMIUM_PATH` if you prefer an existing Chromium or Chrome executable. This check starts its own temporary local preview.
+
+Every production build also publishes a standalone browser module. From a page or module worker on the same origin, import `runTool` from `/sdk/index.js`. It has no dependency on Next.js or React. For example, `await runTool("image-compress", file, { format: "WebP", quality: 75 })` returns a Blob, MIME type, suggested filename and size metrics.
+
+For image tools in the CLI, install Chromium once using the browser-test command above. Then run `bun run tool image-compress --input photo.jpg --output result.webp`. Bun invokes the same engine in a local headless browser and blocks external requests. Ordinary text tools need no browser installation.
+
+For tools that take several files, pass an ordered `Blob[]` to `runTool`, or repeat the CLI input flag. For example, `bun run tool pdf-merge --input first.pdf --input second.pdf --output combined.pdf` preserves the order of the inputs.
