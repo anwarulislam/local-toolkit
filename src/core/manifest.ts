@@ -1,3 +1,4 @@
+import { transformSpecs } from "./engines/transform-specs"
 import { clockSpecs } from "./engines/clocks-specs"
 import { calendarSpecs } from "./engines/calendar-specs"
 import { numberLabSpecs } from "./engines/number-lab-specs"
@@ -33,6 +34,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  transform: transformSpecs,
   clocks: clockSpecs,
   calendar: calendarSpecs,
   "number-lab": numberLabSpecs,
