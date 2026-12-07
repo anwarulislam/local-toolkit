@@ -30,6 +30,42 @@ try {
     (await page.goto(new URL("/missing-page/", server.url).href))?.status(),
     404,
   )
+  await page.goto(new URL("/tools/image-compress/", server.url).href)
+  const fixture = await page.evaluate(() => {
+    const c = document.createElement("canvas")
+    c.width = 160
+    c.height = 80
+    const ctx = c.getContext("2d")!
+    ctx.fillStyle = "#447722"
+    ctx.fillRect(0, 0, 160, 80)
+    return c.toDataURL("image/png").split(",")[1]
+  })
+  await page.getByLabel("Open a local file").setInputFiles({
+    name: "sample.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(fixture, "base64"),
+  })
+  await page.getByLabel("Output format").selectOption("JPEG")
+  await page.getByRole("button", { name: "Run tool" }).click()
+  await page.getByLabel("Comparison divider").waitFor()
+  const imageDownload = page.waitForEvent("download")
+  await page.getByRole("button", { name: "Download" }).click()
+  const imageFile = await imageDownload
+  const imageBytes = new Uint8Array(
+    await Bun.file((await imageFile.path())!).arrayBuffer(),
+  )
+  assert.deepEqual(imageBytes.slice(0, 3), new Uint8Array([255, 216, 255]))
+  assert.equal(imageFile.suggestedFilename(), "result.jpg")
+  assert.deepEqual(
+    await page
+      .getByAltText("Processed result")
+      .evaluate(async (img: HTMLImageElement) => {
+        await img.decode()
+        return [img.naturalWidth, img.naturalHeight]
+      }),
+    [160, 80],
+  )
+
   assert.deepEqual(failures, [])
   console.info("Browser smoke checks passed")
 } finally {
