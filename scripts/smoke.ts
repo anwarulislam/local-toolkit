@@ -1,14 +1,11 @@
 import { checkLibrary } from "./check-library"
 import { liveIds } from "../src/core/manifest"
 import { collections } from "../src/catalog"
-import { chromium } from "playwright-core"
+import { launchTestBrowser } from "./test-browser"
 import assert from "node:assert/strict"
 import { startPreview } from "./preview"
 const server = await startPreview(0)
-const browser = await chromium.launch({
-  executablePath: Bun.env.CHROMIUM_PATH || undefined,
-  headless: true,
-})
+const { browser, close } = await launchTestBrowser()
 try {
   const routes = [
     "/",
@@ -482,6 +479,6 @@ try {
       " exported routes and assets",
   )
 } finally {
-  await browser.close()
+  await close()
   server.stop(true)
 }
