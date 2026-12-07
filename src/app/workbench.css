@@ -1993,3 +1993,123 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   height: 24px;
   padding-top: 4px;
 }
+
+.business-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+  min-height: 100%;
+  align-items: stretch;
+}
+.doc-lines,
+.doc-preview {
+  min-width: 0;
+  align-self: stretch;
+  gap: 0.7rem;
+  padding: 1rem 0;
+}
+.doc-lines [data-slot="card-header"] {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  padding: 0 1rem;
+}
+.doc-lines [data-slot="card-title"] {
+  margin-right: auto;
+}
+.doc-lines [data-slot="card-header"] input {
+  width: 5.5rem;
+}
+.doc-lines [data-slot="card-content"] {
+  padding: 0 1rem;
+}
+.doc-line {
+  display: grid;
+  grid-template-columns:
+    minmax(4rem, 1fr) minmax(2.5rem, 0.42fr) minmax(3rem, 0.56fr)
+    auto;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--border);
+  padding: 0.45rem;
+  border-radius: var(--radius);
+  margin: 0.4rem 0;
+}
+.doc-line[data-packing="true"] {
+  grid-template-columns: minmax(4rem, 1fr) minmax(3rem, 0.4fr) auto;
+}
+.doc-line[data-expense="true"] input[type="date"] {
+  grid-column: 1/-1;
+}
+.doc-line input[type="number"] {
+  text-align: right;
+  appearance: textfield;
+}
+.doc-line input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.doc-totals {
+  margin: 1rem 0 0 auto;
+  max-width: 18rem;
+  font-variant-numeric: tabular-nums;
+}
+.doc-totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.2rem;
+}
+.doc-totals div:last-child {
+  font-weight: 700;
+  border-top: 1px solid var(--border);
+}
+.doc-preview {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.doc-preview iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 36rem;
+  border: 0;
+  background: white;
+}
+.doc-settings {
+  padding: 1rem;
+}
+.doc-settings fieldset + fieldset {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.doc-dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+}
+.doc-settings legend {
+  margin-bottom: 0.5rem;
+}
+@media (max-width: 1150px) {
+  .business-board {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .doc-preview iframe {
+    min-height: 43rem;
+  }
+}
+@media (max-width: 560px) {
+  .business-board {
+    padding: 0.5rem;
+    gap: 0.5rem;
+  }
+  .doc-line {
+    gap: 0.2rem;
+    padding: 0.25rem;
+  }
+  .doc-lines [data-slot="card-content"] {
+    padding: 0 0.5rem;
+  }
+}

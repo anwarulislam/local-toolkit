@@ -1,3 +1,4 @@
+import { checkBusiness } from "./check-business"
 import { checkCodecs, checkTextStyles } from "./check-codecs"
 import { checkWorksheets } from "./check-worksheets"
 import { checkPdfRender } from "./check-pdf-render"
@@ -495,6 +496,7 @@ try {
   await checkNavigation(browser, server.url)
   await checkEffects(browser, server.url)
   await checkPdfRender(browser, server.url)
+  await checkBusiness(browser, server.url)
   await checkWorksheets(browser, server.url)
   await checkCodecs(browser, server.url)
   await checkTextStyles(browser, server.url)

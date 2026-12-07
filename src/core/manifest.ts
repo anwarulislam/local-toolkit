@@ -1,3 +1,4 @@
+import { businessSpecs } from "./engines/business-specs"
 import { batchSpecs } from "./engines/batch-specs"
 import { studioSpecs } from "./engines/studio-specs"
 import { randomSpecs } from "./engines/random-specs"
@@ -17,6 +18,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  business: businessSpecs,
   "pdf-reader": pdfReaderSpecs,
   "pdf-render": pdfRenderSpecs,
   worksheet: worksheetSpecs,

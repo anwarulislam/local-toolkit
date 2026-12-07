@@ -41,6 +41,7 @@ export async function runTool(
   return (await engines[group]())(input, opts, id, context)
 }
 const engines: Record<Group, () => Promise<Engine>> = {
+  business: async () => (await import("./engines/business")).runBusiness,
   codecs: async () => (await import("./engines/codecs")).runCodecs,
   styled: async () => (await import("./engines/styled")).runStyled,
   worksheet: async () => (await import("./engines/worksheet")).runWorksheet,

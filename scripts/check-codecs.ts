@@ -43,6 +43,11 @@ export async function checkTextStyles(browser: Browser, url: URL) {
     await p.goto(new URL("/tools/cursive-text-generator/", url).href)
     await p.getByRole("textbox", { name: "Your text" }).fill("Hello!")
     const cards = p.locator("main [data-slot=card]")
+    await cards
+      .first()
+      .locator("[data-slot=card-title]")
+      .filter({ hasText: /^ℋℯ𝓁𝓁ℴ!$/ })
+      .waitFor()
     assert.equal(await cards.count(), 28)
     assert.equal(
       await cards.first().locator("[data-slot=card-title]").innerText(),
@@ -52,10 +57,10 @@ export async function checkTextStyles(browser: Browser, url: URL) {
     await p
       .getByRole("textbox", { name: "Fancy text to clean up" })
       .fill("𝓣𝓮𝔁𝓽")
-    await p
-      .getByText("Text", { exact: true })
-      .filter({ visible: true })
-      .last()
+    await cards
+      .first()
+      .locator("[data-slot=card-title]")
+      .filter({ hasText: /^Text$/ })
       .waitFor()
     assert.equal(
       await cards.first().locator("[data-slot=card-title]").innerText(),
