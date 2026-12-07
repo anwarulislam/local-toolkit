@@ -65,9 +65,7 @@ export async function checkLibrary(browser: Browser, url: URL) {
     await p.waitForURL("**/tools/file-inspector/")
     await p.getByText("Choose notes.txt again to continue.").waitFor()
     await goto("/settings/")
-    await p
-      .getByRole("checkbox", { name: "Keep copies of recent files" })
-      .check()
+    await p.getByRole("switch", { name: "Keep copies of recent files" }).check()
     await goto("/tools/file-inspector/")
     await input.setInputFiles({ ...file, name: "saved.txt" })
     await p.waitForFunction(() =>
@@ -98,7 +96,7 @@ export async function checkLibrary(browser: Browser, url: URL) {
     )
     await goto("/settings/")
     await p
-      .getByRole("checkbox", { name: "Keep copies of recent files" })
+      .getByRole("switch", { name: "Keep copies of recent files" })
       .uncheck()
     await p.waitForFunction(
       async () =>

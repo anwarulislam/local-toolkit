@@ -12,9 +12,8 @@ import {
   copyKey,
   storeCopy,
 } from "@/core/recent-copies"
-const key = "local-toolkit:library:v1",
-  legacyKey = "browser-toolkit:library:v1",
-  event = "toolkit-library-change"
+import { libraryKey as key, legacyLibraryKey as legacyKey } from "@/core/themes"
+const event = "toolkit-library-change"
 let memory: string | null = null,
   unavailable = false
 function raw() {
@@ -122,4 +121,14 @@ export async function rememberFile(file: File, tool: string) {
     await removeCopies([copyKey(entry)]).catch(() => {})
   if (stillCurrent())
     dispatch({ type: "fileDetails", key, at, thumbnail, saved })
+}
+
+export function estimatedLibraryBytes() {
+  const state = raw()
+  if (!state || unavailable) return 0
+  const saved = decodeLibrary(state).files.reduce(
+    (n, f) => n + (f.saved ? f.size : 0),
+    0,
+  )
+  return new Blob([state]).size + saved
 }

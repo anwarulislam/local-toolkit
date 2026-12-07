@@ -1,8 +1,6 @@
-import { LibraryPage } from "@/components/library"
+import { SettingsPage } from "@/components/settings-page"
 export const metadata = {
-  title: "settings",
+  title: "Settings",
   robots: { index: false, follow: false },
 }
-export default function Page() {
-  return <LibraryPage kind="settings" />
-}
+export default SettingsPage

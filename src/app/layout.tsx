@@ -1,3 +1,4 @@
+import { themeBoot } from "@/core/themes"
 import { AppShell } from "@/components/app-shell"
 import "./globals.css"
 import "./workbench.css"
@@ -10,7 +11,10 @@ export const metadata: Metadata = {
 }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to content

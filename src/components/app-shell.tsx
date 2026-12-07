@@ -15,7 +15,7 @@ import {
 } from "lucide-react"
 import { collections, byId } from "@/catalog"
 import { liveIds } from "@/core/manifest"
-import { useLibrary } from "./use-library"
+import { dispatch, useLibrary } from "./use-library"
 import { Search } from "lucide-react"
 import { ShellActions } from "./library"
 import { Button } from "./ui/button"
@@ -118,7 +118,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const requested = usePathname().replace(/\/?$/, "/"),
     path = knownPaths.has(requested) ? requested : "/404/",
     tool = path.startsWith("/tools/"),
-    [small, setSmall] = useState(false),
+    small = useLibrary().collapsed,
     [menu, setMenu] = useState(false)
   return (
     <div
@@ -142,7 +142,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             size="icon-sm"
             variant="ghost"
             aria-label={small ? "Expand navigation" : "Collapse navigation"}
-            onClick={() => setSmall(!small)}
+            onClick={() => dispatch({ type: "collapsed", value: !small })}
           >
             {small ? <PanelLeftOpen /> : <PanelLeftClose />}
           </Button>

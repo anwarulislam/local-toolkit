@@ -1,3 +1,4 @@
+import { isPalette, type Palette } from "./themes"
 export type RecentFile = {
   key: string
   tool: string
@@ -12,6 +13,8 @@ export type Library = {
   recent: string[]
   visits: Record<string, { count: number; at: number }>
   files: RecentFile[]
+  palette: Palette
+  collapsed: boolean
   theme: "light" | "dark" | "system"
   remember: boolean
   rememberFiles: boolean
@@ -23,6 +26,8 @@ export const emptyLibrary = (): Library => ({
   visits: {},
   files: [],
   theme: "light",
+  palette: "iris",
+  collapsed: false,
   remember: true,
   rememberFiles: true,
   keepCopies: false,
@@ -78,6 +83,8 @@ export function decodeLibrary(raw: string | null): Library {
                     : undefined,
               }))
           : [],
+      palette: isPalette(d.palette) ? d.palette : "iris",
+      collapsed: d.collapsed === true,
       theme: ["light", "dark", "system"].includes(d.theme) ? d.theme : "light",
       remember: d.remember !== false,
       rememberFiles: !!rememberFiles,
@@ -92,6 +99,8 @@ export const encodeLibrary = (d: Library) =>
 export type LibraryAction =
   | { type: "star"; id: string }
   | { type: "visit"; id: string; at?: number }
+  | { type: "palette"; palette: Palette }
+  | { type: "collapsed"; value: boolean }
   | { type: "theme"; theme: Library["theme"] }
   | { type: "remember" | "rememberFiles" | "keepCopies"; value: boolean }
   | { type: "file"; file: RecentFile }
@@ -114,6 +123,10 @@ export function updateLibrary(l: Library, a: LibraryAction): Library {
       return { ...l, files: [] }
     case "clearRecent":
       return { ...l, recent: [], visits: {}, files: [] }
+    case "palette":
+      return { ...l, palette: a.palette }
+    case "collapsed":
+      return { ...l, collapsed: a.value }
     case "theme":
       return { ...l, theme: a.theme }
     case "remember":

@@ -71,3 +71,16 @@ test("file preferences, history bounds, eviction and stale thumbnail updates", (
     ).visits["json-formatter"].count,
   ).toBe(1)
 })
+
+test("palette and sidebar settings round-trip and migrate from older libraries", () => {
+  for (const palette of ["iris", "lagoon", "ember", "tide", "berry"] as const) {
+    const l = updateLibrary(
+      updateLibrary(emptyLibrary(), { type: "palette", palette }),
+      { type: "collapsed", value: true },
+    )
+    expect(decodeLibrary(encodeLibrary(l))).toEqual(l)
+  }
+  expect(
+    decodeLibrary('{"version":1,"theme":"dark","palette":"unknown"}'),
+  ).toMatchObject({ theme: "dark", palette: "iris", collapsed: false })
+})
