@@ -39,6 +39,13 @@ export async function checkLibrary(browser: Browser, url: URL) {
       .getByRole("link", { name: /Image Resizer/ })
       .click()
     await p.waitForURL("**/tools/image-resize/")
+    // A client navigation can update the URL before the visit effect runs.
+    await p.waitForFunction(() => {
+      const state = JSON.parse(
+        localStorage.getItem("local-toolkit:library:v1") ?? "{}",
+      )
+      return state.visits?.["image-resize"]?.count === 2
+    })
     // Use a plain file to exercise metadata-only reopening and optional saved copies.
     await goto("/tools/file-inspector/")
     const input = p.getByLabel("Open a local file"),
@@ -48,6 +55,7 @@ export async function checkLibrary(browser: Browser, url: URL) {
         buffer: Buffer.from("Library round trip"),
       }
     await input.setInputFiles(file)
+    await p.getByText(file.name, { exact: true }).waitFor()
     await goto("/recent/")
     await p
       .locator("main")

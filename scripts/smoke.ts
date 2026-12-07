@@ -445,6 +445,11 @@ try {
   )
   // A document-level drop from a collection page accepts opaque files.
   await page.goto(new URL("/files/", server.url).href)
+  // Exercise the interactive app before dispatching a synthetic window event.
+  await page.getByRole("button", { name: "Open files", exact: true }).click()
+  await uploader.waitFor()
+  await page.keyboard.press("Escape")
+  await uploader.waitFor({ state: "detached" })
   await page.evaluate(() => {
     const transfer = new DataTransfer()
     transfer.items.add(
