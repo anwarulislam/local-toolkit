@@ -1,3 +1,4 @@
+import { cipherSpecs } from "./engines/cipher-specs"
 import { referenceSpecs } from "./engines/reference-specs"
 import { gitToolSpecs } from "./engines/git-tools-specs"
 import { sqlBuildSpecs } from "./engines/sql-build-specs"
@@ -53,6 +54,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  cipher: cipherSpecs,
   reference: referenceSpecs,
   "git-tools": gitToolSpecs,
   "sql-build": sqlBuildSpecs,

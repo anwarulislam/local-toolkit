@@ -1,3 +1,4 @@
+import { CipherPage } from "@/components/security/cipher-page"
 import { ReferenceRoutes } from "@/components/editors/reference-routes"
 import { GitToolsPage } from "@/components/git/page"
 import { SqlBuildPage } from "@/components/editors/sql-build-page"
@@ -77,6 +78,7 @@ export default async function Tool({ params }: Props) {
   if (group === "sql-build") return <SqlBuildPage id={slug} key={slug} />
   if (group === "git-tools") return <GitToolsPage id={slug} key={slug} />
   if (group === "reference") return <ReferenceRoutes id={slug} key={slug} />
+  if (group === "cipher") return <CipherPage id={slug} key={slug} />
   if (group === "regex")
     return ["regex-splitter", "regex-match-extractor"].includes(slug) ? (
       <RegexPartsPage id={slug} key={slug} />
