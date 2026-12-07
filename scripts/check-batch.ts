@@ -69,3 +69,47 @@ export async function checkBatch(page: Page, base: URL, png: string) {
     ),
   )
 }
+
+export async function checkBatchConverter(page: Page, base: URL, png: string) {
+  await page.setViewportSize({ width: 1280, height: 880 })
+  await page.goto(base.href)
+  const image = {
+    name: "pixel.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(png, "base64"),
+  }
+  await page
+    .getByLabel("Choose local files")
+    .setInputFiles([image, { ...image, name: "second.png" }])
+  await page
+    .getByRole("button", { name: "Batch Converter", exact: true })
+    .click()
+  const side = page.getByRole("complementary", {
+    name: "Batch Converter options",
+  })
+  await side.getByRole("button", { name: "JPEG", exact: true }).click()
+  await side.getByLabel("JPEG background", { exact: true }).fill("#ff0000")
+  await page.getByRole("button", { name: "Process 2 images" }).click()
+  const dl = page.waitForEvent("download")
+  await page.getByRole("button", { name: "Download ZIP" }).click()
+  const zip = await dl
+  assert.equal(zip.suggestedFilename(), "batch-convert.zip")
+  const files = unzipSync(
+    new Uint8Array(await Bun.file((await zip.path())!).arrayBuffer()),
+  )
+  for (const name of ["pixel-converted.jpg", "second-converted.jpg"]) {
+    assert.deepEqual(files[name].slice(0, 3), new Uint8Array([255, 216, 255]))
+  }
+  const rgba = await page.evaluate(async (encoded) => {
+    const blob = await (
+        await fetch("data:image/jpeg;base64," + encoded)
+      ).blob(),
+      bmp = await createImageBitmap(blob)
+    const canvas = new OffscreenCanvas(1, 1),
+      ctx = canvas.getContext("2d")!
+    ctx.drawImage(bmp, 0, 0)
+    bmp.close()
+    return [...ctx.getImageData(0, 0, 1, 1).data]
+  }, Buffer.from(files["pixel-converted.jpg"]).toString("base64"))
+  assert.ok(rgba[0] > 245 && rgba[1] < 10 && rgba[2] < 10)
+}

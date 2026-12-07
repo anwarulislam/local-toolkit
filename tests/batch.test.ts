@@ -42,3 +42,26 @@ test("batch processing can be aborted between items and rejects invalid sizing",
     "Longest side",
   )
 })
+
+test("batch conversion accepts mixed raster formats and validates per-image options", async () => {
+  const png = new File(["png"], "a.png"),
+    jpeg = new File(["jpeg"], "b.jpg")
+  expect(suggestTools([png, jpeg]).slice(0, 4)).toContain("batch-convert")
+  expect(suggestTools([png, new File(["pdf"], "a.pdf")])).not.toContain(
+    "batch-convert",
+  )
+  const items: BatchItem[] = []
+  await expect(
+    runTool(
+      "batch-convert",
+      [png, jpeg],
+      {},
+      {
+        itemOptions: [{ backgroundColor: "orange" }, { format: "invalid" }],
+        onItem: (r) => items.push(r),
+      },
+    ),
+  ).rejects.toThrow("No images")
+  expect(items[0].error).toMatch(/hex color/)
+  expect(items[1].error).toMatch(/Output format/)
+})

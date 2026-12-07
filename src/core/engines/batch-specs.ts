@@ -60,5 +60,6 @@ function batch(
   }
 }
 export const batchSpecs = [
+  batch("batch-convert", "PNG", "None", "-converted", 85),
   batch("batch-resize", "Same", "Max size", "-resized", 85),
 ]

@@ -1,4 +1,4 @@
-import { checkBatch } from "./check-batch"
+import { checkBatch, checkBatchConverter } from "./check-batch"
 import { checkLibrary } from "./check-library"
 import { liveIds } from "../src/core/manifest"
 import { collections } from "../src/catalog"
@@ -472,6 +472,13 @@ try {
   )
 
   await checkBatch(page, server.url, fixture)
+  const transparent = await page.evaluate(() => {
+    const canvas = document.createElement("canvas")
+    canvas.width = 32
+    canvas.height = 32
+    return canvas.toDataURL().split(",")[1]
+  })
+  await checkBatchConverter(page, server.url, transparent)
   await checkLibrary(browser, server.url)
   assert.deepEqual(external, [])
   assert.deepEqual(failures, [])
