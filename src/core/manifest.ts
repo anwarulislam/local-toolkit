@@ -1,3 +1,4 @@
+import { estimates } from "./engines/estimate-specs"
 import { netSpecs } from "./engines/network-specs"
 import { keygenSpecs } from "./engines/keygen-specs"
 import { privacySpecs } from "./engines/privacy-specs"
@@ -59,6 +60,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  estimate: estimates,
   network: netSpecs,
   keygen: keygenSpecs,
   privacy: privacySpecs,

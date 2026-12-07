@@ -1,3 +1,4 @@
+import { EstimatePage } from "@/components/calculators/estimate-page"
 import { NetworkPage } from "@/components/calculators/network-page"
 import { KeygenPage } from "@/components/security/keygen-page"
 import { PrivacyPage } from "@/components/security/privacy-page"
@@ -89,6 +90,7 @@ export default async function Tool({ params }: Props) {
   if (group === "privacy") return <PrivacyPage id={slug} key={slug} />
   if (group === "keygen") return <KeygenPage id={slug} key={slug} />
   if (group === "network") return <NetworkPage id={slug} key={slug} />
+  if (group === "estimate") return <EstimatePage id={slug} key={slug} />
   if (group === "regex")
     return ["regex-splitter", "regex-match-extractor"].includes(slug) ? (
       <RegexPartsPage id={slug} key={slug} />
