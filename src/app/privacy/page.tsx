@@ -11,10 +11,13 @@ export default function Privacy() {
       <section className="panel preferences">
         <h2>What the site stores</h2>
         <p>
-          Favorites, recently opened tool IDs and appearance preferences are
-          stored in this browser. If storage is unavailable, these controls use
-          memory for this session. Inputs, generated files and clipboard
-          contents are never added to the library.
+          This browser stores your starred tools, visit counts and times,
+          preferences and up to 30 recent file entries. File entries contain a
+          name, size, last opening time, tool and a small preview for supported
+          images. File copies are off by default. You can opt in to storing
+          files up to 25 MiB in this browser’s IndexedDB to reopen them.
+          Removing an entry or turning off copies deletes the associated saved
+          copy. Use Settings to disable either history or erase both.
         </p>
         <h2>Network and downloads</h2>
         <p>

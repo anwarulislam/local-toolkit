@@ -1,10 +1,10 @@
 "use client"
 import { GlobalUpload } from "./drop"
 import { Shortcut } from "./file-picker"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { byId, collections, searchCatalog } from "@/catalog"
+import { collections, searchCatalog } from "@/catalog"
 import { liveIds } from "@/core/manifest"
 import { dispatch, useLibrary } from "./use-library"
 import { Button } from "./ui/button"
@@ -34,15 +34,8 @@ import {
 } from "./ui/alert-dialog"
 import { Field, FieldLabel, FieldDescription, FieldGroup } from "./ui/field"
 import { NativeSelect, NativeSelectOption } from "./ui/native-select"
-import { Badge } from "./ui/badge"
 import { Checkbox } from "./ui/checkbox"
-import {
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-  EmptyDescription,
-  EmptyContent,
-} from "./ui/empty"
+import { LibrarySections } from "./library-views"
 import { Search, Star, Settings } from "lucide-react"
 export function ShellActions() {
   const [open, setOpen] = useState(false),
@@ -172,8 +165,11 @@ export function LibraryActions({
 }) {
   const l = useLibrary(),
     fav = l.favorites.includes(id)
+  const recorded = useRef("")
   useEffect(() => {
-    dispatch({ type: "visit", id })
+    if (recorded.current === id) return
+    recorded.current = id
+    dispatch({ type: "visit", id, at: Date.now() })
   }, [id])
   return (
     <Button
@@ -199,7 +195,11 @@ export function LibraryPage({
     <main id="main">
       <header className="tool-head">
         <p className="eyebrow">YOUR WORKSPACE</p>
-        <h1>{kind[0].toUpperCase() + kind.slice(1)}</h1>
+        <h1>
+          {kind === "favorites"
+            ? "Your tools"
+            : kind[0].toUpperCase() + kind.slice(1)}
+        </h1>
       </header>
       {kind === "settings" ? (
         <div className="panel preferences">
@@ -234,8 +234,41 @@ export function LibraryPage({
               </FieldLabel>
             </Field>
             <FieldDescription>
-              Turning this off clears tool history. Files and pasted text are
-              never saved.
+              Turning this off clears visit counts and times.
+            </FieldDescription>
+            <Field orientation="horizontal">
+              <Checkbox
+                id="remember-files"
+                checked={l.rememberFiles}
+                onCheckedChange={(v) =>
+                  dispatch({ type: "rememberFiles", value: v === true })
+                }
+              />
+              <FieldLabel htmlFor="remember-files">
+                Remember recent files
+              </FieldLabel>
+            </Field>
+            <FieldDescription>
+              Keep names, sizes and small image previews in this browser.
+              Turning this off clears the file list.
+            </FieldDescription>
+            <Field orientation="horizontal">
+              <Checkbox
+                id="keep-copies"
+                disabled={!l.rememberFiles}
+                checked={l.keepCopies}
+                onCheckedChange={(v) =>
+                  dispatch({ type: "keepCopies", value: v === true })
+                }
+              />
+              <FieldLabel htmlFor="keep-copies">
+                Keep copies of recent files
+              </FieldLabel>
+            </Field>
+            <FieldDescription>
+              Save future files up to 25 MiB on this device for one-click
+              reopening. Off by default. Turning this off deletes the saved
+              copies.
             </FieldDescription>
           </FieldGroup>
           <div className="toolbar">
@@ -244,6 +277,12 @@ export function LibraryPage({
               onClick={() => dispatch({ type: "clearHistory" })}
             >
               Clear tool history
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => dispatch({ type: "clearFiles" })}
+            >
+              Clear recent files
             </Button>
             <Button variant="destructive" onClick={() => setConfirm(true)}>
               Erase local data
@@ -277,52 +316,7 @@ export function LibraryPage({
           </AlertDialog>
         </div>
       ) : (
-        <>
-          <p className="hint">
-            {kind === "recent"
-              ? "Recently opened tools in this browser."
-              : "Tools you have starred in this browser."}
-          </p>
-          <div className="tile-grid library-grid">
-            {l[kind]
-              .filter((id) => byId.has(id) && liveIds.includes(id))
-              .map((id) => {
-                const t = byId.get(id)!
-                return (
-                  <Link
-                    key={id}
-                    href={"/tools/" + id + "/"}
-                    className="tile launch"
-                  >
-                    <Badge variant="secondary">{t.owner}</Badge>
-                    <h3>{t.name}</h3>
-                    <p>{t.summary}</p>
-                  </Link>
-                )
-              })}
-          </div>
-          {!l[kind].length && (
-            <Empty className="border">
-              <EmptyHeader>
-                <EmptyTitle role="heading" aria-level={2}>
-                  {kind === "favorites"
-                    ? "No favorites yet"
-                    : "No recent tools"}
-                </EmptyTitle>
-                <EmptyDescription>
-                  {kind === "favorites"
-                    ? "Star a tool from its workspace to keep it here."
-                    : "Open a tool to start your local history."}
-                </EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>
-                <Link className="underline" href="/">
-                  Browse tools
-                </Link>
-              </EmptyContent>
-            </Empty>
-          )}
-        </>
+        <LibrarySections kind={kind} />
       )}
     </main>
   )

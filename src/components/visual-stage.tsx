@@ -46,6 +46,7 @@ const bytes = (n: number) =>
     : (n / 1024).toFixed(1) + " KB"
 export function VisualStage(p: {
   id: string
+  reopen: string
   spec: Spec
   file: File | null
   source: string
@@ -402,6 +403,11 @@ export function VisualStage(p: {
           }
         }}
       >
+        {p.reopen && (
+          <p className="reopen-note" role="status">
+            Choose {p.reopen} again to continue.
+          </p>
+        )}
         {!p.file ? (
           <FilePicker
             label="Open a local file"

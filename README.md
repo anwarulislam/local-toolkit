@@ -15,7 +15,7 @@ Visit [localhost on port 3000](http://localhost:3000). No database, account, API
 
 ## Open a file
 
-Use **Open files** in the left navigation (the folder button in the top bar on a phone) or drop a file on the dashboard. Choose a suggested tool to open the same file there. Unknown formats can go to File Inspector. Files stay in this tab and are lost on refresh.
+Use **Open files** in the left navigation (the folder button in the top bar on a phone) or drop a file on the dashboard. Choose a suggested tool to open the same file there. Unknown formats can go to File Inspector. Recent keeps up to 30 file entries and 30 tool visits in this browser. File entries include names, sizes and small image previews. To reopen a file after refresh, choose it again or enable **Keep copies of recent files** in Settings before opening it. Copies are off by default and limited to 25 MiB per file.
 
 | Tool              | After opening an image                                                                                                                                                                                                                      |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

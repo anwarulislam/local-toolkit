@@ -1,5 +1,7 @@
 "use client"
 import { useEffect, useRef, useState } from "react"
+import { rememberFile } from "./use-library"
+import { consumeReopenHint } from "@/core/reopen"
 import { pageHandoff } from "@/core/handoff"
 import { byId } from "@/catalog"
 import { readMarks } from "@/core/engines/annotations"
@@ -29,6 +31,7 @@ function useUrl(blob?: Blob) {
   return url
 }
 export function Workspace({ id }: { id: string }) {
+  const [reopen, setReopen] = useState("")
   const spec = describeTool(id)
   const studio = id === "screenshot-studio",
     defaults = () =>
@@ -151,6 +154,9 @@ export function Workspace({ id }: { id: string }) {
   function loadFiles(list: FileList | File[] | null) {
     if (spec.input === "none") return
     if (!list?.length) return
+    for (const f of spec.input === "files" ? Array.from(list) : [list[0]])
+      void rememberFile(f, id)
+    setReopen("")
     if (spec.input === "files") {
       reset()
       setFiles((prev) => [...prev, ...Array.from(list)])
@@ -158,7 +164,11 @@ export function Workspace({ id }: { id: string }) {
     } else void load(list[0])
   }
   useEffect(() => {
-    const consume = () => loadFiles(pageHandoff.take(id))
+    const consume = () => {
+      loadFiles(pageHandoff.take(id))
+      const hint = consumeReopenHint(id)
+      if (hint) setReopen(hint)
+    }
     const frame = requestAnimationFrame(consume)
     window.addEventListener("local-toolkit-open-files", consume)
     return () => {
@@ -285,6 +295,7 @@ export function Workspace({ id }: { id: string }) {
   if (visual)
     return (
       <VisualStage
+        reopen={reopen}
         id={id}
         spec={spec}
         file={file}
@@ -351,6 +362,11 @@ export function Workspace({ id }: { id: string }) {
     >
       {" "}
       <div className="tool-stage">
+        {reopen && (
+          <p className="reopen-note" role="status">
+            Choose {reopen} again to continue.
+          </p>
+        )}
         <section
           className="panel"
           onDragOver={(e) => e.preventDefault()}

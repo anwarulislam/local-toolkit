@@ -1,4 +1,5 @@
 import { ToolIcon } from "@/components/tool-icon"
+import { LibrarySections } from "@/components/library-views"
 import { Drop } from "@/components/drop"
 import { Catalog } from "@/components/catalog"
 
@@ -76,6 +77,10 @@ export default function Home() {
           </Link>
         ))}
       </nav>
+      <div className="library-shelves">
+        <LibrarySections kind="recent" compact />
+        <LibrarySections kind="favorites" compact />
+      </div>
       <Catalog />
     </main>
   )
