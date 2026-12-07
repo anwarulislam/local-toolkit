@@ -1,4 +1,5 @@
 "use client"
+import { ToolIcon } from "@/components/tool-icon"
 import { useMemo, useState } from "react"
 import Link from "next/link"
 import { ArrowUpRight, Search, Layers3 } from "lucide-react"
@@ -98,7 +99,10 @@ export function Catalog({ category }: { category?: string }) {
           const content = (
             <>
               <div className="tile-top">
-                <Badge variant="secondary">{t.owner}</Badge>
+                <span className="tool-inline">
+                  <ToolIcon id={t.id} />
+                  <Badge variant="secondary">{t.owner}</Badge>
+                </span>
                 {live ? <ArrowUpRight size={18} /> : <small>Planned</small>}
               </div>
               <h3>{t.name}</h3>

@@ -1,5 +1,6 @@
+import { ToolIcon } from "@/components/tool-icon"
 import Link from "next/link"
-import { ArrowUpRight, PanelsTopLeft, Minimize2, Scaling } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { collectionIcons } from "@/components/collection-icons"
 import { liveIds } from "@/core/manifest"
@@ -52,11 +53,7 @@ export default async function Page({ params }: Props) {
           <h2>Featured</h2>
           <div className="featured-grid">
             {featured.map((id, i) => {
-              const t = byId.get(id)!,
-                Glyph =
-                  category === "images"
-                    ? [PanelsTopLeft, Minimize2, Scaling][i]
-                    : Icon
+              const t = byId.get(id)!
               return (
                 <Link key={id} href={"/tools/" + id + "/"}>
                   <Card>
@@ -65,7 +62,7 @@ export default async function Page({ params }: Props) {
                       <span>Featured</span>
                     </div>
                     <div className={"feature-art art-" + i} aria-hidden>
-                      <Glyph />
+                      <ToolIcon id={id} />
                     </div>
                     <CardContent>
                       <h3>{t.name}</h3>
@@ -87,7 +84,10 @@ export default async function Page({ params }: Props) {
           <div>
             {quick.map((id) => (
               <Link key={id} href={"/tools/" + id + "/"}>
-                {byId.get(id)?.name}
+                <span className="tool-inline">
+                  <ToolIcon id={id} />
+                  {byId.get(id)?.name}
+                </span>
                 <ArrowUpRight size={14} />
               </Link>
             ))}

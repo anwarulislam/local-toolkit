@@ -1,7 +1,8 @@
 "use client"
+import { ToolIcon } from "@/components/tool-icon"
 import Link from "next/link"
 import { useState } from "react"
-import { ArrowLeft, ImageIcon, Wrench, Workflow } from "lucide-react"
+import { Workflow } from "lucide-react"
 import { byId, collections } from "@/catalog"
 import { liveIds } from "@/core/manifest"
 import { LibraryActions } from "./library"
@@ -31,8 +32,7 @@ export function BenchFrame({
 }) {
   const tool = byId.get(id)!,
     [related, setRelated] = useState(false),
-    c = collections.find((v) => v.id === tool.owner)!,
-    Icon = visual ? ImageIcon : Wrench
+    c = collections.find((v) => v.id === tool.owner)!
   return (
     <div className="bench" data-visual={visual}>
       <header className="bench-header">
@@ -41,8 +41,7 @@ export function BenchFrame({
           href={"/" + c.id + "/"}
           aria-label={"Back to " + c.name}
         >
-          <Icon />
-          <ArrowLeft />
+          <ToolIcon id={id} />
         </Link>
         <div className="bench-name">
           <Link href={"/" + c.id + "/"}>{c.name}</Link>
@@ -96,7 +95,10 @@ export function BenchFrame({
                   onClick={() => setRelated(false)}
                   href={"/tools/" + v + "/"}
                 >
-                  {byId.get(v)?.name}
+                  <span className="tool-inline">
+                    <ToolIcon id={v} />
+                    {byId.get(v)?.name}
+                  </span>
                 </Link>
               ))}
           </div>

@@ -948,3 +948,106 @@
 .dashboard-intro [data-slot="empty"] {
   background: color-mix(in srgb, var(--card) 65%, var(--background));
 }
+.tool-glyph {
+  --glyph-bg: #ded6ff;
+  --glyph-ink: #4e2499;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--glyph-ink);
+  background: var(--glyph-bg);
+}
+.tool-glyph svg {
+  width: 56%;
+  height: 56%;
+  stroke-width: 2;
+  flex: none;
+}
+.tool-glyph[data-category="images"] {
+  --glyph-bg: #d6ceff;
+  --glyph-ink: #4933a1;
+}
+.tool-glyph[data-category="pdf"] {
+  --glyph-bg: #ffcfc6;
+  --glyph-ink: #98322c;
+}
+.tool-glyph[data-category="data"] {
+  --glyph-bg: #ceedb5;
+  --glyph-ink: #315a1d;
+}
+.tool-glyph[data-category="developer"] {
+  --glyph-bg: #c5ddff;
+  --glyph-ink: #194d90;
+}
+.tool-glyph[data-category="text"] {
+  --glyph-bg: #ffdf96;
+  --glyph-ink: #784505;
+}
+.tool-glyph[data-category="design"] {
+  --glyph-bg: #ffc7e4;
+  --glyph-ink: #912654;
+}
+.tool-glyph[data-category="files"] {
+  --glyph-bg: #b8eddb;
+  --glyph-ink: #175948;
+}
+.tool-glyph[data-category="utilities"] {
+  --glyph-bg: #ffcd9c;
+  --glyph-ink: #783902;
+}
+.tool-glyph[data-category="business"],
+.tool-glyph[data-category="career"] {
+  --glyph-bg: #e9d1b6;
+  --glyph-ink: #613d1b;
+}
+.tool-glyph[data-category="social"] {
+  --glyph-bg: #ffcfda;
+  --glyph-ink: #922a4c;
+}
+.tool-glyph[data-category="security"] {
+  --glyph-bg: #b5eaf0;
+  --glyph-ink: #175966;
+}
+.tool-glyph[data-category="media"] {
+  --glyph-bg: #ebcfff;
+  --glyph-ink: #622688;
+}
+.app-links .tool-glyph {
+  width: 24px;
+  height: 24px;
+}
+.rail-shortcuts a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rail-shortcuts .tool-glyph {
+  width: 20px;
+  height: 20px;
+}
+.feature-art .tool-glyph {
+  width: 74px;
+  height: 74px;
+  box-shadow: 4px 4px 0 var(--border);
+}
+.feature-art .tool-glyph svg {
+  width: 54%;
+  height: 54%;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.tool-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.bench-icon .tool-glyph {
+  height: 100%;
+  width: 100%;
+}

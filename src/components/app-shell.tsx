@@ -1,4 +1,5 @@
 "use client"
+import { CategoryIcon, ToolIcon } from "@/components/tool-icon"
 import { useState } from "react"
 import { usePathname } from "next/navigation"
 import Link from "next/link"
@@ -24,7 +25,7 @@ import {
   SheetHeader,
   SheetTrigger,
 } from "./ui/sheet"
-import { collectionIcons } from "./collection-icons"
+
 function NavContents({ path, close }: { path: string; close?: () => void }) {
   const slug = path.split("/")[2],
     owner = byId.get(slug)?.owner ?? path.split("/")[1]
@@ -51,8 +52,7 @@ function NavContents({ path, close }: { path: string; close?: () => void }) {
       })}
       <p className="rail-label">Tools</p>
       {collections.map((c) => {
-        const Icon = collectionIcons[c.id],
-          current = c.id === owner
+        const current = c.id === owner
         return (
           <div key={c.id}>
             <Link
@@ -62,7 +62,7 @@ function NavContents({ path, close }: { path: string; close?: () => void }) {
               className={current ? "current-collection" : ""}
               aria-current={path === "/" + c.id + "/" ? "page" : undefined}
             >
-              <Icon />
+              <CategoryIcon id={c.id} />
               <span>{c.name}</span>
               <small>{c.ids.length}</small>
             </Link>
@@ -80,6 +80,7 @@ function NavContents({ path, close }: { path: string; close?: () => void }) {
                     onClick={close}
                     aria-current={id === slug ? "page" : undefined}
                   >
+                    <ToolIcon id={id} />
                     {byId.get(id)?.name}
                   </Link>
                 ))}

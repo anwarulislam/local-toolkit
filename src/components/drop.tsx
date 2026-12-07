@@ -1,4 +1,5 @@
 "use client"
+import { ToolIcon } from "@/components/tool-icon"
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowUpRight, ClipboardPaste, FolderOpen } from "lucide-react"
@@ -183,6 +184,7 @@ export function Drop({
                       variant="outline"
                       onClick={() => launch(id)}
                     >
+                      <ToolIcon id={id} />
                       {byId.get(id)?.name}
                       <ArrowUpRight data-icon="inline-end" />
                     </Button>

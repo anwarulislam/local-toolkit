@@ -1,6 +1,7 @@
+import { ToolIcon } from "@/components/tool-icon"
 import { Drop } from "@/components/drop"
 import { Catalog } from "@/components/catalog"
-import { collectionIcons } from "@/components/collection-icons"
+
 import { collections, byId } from "@/catalog"
 import { liveIds } from "@/core/manifest"
 import { ArrowUpRight } from "lucide-react"
@@ -50,13 +51,10 @@ export default function Home() {
             {shortcuts
               .filter((id) => liveIds.includes(id))
               .map((id) => {
-                const t = byId.get(id)!,
-                  Icon = collectionIcons[t.owner]
+                const t = byId.get(id)!
                 return (
                   <Link key={id} href={"/tools/" + id + "/"}>
-                    <span className="quick-glyph">
-                      <Icon />
-                    </span>
+                    <ToolIcon id={id} />
                     <span>
                       <strong>{t.name}</strong>
                       <small>{t.summary}</small>
