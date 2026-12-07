@@ -3108,3 +3108,61 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
 .waveform {
   position: relative;
 }
+.analysis-workspace {
+  max-width: none;
+}
+.audio-card audio {
+  width: 100%;
+}
+.waveform-preview {
+  width: 100%;
+  aspect-ratio: 5;
+  overflow: hidden;
+}
+.waveform-preview img,
+.spectrum-plot img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.audio-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 0.75rem;
+}
+.audio-stats > [data-slot="card"] {
+  padding: 0.8rem;
+  gap: 0.3rem;
+}
+.audio-stats strong,
+.frequency-axis,
+.time-axis {
+  font-family: var(--font-mono), monospace;
+}
+.spectrum-plot {
+  background: #0a0a12;
+  position: relative;
+  aspect-ratio: 1200/420;
+}
+.frequency-axis {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: white;
+}
+.frequency-axis small {
+  position: absolute;
+  left: 6px;
+  background: #000b;
+  padding: 0 3px;
+  font-size: 0.6rem;
+}
+.time-axis {
+  display: flex;
+  justify-content: space-between;
+}
+.spectrum-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: center;
+}
