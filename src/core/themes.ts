@@ -11,4 +11,4 @@ export const isPalette = (v: unknown): v is Palette =>
 export const libraryKey = "local-toolkit:library:v1",
   legacyLibraryKey = "browser-toolkit:library:v1"
 // Apply the saved palette before the first paint of a static page.
-export const themeBoot = `try{const d=JSON.parse(localStorage.getItem(${JSON.stringify(libraryKey)})||localStorage.getItem(${JSON.stringify(legacyLibraryKey)})||'{}');const el=document.documentElement;if(d.version===1){if(${JSON.stringify(palettes.map((p) => p.id))}.includes(d.palette))el.dataset.palette=d.palette;el.classList.toggle('dark',d.theme==='dark'||(d.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))}}catch{}`
+export const themeBoot = `try{const d=JSON.parse(localStorage.getItem(${JSON.stringify(libraryKey)})||localStorage.getItem(${JSON.stringify(legacyLibraryKey)})||'null');const el=document.documentElement;const mode=d?.version===1?d.theme:null;if(d?.version===1&&${JSON.stringify(palettes.map((p) => p.id))}.includes(d.palette))el.dataset.palette=d.palette;el.classList.toggle('dark',mode==='dark'||(mode!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))}catch{}`

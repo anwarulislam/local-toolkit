@@ -16,11 +16,22 @@ export async function checkNavigation(browser: Browser, base: URL) {
       await rail.getByRole("button", { name: "Open files" }).count(),
       0,
     )
+    assert.ok(
+      await main
+        .getByRole("radio", { name: "System", exact: true })
+        .isChecked(),
+    )
+    const light = main.getByRole("radio", { name: "Light", exact: true })
+    await light.click()
+    await light.press("ArrowRight")
+    assert.ok(
+      await main.getByRole("radio", { name: "Dark", exact: true }).isChecked(),
+    )
     const paints = new Set<string>()
     for (const { id, name } of palettes) {
-      await main.getByRole("button", { name, exact: true }).click()
+      await main.getByRole("radio", { name, exact: true }).click()
       for (const mode of ["Light", "Dark"]) {
-        await main.getByRole("button", { name: mode, exact: true }).click()
+        await main.getByRole("radio", { name: mode, exact: true }).click()
         await p.waitForFunction(
           ({ id, dark }) =>
             document.documentElement.dataset.palette === id &&
@@ -35,7 +46,7 @@ export async function checkNavigation(browser: Browser, base: URL) {
       }
     }
     assert.equal(paints.size, 10)
-    await main.getByRole("button", { name: "System", exact: true }).click()
+    await main.getByRole("radio", { name: "System", exact: true }).click()
     await p.emulateMedia({ colorScheme: "light" })
     await p.waitForFunction(
       () => !document.documentElement.classList.contains("dark"),

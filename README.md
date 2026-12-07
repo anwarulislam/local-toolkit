@@ -126,6 +126,6 @@ const compatibleToolIds = suggestTools(await recognizeFiles(files))
 
 Settings stores the workspace palette, light/dark/system mode and desktop sidebar width in this browser. Iris, Lagoon, Ember, Tide and Berry each include both modes. System follows changes to the device setting. Reduced-motion preferences disable the sidebar spring and animated transitions.
 
-Hover over a desktop sidebar category to search its available tools. You can also focus its button, press Enter, type a query and use the arrow keys and Enter to open a result. Escape dismisses the menu. On a phone, open Browse navigation and tap a category to search it. [View Settings](docs/screenshots/settings-themes.png) · [View the searchable sidebar](docs/screenshots/sidebar-search.png).
+Hover over a desktop sidebar category to search its available tools. You can also focus its button, press Enter, type a query and use the arrow keys and Enter to open a result. Escape dismisses the menu. On a phone, open Browse navigation and tap a category to search it. [Light appearance](docs/screenshots/settings-themes.png) · [Dark appearance](docs/screenshots/settings-dark.png) · [View the searchable sidebar](docs/screenshots/sidebar-search.png).
 
 [The contact page](src/app/contact/page.tsx) provides separate email drafts for bugs, tool requests and feedback. When hosting your own copy, set `NEXT_PUBLIC_CONTACT_EMAIL` before building to use your inbox. Optionally set `NEXT_PUBLIC_SUPPORT_URL` for your support destination. The default support link opens Contact.

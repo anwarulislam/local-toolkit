@@ -115,7 +115,7 @@ try {
   await page.keyboard.press("Enter")
   await page.waitForURL("**/tools/json-formatter/")
   await page.goto(new URL("/settings/", server.url).href)
-  await page.getByRole("button", { name: "Dark", exact: true }).click()
+  await page.getByRole("radio", { name: "Dark", exact: true }).click()
   await page.waitForFunction(() =>
     document.documentElement.classList.contains("dark"),
   )

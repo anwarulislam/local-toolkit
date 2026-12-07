@@ -6,7 +6,7 @@ import { Sun, Moon, Laptop, Trash2 } from "lucide-react"
 import { palettes } from "@/core/themes"
 import { supportUrl } from "@/core/contact"
 import { dispatch, useLibrary, estimatedLibraryBytes } from "./use-library"
-import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group"
+import { RadioGroup, RadioGroupItem } from "./ui/radio-group"
 import { Switch } from "./ui/switch"
 import { Button, buttonVariants } from "./ui/button"
 import {
@@ -91,50 +91,50 @@ export function SettingsPage() {
         title="Theme"
         detail="Choose a light or dark workspace, or follow your device with System."
       >
-        <ToggleGroup
+        <RadioGroup
           className="pref-choices modes"
           aria-label="Appearance"
-          value={[l.theme]}
+          value={l.theme}
           onValueChange={(v) => {
-            const m = modes.find((m) => m[0] === v[0])
+            const m = modes.find((m) => m[0] === v)
             if (m) dispatch({ type: "theme", theme: m[0] })
           }}
         >
           {modes.map(([id, name, Icon]) => (
-            <ToggleGroupItem key={id} value={id}>
-              <span className={"mode-preview " + id} />
+            <RadioGroupItem key={id} value={id}>
+              <span className={"mode-preview mode-" + id} />
               <span>
                 <Icon />
                 {name}
               </span>
-            </ToggleGroupItem>
+            </RadioGroupItem>
           ))}
-        </ToggleGroup>
+        </RadioGroup>
       </Row>
       <Row
         title="Color palette"
         detail="Pick the colors for your workspace. Every palette has a light and a dark version."
       >
-        <ToggleGroup
+        <RadioGroup
           aria-label="Color palette"
           className="pref-choices palettes"
-          value={[l.palette]}
+          value={l.palette}
           onValueChange={(v) => {
-            const p = palettes.find((p) => p.id === v[0])
+            const p = palettes.find((p) => p.id === v)
             if (p) dispatch({ type: "palette", palette: p.id })
           }}
         >
           {palettes.map((p) => (
-            <ToggleGroupItem key={p.id} value={p.id}>
+            <RadioGroupItem key={p.id} value={p.id}>
               <span className="palette-preview">
                 {p.swatches.map((c) => (
                   <i key={c} style={{ background: c }} />
                 ))}
               </span>
               <span>{p.name}</span>
-            </ToggleGroupItem>
+            </RadioGroupItem>
           ))}
-        </ToggleGroup>
+        </RadioGroup>
       </Row>
       <Row
         title="Recent files"

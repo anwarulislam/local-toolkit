@@ -62,7 +62,7 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-.pref-choices [data-slot="toggle-group-item"] {
+.pref-choices [data-slot="radio-group-item"] {
   height: auto;
   display: grid;
   justify-items: stretch;
@@ -72,11 +72,11 @@
   border: 1px solid var(--border);
   border-radius: 10px;
 }
-.pref-choices [aria-pressed="true"] {
+.pref-choices [aria-checked="true"] {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
-.pref-choices [data-slot="toggle-group-item"] > span:last-child {
+.pref-choices [data-slot="radio-group-item"] > span:last-child {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -95,10 +95,10 @@
 .mode-preview {
   background: linear-gradient(to right, #faf9f5 72%, #212028 72%);
 }
-.mode-preview.dark {
+.mode-preview.mode-dark {
   background: linear-gradient(to right, #212028 72%, #faf9f5 72%);
 }
-.mode-preview.system {
+.mode-preview.mode-system {
   background: linear-gradient(to right, #faf9f5 50%, #212028 50%);
 }
 .palette-preview {
@@ -172,4 +172,19 @@
 }
 :root.dark {
   color-scheme: dark;
+}
+
+.pref-choices [data-slot="radio-group-item"] {
+  width: auto;
+  aspect-ratio: auto;
+  color: var(--foreground);
+  cursor: pointer;
+}
+.pref-choices [data-slot="radio-group-item"]::after {
+  inset: 0;
+}
+.pref-choices [data-slot="radio-group-item"]:focus-visible {
+  box-shadow:
+    0 0 0 4px var(--card),
+    0 0 0 6px var(--ring);
 }
