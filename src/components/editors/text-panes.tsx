@@ -1,0 +1,120 @@
+"use client"
+import { useState, useEffect, useRef } from "react"
+import { Copy, FolderOpen, X, Check } from "lucide-react"
+import { Input } from "../ui/input"
+import { Button } from "../ui/button"
+import { Textarea } from "../ui/textarea"
+import { useTextSource } from "./use-text-source"
+export function TextPanes({
+  id,
+  sourceLabel,
+  resultLabel,
+  source,
+  result,
+  change,
+  children,
+}: {
+  id: string
+  sourceLabel: string
+  resultLabel: string
+  source: string
+  result: string
+  change: (s: string) => void
+  children?: React.ReactNode
+}) {
+  const picker = useRef<HTMLInputElement>(null),
+    [copied, setCopied] = useState(false)
+  const { load, notice, setNotice, cancel } = useTextSource(id, change)
+  useEffect(() => setCopied(false), [result])
+  return (
+    <>
+      {notice && <p role="status">{notice}</p>}
+      <div className="editor-panes">
+        <section
+          className="editor-pane"
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            void load(e.dataTransfer.files[0])
+          }}
+        >
+          <div className="editor-pane-head">
+            <span>{sourceLabel}</span>
+            <Input
+              type="file"
+              className="hidden"
+              aria-label="Open a local file"
+              ref={picker}
+              onChange={(e) => {
+                void load(e.target.files?.[0])
+                e.target.value = ""
+              }}
+            />
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              aria-label="Open file"
+              onClick={() => picker.current?.click()}
+            >
+              <FolderOpen />
+            </Button>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              aria-label="Clear"
+              onClick={() => {
+                cancel()
+                change("")
+                setNotice("")
+              }}
+            >
+              <X />
+            </Button>
+          </div>
+          <Textarea
+            aria-label={sourceLabel}
+            value={source}
+            spellCheck={false}
+            onChange={(e) => {
+              cancel()
+              setNotice("")
+              change(e.target.value)
+            }}
+          />
+        </section>
+        <section className="editor-pane">
+          <div className="editor-pane-head">
+            <span>{resultLabel}</span>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              aria-label={"Copy " + resultLabel.toLowerCase()}
+              disabled={!result}
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(result)
+                  setCopied(true)
+                  setNotice("")
+                } catch {
+                  setNotice(
+                    "Clipboard access is unavailable. Select the result to copy it.",
+                  )
+                }
+              }}
+            >
+              {copied ? <Check /> : <Copy />}
+            </Button>
+          </div>
+          <Textarea
+            aria-label={resultLabel}
+            value={result}
+            readOnly
+            spellCheck={false}
+          />
+          {children}
+        </section>
+      </div>
+    </>
+  )
+}

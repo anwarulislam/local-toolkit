@@ -11,7 +11,9 @@ import { csvSpecs } from "./engines/csv-specs"
 import { imageSpecs } from "./engines/image-specs"
 import { jsonSpecs } from "./engines/json-specs"
 import { effectsSpecs } from "./engines/effects-specs"
+import { codecsSpecs } from "./engines/codecs-specs"
 export const groups = {
+  codecs: codecsSpecs,
   effects: effectsSpecs,
   batch: batchSpecs,
   studio: studioSpecs,

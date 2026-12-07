@@ -1630,3 +1630,90 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   max-height: 100%;
   object-fit: contain;
 }
+.editor-workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 320px;
+  gap: 12px;
+  padding: 16px;
+}
+.editor-toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.editor-segments {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.editor-segments > span,
+.editor-pane-head {
+  font-size: 12px;
+  font-weight: 600;
+}
+.editor-panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 180px;
+  flex: 1;
+}
+.editor-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.editor-pane-head {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--border);
+}
+.editor-pane-head span:first-child {
+  margin-right: auto;
+}
+.editor-pane textarea {
+  field-sizing: fixed;
+  flex: 1;
+  min-height: 100px;
+  resize: none;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+}
+.editor-pane:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.url-report {
+  max-height: 35%;
+  overflow: auto;
+  font-size: 13px;
+}
+.url-report dl > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 25%) 1fr;
+  padding: 4px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .editor-panes {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, minmax(120px, 1fr));
+  }
+  .editor-workspace {
+    height: auto;
+    min-height: 100%;
+  }
+}
