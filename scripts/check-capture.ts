@@ -11,12 +11,16 @@ export async function checkCapture(browser: Browser, url: URL) {
         c.width = 160
         c.height = 100
         const t = c.captureStream(8).getVideoTracks()[0]
+        let frame = 0
         const timer = setInterval(() => {
           const x = c.getContext("2d")!
-          x.fillStyle = "orange"
+          x.fillStyle = frame++ % 2 ? "orange" : "navy"
+          c.dataset.frames = String(frame)
           x.fillRect(0, 0, 160, 100)
           if (t.readyState === "ended") clearInterval(timer)
         }, 65)
+        c.hidden = true
+        document.body.append(c)
         s.addTrack(t)
       }
       if (o.audio) {
@@ -57,18 +61,32 @@ export async function checkCapture(browser: Browser, url: URL) {
         assert.equal(v.getUint32(20), 100)
       } else {
         await p.getByRole("button", { name: "Record", exact: true }).click()
-        await p.waitForTimeout(450)
+        if (id !== "voice-recorder")
+          await p.waitForFunction(
+            () =>
+              Number(
+                document.querySelector<HTMLCanvasElement>("canvas[data-frames]")
+                  ?.dataset.frames,
+              ) >= 12,
+          )
+        else await p.waitForTimeout(800)
         await p.getByRole("button", { name: "Pause", exact: true }).click()
         await p.getByRole("button", { name: "Resume", exact: true }).click()
-        await p.waitForTimeout(400)
+        await p.waitForTimeout(800)
         await p.getByRole("button", { name: "Stop", exact: true }).click()
+        const save = p.getByRole("button", {
+          name:
+            id === "voice-recorder" ? "Download WAV" : /^Download (WEBM|MP4)$/,
+        })
+        try {
+          await save.waitFor({ timeout: 12000 })
+        } catch {
+          throw Error(
+            id + " failed to finish: " + (await p.locator("main").innerText()),
+          )
+        }
         const dl = p.waitForEvent("download")
-        await p
-          .getByRole("button", {
-            name: id === "voice-recorder" ? "Download WAV" : "Download WEBM",
-            exact: true,
-          })
-          .click()
+        await save.click()
         const raw = await Bun.file((await (await dl).path())!).bytes()
         assert.ok(raw.length > 150)
         if (id === "voice-recorder")
