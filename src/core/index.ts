@@ -75,6 +75,7 @@ const engines: Record<Group, () => Promise<Engine>> = {
   network: async () => (await import("./engines/network")).runNet,
   estimate: async () => (await import("./engines/estimate")).runEstimate,
   "time-zone": async () => (await import("./engines/time-zone")).runZone,
+  science: async () => (await import("./engines/science")).runScience,
   regex: async () => (await import("./engines/regex")).runRegex,
   clean: async () => (await import("./engines/clean")).runClean,
   markdown: async () => (await import("./engines/markdown")).runMarkdown,
