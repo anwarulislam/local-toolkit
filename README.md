@@ -19,6 +19,8 @@ Use **Open files** in the header from any page, press Ctrl+O (⌘O on macOS), or
 
 For screenshots, choose **Screenshot Studio**. Opening an image reveals the options on the right, or in a sheet on a phone. Use **Design** for the frame, background, canvas and export settings. Use **Annotate** to place text, arrows, boxes, highlights, covers or pixelation. **Export screenshot** downloads the current preview.
 
+[View the global uploader](docs/screenshots/open-files.png) · [View the Screenshot Studio workspace](docs/screenshots/screenshot-studio.png)
+
 ## Test, lint and format
 
 | Command                | Purpose                                              |
