@@ -110,7 +110,9 @@ export function Inspector({
   change,
   open,
   setOpen,
+  wrapControls,
 }: {
+  wrapControls?: (controls: React.ReactNode) => React.ReactNode
   name: string
   spec: Spec
   options: Options
@@ -167,6 +169,7 @@ export function Inspector({
       ))}
     </FieldGroup>
   )
+  const content = wrapControls ? wrapControls(controls) : controls
   const trigger = (
     <Button
       variant="outline"
@@ -189,7 +192,7 @@ export function Inspector({
                 Adjust settings for this tool.
               </SheetDescription>
             </SheetHeader>
-            <div className="px-4">{controls}</div>
+            <div className="px-4">{content}</div>
             <SheetFooter>
               <SheetClose render={<Button />}>Back to workspace</SheetClose>
             </SheetFooter>
@@ -215,7 +218,7 @@ export function Inspector({
             </Button>
           </CardAction>
         </CardHeader>
-        <CardContent>{controls}</CardContent>
+        <CardContent>{content}</CardContent>
       </Card>
     </aside>
   )

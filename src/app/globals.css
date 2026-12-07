@@ -676,3 +676,24 @@ footer {
   object-fit: contain;
   display: block;
 }
+.studio-active .tool-stage > section:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 12px;
+}
+.studio-active .tool-stage > section:first-child .toolbar {
+  margin: 0;
+  flex-wrap: wrap;
+}
+.studio-preview.placing {
+  cursor: crosshair;
+}
+main:has(.studio-active) .tool-head {
+  margin-block: 12px;
+}
+main:has(.studio-active) .tool-head h1 {
+  font-size: clamp(1.75rem, 3vw, 2.8rem);
+}

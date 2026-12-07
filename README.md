@@ -13,6 +13,12 @@ bun run dev
 
 Visit [localhost on port 3000](http://localhost:3000). No database, account, API key or environment file is needed. If the port is busy, run `bun run dev --port 3001`. Stop the process with Ctrl+C.
 
+## Open a file
+
+Use **Open files** in the header from any page, press Ctrl+O (⌘O on macOS), or drop files on the dashboard. Select one of the suggested tools to carry your files into it. Unknown formats can go to File Inspector. The selection stays in this tab and is lost on refresh.
+
+For screenshots, choose **Screenshot Studio**. Opening an image reveals the options on the right, or in a sheet on a phone. Use **Design** for the frame, background, canvas and export settings. Use **Annotate** to place text, arrows, boxes, highlights, covers or pixelation. **Export screenshot** downloads the current preview.
+
 ## Test, lint and format
 
 | Command                | Purpose                                              |

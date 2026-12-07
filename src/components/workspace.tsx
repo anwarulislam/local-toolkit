@@ -2,6 +2,10 @@
 import { useEffect, useRef, useState } from "react"
 import { pageHandoff } from "@/core/handoff"
 import { byId } from "@/catalog"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs"
+import { StudioAnnotations } from "./studio-annotations"
+import { readMarks } from "@/core/engines/annotations"
+import { sourcePoint } from "@/core/engines/studio-layout"
 import { Inspector } from "./inspector"
 import { FilePicker } from "./file-picker"
 import { Badge } from "./ui/badge"
@@ -30,6 +34,9 @@ export function Workspace({ id }: { id: string }) {
   const studio = id === "screenshot-studio",
     defaults = () =>
       Object.fromEntries(spec.fields.map((f) => [f.key, f.initial])) as Options
+  const [studioTab, setStudioTab] = useState("design"),
+    [markIndex, setMarkIndex] = useState(0)
+  const replaceInput = useRef<HTMLInputElement>(null)
   const [past, setPast] = useState<Options[]>([]),
     [future, setFuture] = useState<Options[]>([])
   const isFile = spec.input === "file" || spec.input === "files"
@@ -82,6 +89,8 @@ export function Workspace({ id }: { id: string }) {
     const ticket = ++fileRead.current
     if (spec.input === "file") {
       if (studio) {
+        setStudioTab("design")
+        setMarkIndex(0)
         setOptions(defaults())
         setPast([])
         setFuture([])
@@ -189,12 +198,55 @@ export function Workspace({ id }: { id: string }) {
     a.click()
     setTimeout(() => URL.revokeObjectURL(u), 1000)
   }
+  const marks = studio ? readMarks(String(options.annotations)) : []
+  function positionMark(e: React.PointerEvent<HTMLImageElement>) {
+    if (
+      !studio ||
+      studioTab !== "annotate" ||
+      busy ||
+      !marks.length ||
+      !result?.metrics
+    )
+      return
+    const el = e.currentTarget,
+      r = el.getBoundingClientRect(),
+      scale = Math.min(r.width / el.naturalWidth, r.height / el.naturalHeight),
+      dw = el.naturalWidth * scale,
+      dh = el.naturalHeight * scale
+    const point = sourcePoint(
+      (e.clientX - r.left - (r.width - dw) / 2) / dw,
+      (e.clientY - r.top - (r.height - dh) / 2) / dh,
+      Number(result.metrics["Source width"]),
+      Number(result.metrics["Source height"]),
+      options,
+    )
+    if (!point) return
+    const selection = Math.min(markIndex, marks.length - 1),
+      next = marks.map((m, j) =>
+        j === selection
+          ? {
+              ...m,
+              x: Math.max(
+                0,
+                Math.min(100 - m.w, Math.round(point.x - m.w / 2)),
+              ),
+              y: Math.max(
+                0,
+                Math.min(100 - m.h, Math.round(point.y - m.h / 2)),
+              ),
+            }
+          : m,
+      )
+    change("annotations", JSON.stringify(next))
+  }
   const hasFile = !!file || files.length > 0,
     hasInspector = spec.fields.length > 0 && (!isFile || hasFile)
   return (
     <div
       className={
-        "tool-layout" + (hasInspector && inspector ? " with-inspector" : "")
+        "tool-layout" +
+        (studio && hasFile ? " studio-active" : "") +
+        (hasInspector && inspector ? " with-inspector" : "")
       }
     >
       {hasInspector && (
@@ -205,6 +257,30 @@ export function Workspace({ id }: { id: string }) {
           change={change}
           open={inspector}
           setOpen={setInspector}
+          wrapControls={
+            studio
+              ? (design) => (
+                  <Tabs
+                    value={studioTab}
+                    onValueChange={(v) => setStudioTab(String(v))}
+                  >
+                    <TabsList className="w-full">
+                      <TabsTrigger value="design">Design</TabsTrigger>
+                      <TabsTrigger value="annotate">Annotate</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="design">{design}</TabsContent>
+                    <TabsContent value="annotate">
+                      <StudioAnnotations
+                        marks={marks}
+                        index={markIndex}
+                        select={setMarkIndex}
+                        save={(v) => change("annotations", JSON.stringify(v))}
+                      />
+                    </TabsContent>
+                  </Tabs>
+                )
+              : undefined
+          }
         />
       )}
       <div className="tool-stage">
@@ -224,30 +300,32 @@ export function Workspace({ id }: { id: string }) {
             }
           }}
         >
-          <div className="panel-title">
-            <h2>
-              {isFile
-                ? hasFile
-                  ? "Source files"
-                  : "Open a file"
-                : spec.input === "none"
-                  ? "Generate"
-                  : "Input"}
-            </h2>
-            {spec.example && (
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => {
-                  reset()
-                  fileRead.current++
-                  setText(spec.example!)
-                }}
-              >
-                Use example
-              </Button>
-            )}
-          </div>
+          {!(studio && file) && (
+            <div className="panel-title">
+              <h2>
+                {isFile
+                  ? hasFile
+                    ? "Source files"
+                    : "Open a file"
+                  : spec.input === "none"
+                    ? "Generate"
+                    : "Input"}
+              </h2>
+              {spec.example && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    reset()
+                    fileRead.current++
+                    setText(spec.example!)
+                  }}
+                >
+                  Use example
+                </Button>
+              )}
+            </div>
+          )}
           {isFile && !hasFile && (
             <FilePicker
               label="Open a local file"
@@ -270,7 +348,7 @@ export function Workspace({ id }: { id: string }) {
               {file?.name ?? files.length + " files selected"}
             </p>
           )}
-          {(spec.input === "text" || (isFile && hasFile)) && (
+          {(spec.input === "text" || (!studio && isFile && hasFile)) && (
             <label className="field">
               {hasFile
                 ? spec.input === "files"
@@ -341,10 +419,37 @@ export function Workspace({ id }: { id: string }) {
               />
             </label>
           )}
-          {spec.note && <p className="hint">{spec.note}</p>}
+          {spec.note && (!studio || !file) && (
+            <p className="hint">{spec.note}</p>
+          )}
           <div className="toolbar">
             {studio && file && (
               <>
+                <input
+                  hidden
+                  aria-label="Replace screenshot"
+                  ref={replaceInput}
+                  type="file"
+                  accept={spec.accept}
+                  onChange={(e) => {
+                    loadFiles(e.target.files)
+                    e.target.value = ""
+                  }}
+                />
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => replaceInput.current?.click()}
+                >
+                  Replace
+                </Button>
+                <Button
+                  size="sm"
+                  disabled={!result || busy || !!error}
+                  onClick={download}
+                >
+                  Export screenshot
+                </Button>
                 <Button
                   size="sm"
                   variant="outline"
@@ -441,7 +546,13 @@ export function Workspace({ id }: { id: string }) {
                     <Compare source={sourceUrl} output={outputUrl} />
                   ) : (
                     <img
-                      className={studio ? "studio-preview" : "result-image"}
+                      onPointerUp={studio ? positionMark : undefined}
+                      className={
+                        studio
+                          ? "studio-preview" +
+                            (studioTab === "annotate" ? " placing" : "")
+                          : "result-image"
+                      }
                       alt={studio ? "Screenshot preview" : "Processed result"}
                       src={outputUrl}
                     />
@@ -458,13 +569,15 @@ export function Workspace({ id }: { id: string }) {
                   </dl>
                 )}
                 <div className="toolbar">
-                  <Button
-                    variant={studio ? "default" : "outline"}
-                    disabled={busy || !!error}
-                    onClick={download}
-                  >
-                    {studio ? "Export screenshot" : "Download"}
-                  </Button>
+                  {!studio && (
+                    <Button
+                      variant="outline"
+                      disabled={busy || !!error}
+                      onClick={download}
+                    >
+                      Download
+                    </Button>
+                  )}
                   {typeof result.value === "string" && (
                     <Button
                       variant="outline"

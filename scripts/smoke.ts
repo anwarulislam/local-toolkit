@@ -233,6 +233,35 @@ try {
     await inspector.getByLabel("Start color", { exact: true }).inputValue(),
     "#db3322",
   )
+  await inspector.getByRole("tab", { name: "Annotate" }).click()
+  await inspector
+    .getByLabel("Annotation tool", { exact: true })
+    .selectOption("Cover")
+  await inspector.getByRole("button", { name: "Add annotation" }).click()
+  // Move the new cover with the keyboard-accessible source coordinates.
+  await inspector.getByLabel("Left (%)", { exact: true }).fill("40")
+  await inspector.getByLabel("Top (%)", { exact: true }).fill("45")
+  const annotatedDownload = page.waitForEvent("download")
+  await page.getByRole("button", { name: "Export screenshot" }).click()
+  const artifact = await annotatedDownload
+  const covered = await page.evaluate(
+    async (b) => {
+      const image = await createImageBitmap(
+        new Blob([Uint8Array.from(atob(b), (v) => v.charCodeAt(0))]),
+      )
+      const ctx = new OffscreenCanvas(image.width, image.height).getContext(
+        "2d",
+      )!
+      ctx.drawImage(image, 0, 0)
+      image.close()
+      return Array.from(ctx.getImageData(88, 88, 1, 1).data)
+    },
+    Buffer.from(
+      await Bun.file((await artifact.path())!).arrayBuffer(),
+    ).toString("base64"),
+  )
+  assert.deepEqual(covered, [23, 23, 23, 255])
+
   await page.getByRole("button", { name: "New screenshot" }).click()
   await page.getByText("Drop an image here", { exact: true }).waitFor()
   assert.equal(await inspector.count(), 0)

@@ -1,5 +1,5 @@
 "use client"
-import { useRef } from "react"
+import { useEffect, useState, useRef } from "react"
 import { FileUp, ImagePlus } from "lucide-react"
 import {
   Empty,
@@ -80,9 +80,13 @@ export function FilePicker({
   )
 }
 export function Shortcut({ letter }: { letter: string }) {
+  const [modifier, setModifier] = useState("Ctrl")
+  useEffect(() => {
+    if (/Mac|iPhone|iPad/i.test(navigator.platform)) setModifier("⌘")
+  }, [])
   return (
     <KbdGroup aria-hidden="true" className="shortcut">
-      <Kbd>Ctrl / ⌘</Kbd>
+      <Kbd>{modifier}</Kbd>
       <Kbd>{letter}</Kbd>
     </KbdGroup>
   )

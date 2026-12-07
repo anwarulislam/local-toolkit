@@ -20,6 +20,7 @@ export const studioSpecs: Spec[] = [
     browser: true,
     accept: ".png,.jpg,.jpeg,.webp,.avif,.gif,.bmp",
     fields: [
+      text("annotations", "Annotations (JSON)", "[]"),
       select("background", "Background style", [
         "Gradient",
         "Solid",
