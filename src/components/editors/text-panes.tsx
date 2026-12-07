@@ -13,6 +13,8 @@ export function TextPanes({
   result,
   change,
   children,
+  sourceActions,
+  resultActions,
 }: {
   id: string
   sourceLabel: string
@@ -21,6 +23,8 @@ export function TextPanes({
   result: string
   change: (s: string) => void
   children?: React.ReactNode
+  sourceActions?: React.ReactNode
+  resultActions?: React.ReactNode
 }) {
   const picker = useRef<HTMLInputElement>(null),
     [copied, setCopied] = useState(false)
@@ -41,6 +45,7 @@ export function TextPanes({
         >
           <div className="editor-pane-head">
             <span>{sourceLabel}</span>
+            {sourceActions}
             <Input
               type="file"
               className="hidden"
@@ -86,6 +91,7 @@ export function TextPanes({
         <section className="editor-pane">
           <div className="editor-pane-head">
             <span>{resultLabel}</span>
+            {resultActions}
             <Button
               size="icon-sm"
               variant="ghost"
