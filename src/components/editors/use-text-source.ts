@@ -3,7 +3,11 @@ import { useState, useRef, useEffect } from "react"
 import { pageHandoff } from "@/core/handoff"
 import { consumeReopenHint } from "@/core/reopen"
 import { rememberFile } from "../use-library"
-export function useTextSource(id: string, change: (s: string) => void) {
+export function useTextSource(
+  id: string,
+  change: (s: string) => void,
+  receiveHandoff = true,
+) {
   const sequence = useRef(0),
     changeRef = useRef(change),
     [notice, setNotice] = useState("")
@@ -24,6 +28,7 @@ export function useTextSource(id: string, change: (s: string) => void) {
     }
   }
   useEffect(() => {
+    if (!receiveHandoff) return
     const take = () => {
       void load(pageHandoff.take(id)[0])
       const hint = consumeReopenHint(id)
@@ -40,7 +45,7 @@ export function useTextSource(id: string, change: (s: string) => void) {
       cancelAnimationFrame(frame)
       window.removeEventListener("local-toolkit-open-files", take)
     }
-  }, [id])
+  }, [id, receiveHandoff])
   return {
     load,
     notice,

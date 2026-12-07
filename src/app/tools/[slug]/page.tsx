@@ -1,3 +1,4 @@
+import { ComparisonPage } from "@/components/editors/comparison-page"
 import { PostCounterPage } from "@/components/social/post-counter-page"
 import { JsonTransformPage } from "@/components/editors/json-transform-page"
 import { SocialArtPage } from "@/components/social/art-page"
@@ -28,6 +29,7 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "comparison") return <ComparisonPage key={slug} id={slug} />
   if (group === "post-count") return <PostCounterPage />
   if (
     group === "json-tools" ||
