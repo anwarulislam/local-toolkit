@@ -611,3 +611,27 @@ footer {
 .dashboard-drop p {
   overflow-wrap: anywhere;
 }
+.hero + section {
+  margin-block: 1rem;
+}
+@media (max-width: 900px) {
+  .mast .shortcut {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .mast-actions {
+    gap: 5px;
+  }
+  .mast-actions .local,
+  .mast .search-caption {
+    display: none;
+  }
+  .mast .brand {
+    font-size: 16px;
+  }
+  .mast {
+    gap: 4px;
+    padding-inline: 10px;
+  }
+}

@@ -1,0 +1,89 @@
+"use client"
+import { useRef } from "react"
+import { FileUp, ImagePlus } from "lucide-react"
+import {
+  Empty,
+  EmptyContent,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+  EmptyDescription,
+} from "./ui/empty"
+import { Button } from "./ui/button"
+import { Kbd, KbdGroup } from "./ui/kbd"
+export function FilePicker({
+  label,
+  title,
+  description,
+  accept = "",
+  multiple = false,
+  image = false,
+  onFiles,
+  children,
+}: {
+  label: string
+  title: string
+  description: string
+  accept?: string
+  multiple?: boolean
+  image?: boolean
+  onFiles: (files: File[]) => void
+  children?: React.ReactNode
+}) {
+  const ref = useRef<HTMLInputElement>(null),
+    Icon = image ? ImagePlus : FileUp
+  return (
+    <Empty
+      className="border bg-muted/30"
+      tabIndex={0}
+      aria-label={title}
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => {
+        e.preventDefault()
+        e.stopPropagation()
+        onFiles(Array.from(e.dataTransfer.files))
+      }}
+    >
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <Icon />
+        </EmptyMedia>
+        <EmptyTitle>{title}</EmptyTitle>
+        <EmptyDescription>{description}</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <div className="flex flex-wrap justify-center gap-2">
+          <input
+            ref={ref}
+            type="file"
+            hidden
+            multiple={multiple}
+            accept={accept || undefined}
+            aria-label={label}
+            onChange={(e) => {
+              const files = Array.from(e.target.files ?? [])
+              e.target.value = ""
+              if (files.length) onFiles(files)
+            }}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => ref.current?.click()}
+          >
+            {multiple ? "Choose files" : "Choose file"}
+          </Button>
+          {children}
+        </div>
+      </EmptyContent>
+    </Empty>
+  )
+}
+export function Shortcut({ letter }: { letter: string }) {
+  return (
+    <KbdGroup aria-hidden="true" className="shortcut">
+      <Kbd>Ctrl / ⌘</Kbd>
+      <Kbd>{letter}</Kbd>
+    </KbdGroup>
+  )
+}

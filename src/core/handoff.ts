@@ -1,20 +1,53 @@
 import { specs } from "./manifest"
-type Descriptor = { name: string; type: string }
+export type Descriptor = { name: string; type: string; extension?: string }
+const mimeExt: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/gif": "gif",
+  "image/bmp": "bmp",
+  "image/avif": "avif",
+  "application/json": "json",
+  "text/csv": "csv",
+  "text/plain": "txt",
+  "application/pdf": "pdf",
+  "application/zip": "zip",
+}
+function extension(f: Descriptor) {
+  return (
+    f.extension ??
+    mimeExt[f.type] ??
+    f.name.match(/\.([^.]+)$/)?.[1] ??
+    ""
+  )
+    .toLowerCase()
+    .replace(/^jpeg$/, "jpg")
+}
+
 function accepts(rule: string, file: Descriptor) {
-  return rule
-    .split(",")
-    .some((v) =>
-      v.startsWith(".")
-        ? file.name.toLowerCase().endsWith(v.toLowerCase())
-        : v.endsWith("/*")
-          ? file.type.startsWith(v.slice(0, -1))
-          : !!v && file.type === v,
-    )
+  return rule.split(",").some((v) =>
+    v.startsWith(".")
+      ? extension(file) ===
+        v
+          .slice(1)
+          .toLowerCase()
+          .replace(/^jpeg$/, "jpg")
+      : v.endsWith("/*")
+        ? file.type.startsWith(v.slice(0, -1))
+        : !!v && file.type === v,
+  )
 }
 export function suggestTools(files: readonly Descriptor[]) {
   if (!files.length) return []
   const pref = [
+    ...(files.some((f) => /screen[ -]?(shot|capture)|snip/i.test(f.name))
+      ? ["screenshot-studio"]
+      : []),
     "image-compress",
+    "screenshot-studio",
+    "image-resize",
+    ...(files.length === 1 ? ["pdf-page-counter"] : []),
+    ...(files.length > 1 ? ["images-to-pdf"] : []),
     "pdf-merge",
     "json-formatter",
     "csv-to-json",
@@ -31,6 +64,7 @@ export function suggestTools(files: readonly Descriptor[]) {
     .filter(
       (s) =>
         s.input !== "none" &&
+        (s.id !== "file-compare" || files.length === 2) &&
         (files.length === 1 || s.input === "files") &&
         (!s.accept || files.every((f) => accepts(s.accept, f))),
     )

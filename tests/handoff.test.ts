@@ -17,3 +17,26 @@ test("suggests specific tools first, handles unknown files and respects ordered 
   expect(channel.take("a")).toEqual(files)
   expect(channel.take("a")).toEqual([])
 })
+test("detected types outrank misleading extensions and exclude incompatible presets", async () => {
+  const { recognizeFiles } = await import("../src/core/recognize")
+  const png = new File(
+    [
+      Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/1XkAAAAASUVORK5CYII=",
+        "base64",
+      ),
+    ],
+    "wrong.pdf",
+    { type: "application/pdf" },
+  )
+  const list = suggestTools(await recognizeFiles([png]))
+  expect(list).toContain("png-to-jpg")
+  expect(list).not.toContain("jpg-to-webp")
+  expect(list).not.toContain("pdf-extract")
+  expect(suggestTools([{ name: "clipboard", type: "image/png" }])).toContain(
+    "image-resize",
+  )
+  expect(suggestTools(Array(3).fill({ name: "a", type: "" }))).not.toContain(
+    "file-compare",
+  )
+})

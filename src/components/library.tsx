@@ -1,4 +1,6 @@
 "use client"
+import { GlobalUpload } from "./drop"
+import { Shortcut } from "./file-picker"
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
@@ -61,15 +63,18 @@ export function ShellActions() {
     .slice(0, 35)
   return (
     <div className="mast-actions">
+      <GlobalUpload />
       <Button
         variant="outline"
+        aria-label="Search tools"
         onClick={() => {
           setQ("")
           setOpen(true)
         }}
       >
         <Search data-icon="inline-start" />
-        Search tools
+        <span className="search-caption">Search tools</span>
+        <Shortcut letter="K" />
       </Button>
       <Link href="/settings/" aria-label="Settings">
         <Settings size={19} />

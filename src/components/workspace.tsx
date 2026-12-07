@@ -82,8 +82,13 @@ export function Workspace({ id }: { id: string }) {
     } else void load(list[0])
   }
   useEffect(() => {
-    const frame = requestAnimationFrame(() => loadFiles(pageHandoff.take(id)))
-    return () => cancelAnimationFrame(frame)
+    const consume = () => loadFiles(pageHandoff.take(id))
+    const frame = requestAnimationFrame(consume)
+    window.addEventListener("local-toolkit-open-files", consume)
+    return () => {
+      window.removeEventListener("local-toolkit-open-files", consume)
+      cancelAnimationFrame(frame)
+    }
   }, [id])
   function moveFile(i: number, by: number) {
     reset()

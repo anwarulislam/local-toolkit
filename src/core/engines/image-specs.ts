@@ -68,7 +68,8 @@ export const imageSpecs = [
     quality,
   ]),
   img("image-dimensions", [], "Inspect the dimensions of the decoded image."),
-  ...Object.entries(presets).map(([id, [, to]]) =>
-    img(id, to === "png" ? [] : [quality]),
-  ),
+  ...Object.entries(presets).map(([id, [, to]]) => ({
+    ...img(id, to === "png" ? [] : [quality]),
+    accept: presets[id][0] === "jpeg" ? ".jpeg,.jpg" : "." + presets[id][0],
+  })),
 ]
