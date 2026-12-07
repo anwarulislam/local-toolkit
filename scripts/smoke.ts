@@ -1,3 +1,4 @@
+import { checkImageMeta } from "./check-image-meta"
 import { checkRequests } from "./check-requests"
 import { checkPlayground } from "./check-playground"
 import { checkDiagnostics } from "./check-diagnostics"
@@ -573,6 +574,7 @@ try {
   await checkDiagnostics(browser, server.url)
   await checkPlayground(browser, server.url)
   await checkRequests(browser, server.url)
+  await checkImageMeta(browser, server.url)
   await checkRegex(browser, server.url)
   await checkClean(browser, server.url)
   await checkMarkdown(browser, server.url)

@@ -50,6 +50,7 @@
     "domhandler": "^6.0.1",
     "echarts": "^6.1.0",
     "entities": "^9.0.0",
+    "exifreader": "^4.57.0",
     "fflate": "0.8.4",
     "fft.js": "4.0.4",
     "file-type": "22.3.0",
