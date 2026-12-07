@@ -1,3 +1,4 @@
+import { GitToolsPage } from "@/components/git/page"
 import { SqlBuildPage } from "@/components/editors/sql-build-page"
 import { RegexTesterPage } from "@/components/editors/regex-tester-page"
 import { RegexPartsPage } from "@/components/editors/regex-parts-page"
@@ -73,6 +74,7 @@ export default async function Tool({ params }: Props) {
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
   if (group === "sql-build") return <SqlBuildPage id={slug} key={slug} />
+  if (group === "git-tools") return <GitToolsPage id={slug} key={slug} />
   if (group === "regex")
     return ["regex-splitter", "regex-match-extractor"].includes(slug) ? (
       <RegexPartsPage id={slug} key={slug} />

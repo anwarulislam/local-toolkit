@@ -61,6 +61,7 @@
         "remark-rehype": "^11.1.2",
         "remark-stringify": "^11.0.0",
         "saxes": "^6.0.0",
+        "semver": "^7.8.6",
         "shadcn": "^4.24.1",
         "simple-statistics": "8.0.0",
         "soundtouchjs": "0.3.0",
@@ -85,6 +86,7 @@
         "@types/qrcode": "^1.5.6",
         "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
+        "@types/semver": "^7.8.0",
         "@types/twitter-text": "^3.1.10",
         "oxlint": "1.96.0",
         "playwright-core": "1.65.2",
@@ -477,6 +479,8 @@
     "@types/react": ["@types/react@19.3.3", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog=="],
 
     "@types/react-dom": ["@types/react-dom@19.3.0", "", { "peerDependencies": { "@types/react": "^19.3.0" } }, "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q=="],
+
+    "@types/semver": ["@types/semver@7.8.0", "", {}, "sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ=="],
 
     "@types/twitter-text": ["@types/twitter-text@3.1.10", "", {}, "sha512-+wF6TYQtvokyCc42VKF9OAvEgro0JIAEMor+A7eZsZtkgD/LPAIJx5+g7529nQUzRpas2hlmJEPfZgkzxr0xnA=="],
 

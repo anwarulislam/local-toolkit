@@ -48,6 +48,7 @@ export async function runTool(
 }
 const engines: Record<Group, () => Promise<Engine>> = {
   "sql-build": async () => (await import("./engines/sql-build")).runSqlBuild,
+  "git-tools": async () => (await import("./engines/git-tools")).runGitTools,
   regex: async () => (await import("./engines/regex")).runRegex,
   clean: async () => (await import("./engines/clean")).runClean,
   markdown: async () => (await import("./engines/markdown")).runMarkdown,
