@@ -58,6 +58,7 @@ const engines: Record<Group, () => Promise<Engine>> = {
   reference: async () => (await import("./engines/reference")).runReference,
   cipher: async () => (await import("./engines/cipher")).runCipher,
   base64: async () => (await import("./engines/base64")).runB64,
+  token: async () => (await import("./engines/token")).runToken,
   regex: async () => (await import("./engines/regex")).runRegex,
   clean: async () => (await import("./engines/clean")).runClean,
   markdown: async () => (await import("./engines/markdown")).runMarkdown,
