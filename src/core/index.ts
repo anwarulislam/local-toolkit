@@ -1,3 +1,5 @@
+export { suggestTools, type Descriptor } from "./handoff"
+export { recognizeFiles } from "./recognize"
 import { lookupTool, type Group } from "./manifest"
 import { validate, type Engine, type Options, type Result } from "./types"
 export { describeTool, liveIds, specs } from "./manifest"

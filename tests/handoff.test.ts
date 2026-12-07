@@ -40,3 +40,18 @@ test("detected types outrank misleading extensions and exclude incompatible pres
     "file-compare",
   )
 })
+test("SDK recognizes clipboard JSON and prefers a text tool for plain prose", async () => {
+  const sdk = await import("../src/core")
+  const text = new File(['{"hello":"world"}'], "clipboard.txt", {
+    type: "text/plain",
+  })
+  expect(sdk.suggestTools(await sdk.recognizeFiles([text]))[0]).toBe(
+    "json-formatter",
+  )
+  expect(
+    sdk.suggestTools([{ name: "table.json", type: "text/plain" }])[0],
+  ).toBe("json-formatter")
+  expect(sdk.suggestTools([{ name: "memo.txt", type: "text/plain" }])[0]).toBe(
+    "word-counter",
+  )
+})

@@ -16,6 +16,9 @@ const mimeExt: Record<string, string> = {
 function extension(f: Descriptor) {
   return (
     f.extension ??
+    (f.type === "text/plain"
+      ? f.name.match(/\.(json|tsv|csv)$/i)?.[1]
+      : undefined) ??
     mimeExt[f.type] ??
     f.name.match(/\.([^.]+)$/)?.[1] ??
     ""
@@ -50,6 +53,7 @@ export function suggestTools(files: readonly Descriptor[]) {
     ...(files.length > 1 ? ["images-to-pdf"] : []),
     "pdf-merge",
     "json-formatter",
+    ...(extension(files[0]) === "txt" ? ["word-counter"] : []),
     "csv-to-json",
     "word-counter",
     "zip-browser",
@@ -65,6 +69,7 @@ export function suggestTools(files: readonly Descriptor[]) {
       (s) =>
         s.input !== "none" &&
         (s.id !== "file-compare" || files.length === 2) &&
+        (s.id !== "duplicate-files" || files.length > 1) &&
         (files.length === 1 || s.input === "files") &&
         (!s.accept || files.every((f) => accepts(s.accept, f))),
     )

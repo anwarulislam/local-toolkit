@@ -16,6 +16,23 @@ export async function recognizeFiles(
             const type = await fileTypeFromBuffer(bytes).catch(() => undefined)
             if (type)
               return { name: file.name, type: type.mime, extension: type.ext }
+            if (
+              bytes.length === file.size &&
+              ["{", "["].includes(
+                new TextDecoder().decode(bytes.slice(0, 64)).trimStart()[0],
+              )
+            ) {
+              try {
+                JSON.parse(new TextDecoder().decode(bytes))
+                return {
+                  name: file.name,
+                  type: "application/json",
+                  extension: "json",
+                }
+              } catch {
+                /* Continue with declared type and name. */
+              }
+            }
           } catch {
             /* Some providers allow metadata access before the file can be read. */
           }

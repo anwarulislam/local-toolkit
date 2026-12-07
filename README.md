@@ -78,3 +78,12 @@ Every production build also publishes a standalone browser module. From a page o
 For image tools in the CLI, install Chromium once using the browser-test command above. Then run `bun run tool image-compress --input photo.jpg --output result.webp`. Bun invokes the same engine in a local headless browser and blocks external requests. Ordinary text tools need no browser installation.
 
 For tools that take several files, pass an ordered `Blob[]` to `runTool`, or repeat the CLI input flag. For example, `bun run tool pdf-merge --input first.pdf --input second.pdf --output combined.pdf` preserves the order of the inputs.
+
+To build your own file chooser, call `recognizeFiles` and `suggestTools` from the browser SDK. Recognition reads a small local sample. Suggestions are ordered tool IDs and respect the number of selected files.
+
+```js
+import { recognizeFiles, suggestTools } from "/sdk/index.js"
+
+const files = Array.from(fileInput.files)
+const compatibleToolIds = suggestTools(await recognizeFiles(files))
+```
