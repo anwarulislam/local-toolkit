@@ -1,3 +1,4 @@
+import { checkUrlTools } from "./check-url-tools"
 import { checkCompose } from "./check-compose"
 import { checkTransform } from "./check-transform"
 import { checkClocks } from "./check-clocks"
@@ -521,6 +522,7 @@ try {
   await checkClocks(browser, server.url)
   await checkTransform(browser, server.url)
   await checkCompose(browser, server.url)
+  await checkUrlTools(browser, server.url)
   await checkMatte(browser, server.url)
   await checkQr(browser, server.url)
   await checkPdfAudit(browser, server.url)

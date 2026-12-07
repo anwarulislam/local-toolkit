@@ -1,3 +1,5 @@
+import { ParserPage } from "@/components/links/parser-page"
+import { LinkBuilderPage } from "@/components/links/builder-page"
 import { CompositionPage } from "@/components/composition-page"
 import { TransformPage } from "@/components/transform-page"
 import { ClockPage } from "@/components/calculators/clock-page"
@@ -46,6 +48,12 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "url-tools")
+    return ["utm-builder", "query-string-builder"].includes(slug) ? (
+      <LinkBuilderPage key={slug} id={slug} />
+    ) : (
+      <ParserPage key={slug} id={slug} />
+    )
   if (group === "compose") return <CompositionPage key={slug} id={slug} />
   if (group === "transform") return <TransformPage key={slug} id={slug} />
   if (group === "clocks") return <ClockPage key={slug} id={slug} />

@@ -1,3 +1,4 @@
+import { urlToolsSpecs } from "./engines/url-tools-specs"
 import { composeSpecs } from "./engines/compose-specs"
 import { transformSpecs } from "./engines/transform-specs"
 import { clockSpecs } from "./engines/clocks-specs"
@@ -35,6 +36,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  "url-tools": urlToolsSpecs,
   compose: composeSpecs,
   transform: transformSpecs,
   clocks: clockSpecs,
