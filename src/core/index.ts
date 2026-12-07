@@ -25,6 +25,7 @@ export async function runTool(
   return (await engines[group]())(input, opts, id)
 }
 const engines: Record<Group, () => Promise<Engine>> = {
+  random: async () => (await import("./engines/random")).runRandom,
   social: async () => (await import("./engines/social")).runSocial,
   media: async () => (await import("./engines/media")).runMedia,
   calc: async () => (await import("./engines/calc")).runCalc,

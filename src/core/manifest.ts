@@ -1,3 +1,4 @@
+import { randomSpecs } from "./engines/random-specs"
 import { socialSpecs } from "./engines/social-specs"
 import { mediaSpecs } from "./engines/media-specs"
 import { calcSpecs } from "./engines/calc-specs"
@@ -8,6 +9,7 @@ import { csvSpecs } from "./engines/csv-specs"
 import { imageSpecs } from "./engines/image-specs"
 import { jsonSpecs } from "./engines/json-specs"
 export const groups = {
+  random: randomSpecs,
   social: socialSpecs,
   media: mediaSpecs,
   calc: calcSpecs,
