@@ -1,6 +1,6 @@
 # Browser Toolkit
 
-A collection of local-first tools built with Next.js, Tailwind CSS and shadcn/ui. Each processing engine can be called directly from JavaScript or TypeScript. The web app supplies controls, previews and downloads. The [implementation tracker](plans/README.md) lists the full catalog and its acceptance criteria.
+A collection of local-first tools built with Next.js, Tailwind CSS and shadcn/ui. Each processing engine can be called directly from JavaScript or TypeScript. The web app supplies controls, previews and downloads. The [implementation tracker](plans/README.md) lists the full catalog and its acceptance criteria. The [integration inventory](plans/integrations.md) links each available tool to its source, tests and category plan.
 
 ## Install and run
 

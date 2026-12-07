@@ -10,3 +10,9 @@ test("catalog matches all planned routes, owners and memberships", async () => {
       tool.id,
     )
 })
+import { integrationReport } from "../scripts/integrations"
+test("integration inventory matches every available tool", async () => {
+  expect(await Bun.file("plans/integrations.md").text()).toBe(
+    integrationReport(),
+  )
+})
