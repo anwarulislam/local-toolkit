@@ -1,3 +1,4 @@
+import { mediaSpecs } from "./engines/media-specs"
 import { calcSpecs } from "./engines/calc-specs"
 import { fileSpecs } from "./engines/file-specs"
 import { textSpecs } from "./engines/text-specs"
@@ -6,6 +7,7 @@ import { csvSpecs } from "./engines/csv-specs"
 import { imageSpecs } from "./engines/image-specs"
 import { jsonSpecs } from "./engines/json-specs"
 export const groups = {
+  media: mediaSpecs,
   calc: calcSpecs,
   json: jsonSpecs,
   image: imageSpecs,

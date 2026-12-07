@@ -264,7 +264,7 @@ export function Workspace({ id }: { id: string }) {
                   onChange={(e) =>
                     change(
                       f.key,
-                      f.type === "number"
+                      f.type === "number" && e.target.value !== ""
                         ? e.target.valueAsNumber
                         : e.target.value,
                     )
@@ -317,6 +317,13 @@ export function Workspace({ id }: { id: string }) {
           <>
             {typeof result.value === "string" ? (
               <pre data-testid="result">{result.value}</pre>
+            ) : outputUrl && result.mime.startsWith("audio/") ? (
+              <audio
+                controls
+                preload="metadata"
+                aria-label="Generated audio"
+                src={outputUrl}
+              />
             ) : outputUrl && result.mime.startsWith("image/") ? (
               id === "image-compress" && sourceUrl ? (
                 <Compare source={sourceUrl} output={outputUrl} />
