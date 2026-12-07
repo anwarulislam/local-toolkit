@@ -1468,9 +1468,8 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
     .app-links a,
     .nav-category,
     .rail-foot a,
-    [data-slot="button"],
-    .flyout-browse,
-    [data-slot="command-item"]
+    .app-sidebar [data-slot="button"],
+    .flyout-browse
   ) {
     transition:
       background-color 300ms cubic-bezier(0.4, 0, 0.2, 1),
@@ -1486,9 +1485,7 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
       .app-links a,
       .nav-category,
       .rail-foot a,
-      [data-slot="button"],
-      .flyout-heading,
-      [data-slot="command-item"]
+      .app-sidebar [data-slot="button"]
     )
     :is(svg, .tool-glyph) {
     transition: scale 300ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -1497,8 +1494,7 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
       .app-links a,
       .nav-category,
       .rail-foot a,
-      [data-slot="button"],
-      [data-slot="command-item"]
+      .app-sidebar [data-slot="button"]
     ):is(:hover, :focus-visible)
     > :is(svg, .tool-glyph) {
     scale: 1.05;
@@ -1517,7 +1513,7 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
 :where(
   .nav-category,
   .rail-foot a,
-  [data-slot="button"],
+  .app-sidebar [data-slot="button"],
   .flyout-browse
 ):active {
   scale: 0.975;
@@ -1547,8 +1543,7 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
       .app-links a,
       .nav-category,
       .rail-foot a,
-      [data-slot="button"],
-      [data-slot="command-item"]
+      .app-sidebar [data-slot="button"]
     ):hover
     > :is(svg, .tool-glyph) {
     scale: 1;

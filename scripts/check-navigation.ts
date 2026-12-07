@@ -119,6 +119,22 @@ export async function checkNavigation(browser: Browser, base: URL) {
     const images = rail.getByRole("button", { name: "Images tools" })
     await images.hover()
     const input = p.getByPlaceholder("Search images tools…")
+    await p.waitForFunction(
+      () =>
+        document.activeElement?.getAttribute("placeholder") ===
+        "Search images tools…",
+    )
+    await p.keyboard.type("batch")
+    const result = p.locator(".category-flyout [cmdk-item][aria-selected=true]")
+    const first = await result.innerText()
+    await p.keyboard.press("ArrowDown")
+    assert.notEqual(await result.innerText(), first)
+    await p.keyboard.press("ArrowUp")
+    assert.equal(await result.innerText(), first)
+    assert.equal(
+      await result.evaluate((el) => getComputedStyle(el).transitionDuration),
+      "0s",
+    )
     await input.fill("no-match-zz")
     await p.getByText("No matching tools. Try another search.").waitFor()
     await input.fill("batch resize")

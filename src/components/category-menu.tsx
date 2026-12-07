@@ -1,5 +1,6 @@
 "use client"
-import { useState } from "react"
+import { useRef, type RefObject } from "react"
+import { Button } from "./ui/button"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ChevronRight } from "lucide-react"
@@ -14,22 +15,27 @@ import {
   CommandList,
   CommandEmpty,
 } from "./ui/command"
-import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-  PopoverTitle,
-} from "./ui/popover"
+import { Popover, PopoverTrigger, PopoverContent } from "./ui/popover"
 import { ActionArrow } from "./action-arrow"
 const live = new Set(liveIds)
 type Collection = (typeof collections)[number]
-function Results({ c, close }: { c: Collection; close: () => void }) {
+function Results({
+  c,
+  close,
+  input,
+}: {
+  c: Collection
+  close: () => void
+  input: RefObject<HTMLInputElement | null>
+}) {
   const router = useRouter(),
     ids = c.ids.filter((id) => live.has(id))
   return (
     <>
-      <Command label={c.name + " tools"}>
+      <Command label={c.name + " tools"} loop>
         <CommandInput
+          ref={input}
+          autoFocus
           aria-label={"Search " + c.name + " tools"}
           placeholder={"Search " + c.name.toLowerCase() + " tools…"}
         />
@@ -81,7 +87,8 @@ export function CategoryMenu({
   onNavigate?: () => void
 }) {
   const open = active === c.id
-  const [hover, setHover] = useState(false)
+  const input = useRef<HTMLInputElement>(null),
+    trigger = useRef<HTMLButtonElement>(null)
   const label = (
     <>
       <CategoryIcon id={c.id} />
@@ -97,17 +104,29 @@ export function CategoryMenu({
   if (onNavigate)
     return (
       <div>
-        <button
+        <Button
+          ref={trigger}
+          variant="ghost"
           className="nav-category"
           aria-expanded={open}
           aria-label={c.name + " tools"}
           onClick={() => setActive(open ? null : c.id)}
         >
           {label}
-        </button>
+        </Button>
         {open && (
-          <div className="mobile-tool-list">
-            <Results c={c} close={close} />
+          <div
+            className="mobile-tool-list"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                e.preventDefault()
+                e.stopPropagation()
+                setActive(null)
+                trigger.current?.focus()
+              }
+            }}
+          >
+            <Results c={c} close={close} input={input} />
           </div>
         )}
       </div>
@@ -115,9 +134,8 @@ export function CategoryMenu({
   return (
     <Popover
       open={open}
-      onOpenChange={(next, details) => {
+      onOpenChange={(next) => {
         if (next) {
-          setHover(details.reason === "trigger-hover")
           setActive(c.id)
         } else if (open) setActive(null)
       }}
@@ -136,15 +154,10 @@ export function CategoryMenu({
         side="right"
         align="start"
         sideOffset={9}
-        initialFocus={
-          hover ? false : (type) => (type === "keyboard" ? true : false)
-        }
+        initialFocus={input}
+        aria-label={c.name + " tools"}
       >
-        <PopoverTitle className="flyout-heading">
-          <CategoryIcon id={c.id} />
-          {c.name}
-        </PopoverTitle>
-        <Results c={c} close={close} />
+        <Results c={c} close={close} input={input} />
       </PopoverContent>
     </Popover>
   )
