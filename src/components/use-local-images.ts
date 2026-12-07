@@ -5,6 +5,9 @@ import { consumeReopenHint } from "@/core/reopen"
 import { checkBatchSize } from "@/core/engines/batch-specs"
 import { rememberFile } from "./use-library"
 export function useLocalImages(id: string, single = false) {
+  return useLocalFiles(id, single, "image/")
+}
+export function useLocalFiles(id: string, single: boolean, prefix: string) {
   const [state, set] = useState<{
       files: File[]
       index: number
@@ -26,7 +29,7 @@ export function useLocalImages(id: string, single = false) {
         } catch (e) {
           return {
             ...s,
-            error: e instanceof Error ? e.message : "Cannot add images.",
+            error: e instanceof Error ? e.message : "Cannot add files.",
           }
         }
       })
@@ -49,7 +52,7 @@ export function useLocalImages(id: string, single = false) {
         )
           return
         const f = [...(e.clipboardData?.files || [])].filter((f) =>
-          f.type.startsWith("image/"),
+          prefix.split(",").some((s) => f.type.startsWith(s)),
         )
         if (f.length) {
           e.preventDefault()
@@ -64,7 +67,7 @@ export function useLocalImages(id: string, single = false) {
       window.removeEventListener("local-toolkit-open-files", take)
       document.removeEventListener("paste", paste)
     }
-  }, [id, add])
+  }, [id, add, prefix])
   return {
     ...state,
     hint,

@@ -47,6 +47,7 @@ export async function runTool(
   return (await engines[group]())(input, opts, id, context)
 }
 const engines: Record<Group, () => Promise<Engine>> = {
+  "audio-edit": async () => (await import("./engines/audio-edit")).runAudioEdit,
   "audio-fx": async () => (await import("./engines/audio-fx")).runAudioFx,
   "url-tools": async () => (await import("./engines/url-tools")).runUrlTools,
   compose: async () => (await import("./engines/compose")).runCompose,

@@ -178,3 +178,13 @@ export function audioLevel(a: PCM) {
     rms: Math.sqrt(sum / (a.channels.length * a.channels[0].length)),
   }
 }
+export function interpolate(c: Float32Array, n: number) {
+  const out = new Float32Array(n),
+    ratio = c.length / n
+  for (let i = 0; i < n; i++) {
+    const pos = i * ratio,
+      j = Math.min(c.length - 1, Math.floor(pos))
+    out[i] = c[j] + (c[Math.min(c.length - 1, j + 1)] - c[j]) * (pos - j)
+  }
+  return out
+}

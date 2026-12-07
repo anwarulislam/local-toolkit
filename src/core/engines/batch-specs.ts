@@ -3,7 +3,7 @@ import { numeric, select, type Spec } from "../types"
 export const batchLimit = 96 * 1024 * 1024
 export function checkBatchSize(files: Blob[]) {
   if (files.length > 100 || files.reduce((n, f) => n + f.size, 0) > batchLimit)
-    throw new Error("Choose at most 100 images totaling up to 96 MiB.")
+    throw new Error("Choose at most 100 files totaling up to 96 MiB.")
 }
 function batch(
   id: string,

@@ -3050,3 +3050,61 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
     padding: 1rem;
   }
 }
+.wave-select {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: crosshair;
+  overflow: hidden;
+}
+.wave-select span {
+  display: block;
+  position: absolute;
+  inset-block: 0;
+  border-inline: 3px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  box-shadow: 0 0 0 9999px
+    color-mix(in srgb, var(--background) 56%, transparent);
+  pointer-events: none;
+}
+.wave-select span:before,
+.wave-select span:after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  height: 24%;
+  width: 5px;
+  border-radius: 4px;
+  background: var(--primary);
+}
+.wave-select span:before {
+  left: -2px;
+}
+.wave-select span:after {
+  right: -2px;
+}
+.audio-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.audio-queue {
+  display: grid;
+  gap: 0.4rem;
+}
+.audio-queue li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.audio-queue strong {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.audio-queue small {
+  white-space: nowrap;
+}
+.waveform {
+  position: relative;
+}

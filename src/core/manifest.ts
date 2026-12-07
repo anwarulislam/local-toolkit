@@ -1,3 +1,4 @@
+import { audioEditSpecs } from "./engines/audio-edit-specs"
 import { audioFxSpecs } from "./engines/audio-fx-specs"
 import { urlToolsSpecs } from "./engines/url-tools-specs"
 import { composeSpecs } from "./engines/compose-specs"
@@ -37,6 +38,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  "audio-edit": audioEditSpecs,
   "audio-fx": audioFxSpecs,
   "url-tools": urlToolsSpecs,
   compose: composeSpecs,
