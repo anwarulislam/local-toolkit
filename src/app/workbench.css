@@ -3519,3 +3519,92 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   background: white;
   border: 0;
 }
+.rx-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+.rx-inspector small {
+  color: var(--muted-foreground);
+}
+.rx-match {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.rx-match > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rx-match code,
+.rx-preset code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.rx-preset {
+  align-items: flex-start;
+  height: auto;
+  flex-direction: column;
+  text-align: left;
+}
+.rx-preset code {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.rx-stack {
+  position: relative;
+  min-height: 160px;
+  flex: 1;
+}
+.rx-stack pre,
+.editor-pane .rx-stack textarea {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: auto;
+  border: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  padding: 12px;
+  font:
+    13px/1.6 var(--font-mono),
+    monospace;
+  tab-size: 4;
+}
+.rx-stack pre {
+  pointer-events: none;
+  color: transparent;
+}
+.rx-stack mark {
+  background: color-mix(in srgb, var(--primary) 30%, transparent);
+  color: transparent;
+}
+.editor-pane .rx-stack textarea {
+  background: transparent;
+}
+.bench-body:has(.rx-inspector) .editor-workspace > .editor-pane {
+  flex: 1;
+}
+@media (max-width: 760px) {
+  .bench-body:has(.rx-inspector) {
+    flex-direction: column;
+    overflow: auto;
+  }
+  .bench-body:has(.rx-inspector) .bench-stage {
+    min-height: 45dvh;
+    flex: none;
+  }
+  .rx-inspector {
+    flex: 1 0 auto;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+}

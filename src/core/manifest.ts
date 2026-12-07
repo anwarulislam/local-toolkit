@@ -1,3 +1,4 @@
+import { regexSpecs } from "./engines/regex-specs"
 import { cleanSpecs } from "./engines/clean-specs"
 import { markdownSpecs } from "./engines/markdown-specs"
 import { sourceFormatSpecs } from "./engines/source-format-specs"
@@ -49,6 +50,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  regex: regexSpecs,
   clean: cleanSpecs,
   markdown: markdownSpecs,
   "source-format": sourceFormatSpecs,
