@@ -1,3 +1,4 @@
+import { StampPage } from "@/components/pdf/stamp-page"
 import { FramePage } from "@/components/frame-page"
 import { MattePage } from "@/components/matte-page"
 import { ScanPage } from "@/components/codes/scan-page"
@@ -35,6 +36,7 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "pdf-stamp") return <StampPage key={slug} id={slug} />
   if (group === "studio") return <FramePage key={slug} id={slug} />
   if (group === "matte") return <MattePage key={slug} id={slug} />
   if (group === "qr-scan") return <ScanPage />

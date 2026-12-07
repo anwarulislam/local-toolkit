@@ -1,3 +1,4 @@
+import { pdfStampSpecs } from "./engines/pdf-stamp-specs"
 import { matteSpecs } from "./engines/matte-specs"
 import { qrScanSpecs } from "./engines/qr-scan-specs"
 import { qrSpecs } from "./engines/qr-specs"
@@ -27,6 +28,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  "pdf-stamp": pdfStampSpecs,
   matte: matteSpecs,
   "qr-scan": qrScanSpecs,
   qr: qrSpecs,
