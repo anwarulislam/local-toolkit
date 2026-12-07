@@ -69,8 +69,10 @@ try {
     mimeType: "image/png",
     buffer: Buffer.from(fixture, "base64"),
   })
-  await page.getByLabel("Output format").selectOption("JPEG")
-  await page.getByRole("button", { name: "Run tool" }).click()
+  await page
+    .getByRole("group", { name: "Output format", exact: true })
+    .getByRole("button", { name: "JPEG", exact: true })
+    .click()
   await page.getByLabel("Comparison divider").waitFor()
   const imageDownload = page.waitForEvent("download")
   await page.getByRole("button", { name: "Download" }).click()
@@ -180,21 +182,62 @@ try {
     name: "Screenshot Studio options",
   })
   await inspector.waitFor()
+  const geometry = await page.evaluate(() => {
+    const rect = (selector: string) =>
+      document.querySelector(selector)!.getBoundingClientRect()
+    const nav = rect(".app-sidebar"),
+      header = rect(".bench-header"),
+      side = rect(".bench-inspector"),
+      rail = rect(".mode-rail"),
+      main = rect(".bench-stage"),
+      status = rect(".bench-status")
+    return [
+      nav.width,
+      header.x,
+      header.height,
+      side.width,
+      side.right,
+      side.top,
+      rail.width,
+      main.right === side.left,
+      status.height,
+      status.bottom,
+      document
+        .querySelector("main")!
+        .contains(document.querySelector(".bench-inspector")),
+    ]
+  })
+  assert.deepEqual(geometry, [
+    248,
+    248,
+    56,
+    288,
+    1360,
+    56,
+    56,
+    true,
+    28,
+    900,
+    false,
+  ])
   const rendered = page.getByAltText("Screenshot preview")
   await rendered.waitFor()
   assert.ok(
     (await inspector.boundingBox())!.x > (await rendered.boundingBox())!.x,
   )
   await inspector
-    .getByLabel("Window frame", { exact: true })
-    .selectOption("None")
+    .getByRole("group", { name: "Window frame", exact: true })
+    .getByRole("button", { name: "None", exact: true })
+    .click()
   await inspector
-    .getByLabel("Canvas aspect", { exact: true })
-    .selectOption("1:1")
+    .getByRole("group", { name: "Canvas aspect", exact: true })
+    .getByRole("button", { name: "1:1", exact: true })
+    .click()
   await inspector.getByLabel("Padding (%)", { exact: true }).fill("10")
   await inspector
-    .getByLabel("Background style", { exact: true })
-    .selectOption("Solid")
+    .getByRole("group", { name: "Background style", exact: true })
+    .getByRole("button", { name: "Solid", exact: true })
+    .click()
   await inspector.getByLabel("Start color", { exact: true }).fill("#db3322")
   await page.waitForFunction(() => {
     const img = document.querySelector<HTMLImageElement>("img.studio-preview")
@@ -202,6 +245,10 @@ try {
   })
   const downloadShot = page.waitForEvent("download")
   await page.getByRole("button", { name: "Export screenshot" }).click()
+  await page
+    .getByRole("dialog", { name: "Export image" })
+    .getByRole("button", { name: "Download" })
+    .click()
   const exported = await downloadShot
   assert.equal(exported.suggestedFilename(), "screenshot.png")
   const bytes = await Bun.file((await exported.path())!).arrayBuffer()
@@ -233,7 +280,10 @@ try {
     await inspector.getByLabel("Start color", { exact: true }).inputValue(),
     "#db3322",
   )
-  await inspector.getByRole("tab", { name: "Annotate" }).click()
+  await page
+    .getByRole("navigation", { name: "Screenshot editing modes" })
+    .getByRole("button", { name: "Select", exact: true })
+    .click()
   await inspector
     .getByLabel("Annotation tool", { exact: true })
     .selectOption("Cover")
@@ -243,6 +293,10 @@ try {
   await inspector.getByLabel("Top (%)", { exact: true }).fill("45")
   const annotatedDownload = page.waitForEvent("download")
   await page.getByRole("button", { name: "Export screenshot" }).click()
+  await page
+    .getByRole("dialog", { name: "Export image" })
+    .getByRole("button", { name: "Download" })
+    .click()
   const artifact = await annotatedDownload
   const covered = await page.evaluate(
     async (b) => {
@@ -263,7 +317,10 @@ try {
   assert.deepEqual(covered, [23, 23, 23, 255])
 
   await page.getByRole("button", { name: "New screenshot" }).click()
-  await page.getByText("Drop an image here", { exact: true }).waitFor()
+  await page
+    .getByRole("main")
+    .getByText("Drop or paste a screenshot", { exact: true })
+    .waitFor()
   assert.equal(await inspector.count(), 0)
   await page.setViewportSize({ width: 390, height: 844 })
   await page.getByLabel("Open a local file").setInputFiles({
@@ -272,8 +329,13 @@ try {
     buffer: Buffer.from(fixture, "base64"),
   })
   const sheet = page.getByRole("dialog", { name: "Screenshot Studio options" })
+  assert.equal(await sheet.count(), 0)
+  await page.getByRole("button", { name: "Show tool options" }).click()
   await sheet.waitFor()
-  await sheet.getByLabel("Window frame", { exact: true }).selectOption("Phone")
+  await sheet
+    .getByRole("group", { name: "Window frame", exact: true })
+    .getByRole("button", { name: "Phone", exact: true })
+    .click()
   await sheet.getByRole("button", { name: "Back to workspace" }).click()
   await rendered.waitFor()
   assert.ok(
@@ -290,9 +352,16 @@ try {
   await uploader
     .getByRole("button", { name: "Screenshot Studio", exact: true })
     .click()
+  assert.equal(await sheet.count(), 0)
+  await page.getByRole("button", { name: "Show tool options" }).click()
   await sheet.waitFor()
   await sheet.getByRole("button", { name: "Back to workspace" }).click()
-  await page.getByText("replacement.png", { exact: true }).waitFor()
+  await page.getByAltText("Screenshot preview").waitFor()
+  await page.waitForFunction(() =>
+    document
+      .querySelector(".bench-status")
+      ?.textContent?.includes("replacement.png"),
+  )
   // A document-level drop from a collection page accepts opaque files.
   await page.goto(new URL("/files/", server.url).href)
   await page.evaluate(() => {

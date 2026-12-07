@@ -2,15 +2,14 @@
 import { useEffect, useRef, useState } from "react"
 import { pageHandoff } from "@/core/handoff"
 import { byId } from "@/catalog"
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs"
-import { StudioAnnotations } from "./studio-annotations"
 import { readMarks } from "@/core/engines/annotations"
 import { sourcePoint } from "@/core/engines/studio-layout"
 import { Inspector } from "./inspector"
 import { FilePicker } from "./file-picker"
 import { Badge } from "./ui/badge"
 import { Alert, AlertDescription } from "./ui/alert"
-import { Compare } from "./compare"
+import { VisualStage } from "./visual-stage"
+import { BenchFrame } from "./bench-frame"
 import { describeTool } from "@/core/manifest"
 import type { Options, Result, Option } from "@/core/types"
 import { Button } from "./ui/button"
@@ -34,9 +33,12 @@ export function Workspace({ id }: { id: string }) {
   const studio = id === "screenshot-studio",
     defaults = () =>
       Object.fromEntries(spec.fields.map((f) => [f.key, f.initial])) as Options
-  const [studioTab, setStudioTab] = useState("design"),
+  const [studioTab, setStudioTab] = useState("Design"),
     [markIndex, setMarkIndex] = useState(0)
-  const replaceInput = useRef<HTMLInputElement>(null)
+  const visual = !!spec.browser
+  const [sourceSize, setSourceSize] = useState<{ w: number; h: number } | null>(
+    null,
+  )
   const [past, setPast] = useState<Options[]>([]),
     [future, setFuture] = useState<Options[]>([])
   const isFile = spec.input === "file" || spec.input === "files"
@@ -64,6 +66,28 @@ export function Workspace({ id }: { id: string }) {
     if (!isFile && matchMedia("(max-width:760px)").matches) setInspector(false)
   }, [isFile])
   const sourceUrl = useUrl(spec.browser ? (file ?? undefined) : undefined)
+  useEffect(() => {
+    if (!sourceUrl) return
+    const image = new Image()
+    let active = true
+    image.onload = () => {
+      if (!active) return
+      const w = image.naturalWidth,
+        h = image.naturalHeight
+      setSourceSize({ w, h })
+      if (id === "image-resize")
+        setOptions((o) => ({
+          ...o,
+          width: Math.min(w, 8192),
+          height: Math.min(h, 8192),
+          ...(w > 8192 || h > 8192 ? { mode: "Percentage", percent: 100 } : {}),
+        }))
+    }
+    image.src = sourceUrl
+    return () => {
+      active = false
+    }
+  }, [sourceUrl, id])
   const outputUrl = useUrl(
     result?.value instanceof Blob ? result.value : undefined,
   )
@@ -76,7 +100,7 @@ export function Workspace({ id }: { id: string }) {
     setNotice("")
   }
   function change(k: string, v: Option) {
-    reset(studio)
+    reset(visual)
     if (studio) {
       setPast((p) => [...p.slice(-39), options])
       setFuture([])
@@ -89,14 +113,20 @@ export function Workspace({ id }: { id: string }) {
     const ticket = ++fileRead.current
     if (spec.input === "file") {
       if (studio) {
-        setStudioTab("design")
+        setStudioTab("Design")
         setMarkIndex(0)
         setOptions(defaults())
         setPast([])
         setFuture([])
       }
+      setSourceSize(null)
+      if (visual && !studio)
+        setOptions({
+          ...defaults(),
+          ...(id === "image-compress" ? { format: "JPEG" } : {}),
+        })
       setFile(f)
-      setInspector(true)
+      setInspector(!matchMedia("(max-width:760px)").matches)
       return
     }
     try {
@@ -113,7 +143,7 @@ export function Workspace({ id }: { id: string }) {
     if (spec.input === "files") {
       reset()
       setFiles((prev) => [...prev, ...Array.from(list)])
-      setInspector(true)
+      setInspector(!matchMedia("(max-width:760px)").matches)
     } else void load(list[0])
   }
   useEffect(() => {
@@ -134,7 +164,7 @@ export function Workspace({ id }: { id: string }) {
     })
   }
   function run() {
-    reset(studio)
+    reset(visual)
     const input =
       spec.input === "files" ? files : spec.input === "file" ? file : text
     if (input === null) return
@@ -168,10 +198,10 @@ export function Workspace({ id }: { id: string }) {
     }
   }
   useEffect(() => {
-    if (!studio || !file) return
+    if (!visual || !file) return
     const timer = setTimeout(run, 140)
     return () => clearTimeout(timer)
-  }, [studio, file, options])
+  }, [visual, file, options])
   function travel(back: boolean) {
     const source = back ? past : future
     if (!source.length) return
@@ -202,7 +232,7 @@ export function Workspace({ id }: { id: string }) {
   function positionMark(e: React.PointerEvent<HTMLImageElement>) {
     if (
       !studio ||
-      studioTab !== "annotate" ||
+      studioTab === "Design" ||
       busy ||
       !marks.length ||
       !result?.metrics
@@ -241,48 +271,70 @@ export function Workspace({ id }: { id: string }) {
   }
   const hasFile = !!file || files.length > 0,
     hasInspector = spec.fields.length > 0 && (!isFile || hasFile)
+  if (visual)
+    return (
+      <VisualStage
+        id={id}
+        spec={spec}
+        file={file}
+        source={sourceUrl}
+        output={outputUrl}
+        sourceSize={sourceSize}
+        options={options}
+        change={change}
+        result={result}
+        busy={busy}
+        error={error}
+        load={loadFiles}
+        clear={() => {
+          reset()
+          setFile(null)
+          setSourceSize(null)
+          setPast([])
+          setFuture([])
+          setInspector(false)
+        }}
+        download={download}
+        undo={() => travel(true)}
+        redo={() => travel(false)}
+        canUndo={!!past.length}
+        canRedo={!!future.length}
+        open={inspector}
+        setOpen={setInspector}
+        marks={marks}
+        markIndex={markIndex}
+        setIndex={setMarkIndex}
+        mode={studioTab}
+        setMode={setStudioTab}
+        onPosition={positionMark}
+      />
+    )
   return (
-    <div
-      className={
-        "tool-layout" +
-        (studio && hasFile ? " studio-active" : "") +
-        (hasInspector && inspector ? " with-inspector" : "")
+    <BenchFrame
+      id={id}
+      status={
+        busy
+          ? "Processing…"
+          : error
+            ? "Check input"
+            : result
+              ? "Result ready"
+              : "Ready"
+      }
+      inspector={
+        hasInspector ? (
+          <Inspector
+            spec={spec}
+            name={byId.get(id)?.name ?? id}
+            options={options}
+            change={change}
+            open={inspector}
+            setOpen={setInspector}
+          />
+        ) : undefined
       }
     >
-      {hasInspector && (
-        <Inspector
-          spec={spec}
-          name={byId.get(id)?.name ?? id}
-          options={options}
-          change={change}
-          open={inspector}
-          setOpen={setInspector}
-          wrapControls={
-            studio
-              ? (design) => (
-                  <Tabs
-                    value={studioTab}
-                    onValueChange={(v) => setStudioTab(String(v))}
-                  >
-                    <TabsList className="w-full">
-                      <TabsTrigger value="design">Design</TabsTrigger>
-                      <TabsTrigger value="annotate">Annotate</TabsTrigger>
-                    </TabsList>
-                    <TabsContent value="design">{design}</TabsContent>
-                    <TabsContent value="annotate">
-                      <StudioAnnotations
-                        marks={marks}
-                        index={markIndex}
-                        select={setMarkIndex}
-                        save={(v) => change("annotations", JSON.stringify(v))}
-                      />
-                    </TabsContent>
-                  </Tabs>
-                )
-              : undefined
-          }
-        />
-      )}
+      {" "}
       <div className="tool-stage">
         <section
           className="panel"
@@ -423,64 +475,6 @@ export function Workspace({ id }: { id: string }) {
             <p className="hint">{spec.note}</p>
           )}
           <div className="toolbar">
-            {studio && file && (
-              <>
-                <input
-                  hidden
-                  aria-label="Replace screenshot"
-                  ref={replaceInput}
-                  type="file"
-                  accept={spec.accept}
-                  onChange={(e) => {
-                    loadFiles(e.target.files)
-                    e.target.value = ""
-                  }}
-                />
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => replaceInput.current?.click()}
-                >
-                  Replace
-                </Button>
-                <Button
-                  size="sm"
-                  disabled={!result || busy || !!error}
-                  onClick={download}
-                >
-                  Export screenshot
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={!past.length}
-                  onClick={() => travel(true)}
-                >
-                  Undo
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={!future.length}
-                  onClick={() => travel(false)}
-                >
-                  Redo
-                </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => {
-                    reset()
-                    setFile(null)
-                    setInspector(false)
-                    setPast([])
-                    setFuture([])
-                  }}
-                >
-                  New screenshot
-                </Button>
-              </>
-            )}
             {!studio && (
               <Button
                 disabled={
@@ -542,21 +536,11 @@ export function Workspace({ id }: { id: string }) {
                     src={outputUrl}
                   />
                 ) : outputUrl && result.mime.startsWith("image/") ? (
-                  id === "image-compress" && sourceUrl ? (
-                    <Compare source={sourceUrl} output={outputUrl} />
-                  ) : (
-                    <img
-                      onPointerUp={studio ? positionMark : undefined}
-                      className={
-                        studio
-                          ? "studio-preview" +
-                            (studioTab === "annotate" ? " placing" : "")
-                          : "result-image"
-                      }
-                      alt={studio ? "Screenshot preview" : "Processed result"}
-                      src={outputUrl}
-                    />
-                  )
+                  <img
+                    className="result-image"
+                    alt="Processed result"
+                    src={outputUrl}
+                  />
                 ) : null}
                 {result.metrics && (
                   <dl>
@@ -604,6 +588,6 @@ export function Workspace({ id }: { id: string }) {
           </section>
         )}
       </div>
-    </div>
+    </BenchFrame>
   )
 }

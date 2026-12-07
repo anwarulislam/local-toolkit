@@ -163,7 +163,13 @@ export function ShellActions() {
     </div>
   )
 }
-export function LibraryActions({ id }: { id: string }) {
+export function LibraryActions({
+  id,
+  compact = false,
+}: {
+  id: string
+  compact?: boolean
+}) {
   const l = useLibrary(),
     fav = l.favorites.includes(id)
   useEffect(() => {
@@ -172,11 +178,13 @@ export function LibraryActions({ id }: { id: string }) {
   return (
     <Button
       variant="outline"
+      size={compact ? "icon-sm" : "default"}
+      aria-label={fav ? "Remove from favorites" : "Add to favorites"}
       aria-pressed={fav}
       onClick={() => dispatch({ type: "star", id })}
     >
       <Star data-icon="inline-start" fill={fav ? "currentColor" : "none"} />
-      {fav ? "Favorited" : "Add to favorites"}
+      {!compact && (fav ? "Favorited" : "Add to favorites")}
     </Button>
   )
 }

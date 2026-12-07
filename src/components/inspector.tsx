@@ -2,14 +2,8 @@
 import { Slider } from "./ui/slider"
 import { useEffect, useId, useState } from "react"
 import { PanelRightClose, Settings2 } from "lucide-react"
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardAction,
-} from "./ui/card"
+import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group"
+import { palettes } from "@/core/engines/studio-specs"
 import {
   Sheet,
   SheetContent,
@@ -37,13 +31,25 @@ function Control({
   value,
   change,
   slider = false,
+  visual = false,
 }: {
+  visual?: boolean
   slider?: boolean
   f: Definition
   value: Option
   change: (key: string, v: Option) => void
 }) {
   const id = useId()
+  if (visual && f.type === "select")
+    return (
+      <ChoiceRow
+        label={f.label}
+        values={f.choices}
+        value={String(value)}
+        set={(v) => change(f.key, v)}
+        swatches={f.key === "palette"}
+      />
+    )
   return (
     <Field orientation={f.type === "boolean" ? "horizontal" : "vertical"}>
       <FieldLabel htmlFor={id}>{f.label}</FieldLabel>
@@ -103,6 +109,53 @@ function Control({
     </Field>
   )
 }
+export function ChoiceRow({
+  label,
+  values,
+  value,
+  set,
+  swatches = false,
+}: {
+  label: string
+  values: readonly string[]
+  value: string
+  set: (v: string) => void
+  swatches?: boolean
+}) {
+  return (
+    <div className="choice-field">
+      <span>{label}</span>
+      <ToggleGroup
+        aria-label={label}
+        value={[value]}
+        onValueChange={(v) => {
+          if (v[0]) set(v[0])
+        }}
+        spacing={0}
+        variant="outline"
+      >
+        {values.map((v) => (
+          <ToggleGroupItem
+            key={v}
+            value={v}
+            title={v}
+            aria-label={v}
+            style={
+              swatches && palettes[v]
+                ? {
+                    background:
+                      "linear-gradient(135deg," + palettes[v].join(",") + ")",
+                  }
+                : undefined
+            }
+          >
+            {swatches && palettes[v] ? <span className="sr-only">{v}</span> : v}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </div>
+  )
+}
 export function Inspector({
   name,
   spec,
@@ -111,14 +164,22 @@ export function Inspector({
   open,
   setOpen,
   wrapControls,
+  visual = false,
+  label = "Tool options",
+  summary,
+  extra,
 }: {
-  wrapControls?: (controls: React.ReactNode) => React.ReactNode
   name: string
   spec: Spec
   options: Options
-  change: (key: string, v: Option) => void
+  change: (k: string, v: Option) => void
   open: boolean
   setOpen: (v: boolean) => void
+  wrapControls?: (v: React.ReactNode) => React.ReactNode
+  visual?: boolean
+  label?: string
+  summary?: React.ReactNode
+  extra?: React.ReactNode
 }) {
   const [mobile, setMobile] = useState(false)
   useEffect(() => {
@@ -128,10 +189,16 @@ export function Inspector({
     mq.addEventListener("change", update)
     return () => mq.removeEventListener("change", update)
   }, [])
-  const fields = spec.sections ?? [
-    { title: "Parameters", keys: spec.fields.map((f) => f.key) },
+  const sections = spec.sections ?? [
+    { title: "Settings", keys: spec.fields.map((f) => f.key) },
   ]
   function visible(key: string) {
+    if (spec.id === "image-resize")
+      return key === "percent"
+        ? options.mode === "Percentage"
+        : ["width", "height"].includes(key)
+          ? options.mode !== "Percentage"
+          : true
     if (spec.id !== "screenshot-studio") return true
     if (key === "palette" || key === "angle")
       return options.background === "Gradient"
@@ -148,51 +215,65 @@ export function Inspector({
   }
   const controls = (
     <FieldGroup>
-      {fields.map((section) => (
-        <FieldSet key={section.title}>
-          <FieldLegend>{section.title}</FieldLegend>
-          {section.keys.filter(visible).map((key) => {
-            const f = spec.fields.find((f) => f.key === key)
-            return (
-              f && (
-                <Control
-                  slider={spec.id === "screenshot-studio"}
-                  key={key}
-                  f={f}
-                  value={options[key]}
-                  change={change}
-                />
+      {sections
+        .filter((s) => s.title !== "Export" || spec.id !== "screenshot-studio")
+        .map((s) => (
+          <FieldSet key={s.title} className="side-section">
+            <FieldLegend>{s.title}</FieldLegend>
+            {s.keys.filter(visible).map((key) => {
+              const f = spec.fields.find((f) => f.key === key)
+              return (
+                f && (
+                  <Control
+                    key={key}
+                    f={f}
+                    value={options[key]}
+                    change={change}
+                    slider={
+                      visual &&
+                      f.type === "number" &&
+                      !["width", "height"].includes(key)
+                    }
+                    visual={visual}
+                  />
+                )
               )
-            )
-          })}
-        </FieldSet>
-      ))}
+            })}
+            {s.title === "Size" && extra}
+          </FieldSet>
+        ))}
     </FieldGroup>
   )
-  const content = wrapControls ? wrapControls(controls) : controls
-  const trigger = (
-    <Button
-      variant="outline"
-      aria-label="Show tool options"
-      onClick={() => setOpen(true)}
-    >
-      <Settings2 data-icon="inline-start" />
-      Tool options
-    </Button>
+  const body = (
+    <>
+      {summary}
+      {wrapControls ? wrapControls(controls) : controls}
+    </>
   )
   if (mobile)
     return (
-      <div className="inspector-toggle">
+      <div className="bench-mobile-controls">
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger render={trigger} />
-          <SheetContent side="right" className="max-h-dvh overflow-y-auto">
+          <SheetTrigger
+            render={
+              <Button
+                size="sm"
+                variant="outline"
+                aria-label="Show tool options"
+              />
+            }
+          >
+            <Settings2 />
+            {label}
+          </SheetTrigger>
+          <SheetContent side="bottom" className="max-h-[75dvh] overflow-y-auto">
             <SheetHeader>
               <SheetTitle>{name} options</SheetTitle>
               <SheetDescription>
-                Adjust settings for this tool.
+                Changes apply to this workspace.
               </SheetDescription>
             </SheetHeader>
-            <div className="px-4">{content}</div>
+            {body}
             <SheetFooter>
               <SheetClose render={<Button />}>Back to workspace</SheetClose>
             </SheetFooter>
@@ -200,26 +281,35 @@ export function Inspector({
         </Sheet>
       </div>
     )
-  if (!open) return <div className="inspector-toggle">{trigger}</div>
+  if (!open)
+    return (
+      <Button
+        className="reopen-inspector"
+        size="sm"
+        variant="outline"
+        onClick={() => setOpen(true)}
+        aria-label="Show tool options"
+      >
+        <Settings2 />
+        {label}
+      </Button>
+    )
   return (
-    <aside className="tool-inspector" aria-label={name + " options"}>
-      <Card>
-        <CardHeader>
-          <CardTitle>Tool options</CardTitle>
-          <CardDescription>{name}</CardDescription>
-          <CardAction>
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              aria-label="Hide tool options"
-              onClick={() => setOpen(false)}
-            >
-              <PanelRightClose />
-            </Button>
-          </CardAction>
-        </CardHeader>
-        <CardContent>{content}</CardContent>
-      </Card>
+    <aside className="bench-inspector" aria-label={name + " options"}>
+      {!visual && (
+        <div className="side-heading">
+          <strong>{name} options</strong>
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label="Hide tool options"
+            onClick={() => setOpen(false)}
+          >
+            <PanelRightClose />
+          </Button>
+        </div>
+      )}
+      {body}
     </aside>
   )
 }
