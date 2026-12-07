@@ -3013,3 +3013,40 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
     padding: 1rem;
   }
 }
+.audio-workspace {
+  max-width: 1160px;
+  width: 100%;
+  padding: 2rem;
+  margin: auto;
+  display: grid;
+  gap: 1.15rem;
+}
+.audio-card {
+  padding: 1rem;
+}
+.audio-card > [data-slot="field"] > [data-slot="select-trigger"] {
+  max-width: 340px;
+}
+.audio-card header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.audio-card header small {
+  margin-left: auto;
+}
+.waveform {
+  position: relative;
+  height: 145px;
+  width: 100%;
+  min-width: 0;
+}
+.waveform canvas {
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 760px) {
+  .audio-workspace {
+    padding: 1rem;
+  }
+}

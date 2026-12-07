@@ -40,7 +40,13 @@ export function Amount({
             const v = e.target.value,
               n = Number(v)
             set(v)
-            if (v && Number.isInteger((n - min) / step) && n >= min && n <= max)
+            if (
+              v &&
+              Math.abs((n - min) / step - Math.round((n - min) / step)) <
+                1e-7 &&
+              n >= min &&
+              n <= max
+            )
               change(n)
           }}
           onBlur={() => set(String(value))}

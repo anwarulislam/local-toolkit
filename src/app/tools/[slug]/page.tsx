@@ -1,3 +1,4 @@
+import { AudioEffectPage } from "@/components/audio/effect-page"
 import { ParserPage } from "@/components/links/parser-page"
 import { LinkBuilderPage } from "@/components/links/builder-page"
 import { CompositionPage } from "@/components/composition-page"
@@ -48,6 +49,7 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "audio-fx") return <AudioEffectPage key={slug} id={slug} />
   if (group === "url-tools")
     return ["utm-builder", "query-string-builder"].includes(slug) ? (
       <LinkBuilderPage key={slug} id={slug} />

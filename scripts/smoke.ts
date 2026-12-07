@@ -1,3 +1,4 @@
+import { checkAudioFx } from "./check-audio-fx"
 import { checkUrlTools } from "./check-url-tools"
 import { checkCompose } from "./check-compose"
 import { checkTransform } from "./check-transform"
@@ -523,6 +524,7 @@ try {
   await checkTransform(browser, server.url)
   await checkCompose(browser, server.url)
   await checkUrlTools(browser, server.url)
+  await checkAudioFx(browser, server.url)
   await checkMatte(browser, server.url)
   await checkQr(browser, server.url)
   await checkPdfAudit(browser, server.url)
