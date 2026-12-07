@@ -79,6 +79,7 @@ const engines: Record<Group, () => Promise<Engine>> = {
   mock: async () => (await import("./engines/mock")).runMock,
   "json-studio": async () =>
     (await import("./engines/json-studio")).runJsonStudio,
+  "data-grid": async () => (await import("./engines/data-grid")).runGrid,
   regex: async () => (await import("./engines/regex")).runRegex,
   clean: async () => (await import("./engines/clean")).runClean,
   markdown: async () => (await import("./engines/markdown")).runMarkdown,

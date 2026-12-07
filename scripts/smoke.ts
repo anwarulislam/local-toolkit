@@ -1,3 +1,4 @@
+import { checkDataGrid } from "./check-data-grid"
 import { checkJsonStudio } from "./check-json-studio"
 import { checkMock } from "./check-mock"
 import { checkScience } from "./check-science"
@@ -565,6 +566,7 @@ try {
   await checkScience(browser, server.url)
   await checkMock(browser, server.url)
   await checkJsonStudio(browser, server.url)
+  await checkDataGrid(browser, server.url)
   await checkRegex(browser, server.url)
   await checkClean(browser, server.url)
   await checkMarkdown(browser, server.url)

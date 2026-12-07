@@ -1,3 +1,4 @@
+import { GridPage } from "@/components/data/grid-page"
 import { JsonStudioPage } from "@/components/data/json-page"
 import { MockPage } from "@/components/data/mock-page"
 import { SciencePage } from "@/components/calculators/scientific-page"
@@ -99,6 +100,7 @@ export default async function Tool({ params }: Props) {
   if (group === "science") return <SciencePage id={slug} key={slug} />
   if (group === "mock") return <MockPage id={slug} key={slug} />
   if (group === "json-studio") return <JsonStudioPage id={slug} key={slug} />
+  if (group === "data-grid") return <GridPage id={slug} key={slug} />
   if (group === "regex")
     return ["regex-splitter", "regex-match-extractor"].includes(slug) ? (
       <RegexPartsPage id={slug} key={slug} />
