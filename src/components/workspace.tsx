@@ -4,8 +4,6 @@ import { rememberFile } from "./use-library"
 import { consumeReopenHint } from "@/core/reopen"
 import { pageHandoff } from "@/core/handoff"
 import { byId } from "@/catalog"
-import { readMarks } from "@/core/engines/annotations"
-import { sourcePoint } from "@/core/engines/studio-layout"
 import { Inspector } from "./inspector"
 import { FilePicker } from "./file-picker"
 import { Badge } from "./ui/badge"
@@ -33,17 +31,12 @@ function useUrl(blob?: Blob) {
 export function Workspace({ id }: { id: string }) {
   const [reopen, setReopen] = useState("")
   const spec = describeTool(id)
-  const studio = id === "screenshot-studio",
-    defaults = () =>
-      Object.fromEntries(spec.fields.map((f) => [f.key, f.initial])) as Options
-  const [studioTab, setStudioTab] = useState("Design"),
-    [markIndex, setMarkIndex] = useState(0)
+  const defaults = () =>
+    Object.fromEntries(spec.fields.map((f) => [f.key, f.initial])) as Options
   const visual = !!spec.browser
   const [sourceSize, setSourceSize] = useState<{ w: number; h: number } | null>(
     null,
   )
-  const [past, setPast] = useState<Options[]>([]),
-    [future, setFuture] = useState<Options[]>([])
   const isFile = spec.input === "file" || spec.input === "files"
   const [inspector, setInspector] = useState(!isFile),
     [text, setText] = useState(""),
@@ -104,10 +97,6 @@ export function Workspace({ id }: { id: string }) {
   }
   function change(k: string, v: Option) {
     reset(visual)
-    if (studio) {
-      setPast((p) => [...p.slice(-39), options])
-      setFuture([])
-    }
     setOptions({ ...options, [k]: v })
   }
   async function load(f?: File) {
@@ -115,15 +104,8 @@ export function Workspace({ id }: { id: string }) {
     reset()
     const ticket = ++fileRead.current
     if (spec.input === "file") {
-      if (studio) {
-        setStudioTab("Design")
-        setMarkIndex(0)
-        setOptions(defaults())
-        setPast([])
-        setFuture([])
-      }
       setSourceSize(null)
-      if (visual && !studio)
+      if (visual)
         setOptions({
           ...defaults(),
           ...(id === "image-compress" ? { format: "JPEG" } : {}),
@@ -233,19 +215,6 @@ export function Workspace({ id }: { id: string }) {
     const timer = setTimeout(run, 140)
     return () => clearTimeout(timer)
   }, [visual, file, options])
-  function travel(back: boolean) {
-    const source = back ? past : future
-    if (!source.length) return
-    reset(true)
-    setOptions(source.at(-1)!)
-    if (back) {
-      setPast(source.slice(0, -1))
-      setFuture((v) => [...v, options])
-    } else {
-      setFuture(source.slice(0, -1))
-      setPast((v) => [...v, options])
-    }
-  }
   function download() {
     if (!result) return
     const u = URL.createObjectURL(
@@ -258,47 +227,6 @@ export function Workspace({ id }: { id: string }) {
     a.download = result.filename
     a.click()
     setTimeout(() => URL.revokeObjectURL(u), 1000)
-  }
-  const marks = studio ? readMarks(String(options.annotations)) : []
-  function positionMark(e: React.PointerEvent<HTMLImageElement>) {
-    if (
-      !studio ||
-      studioTab === "Design" ||
-      busy ||
-      !marks.length ||
-      !result?.metrics
-    )
-      return
-    const el = e.currentTarget,
-      r = el.getBoundingClientRect(),
-      scale = Math.min(r.width / el.naturalWidth, r.height / el.naturalHeight),
-      dw = el.naturalWidth * scale,
-      dh = el.naturalHeight * scale
-    const point = sourcePoint(
-      (e.clientX - r.left - (r.width - dw) / 2) / dw,
-      (e.clientY - r.top - (r.height - dh) / 2) / dh,
-      Number(result.metrics["Source width"]),
-      Number(result.metrics["Source height"]),
-      options,
-    )
-    if (!point) return
-    const selection = Math.min(markIndex, marks.length - 1),
-      next = marks.map((m, j) =>
-        j === selection
-          ? {
-              ...m,
-              x: Math.max(
-                0,
-                Math.min(100 - m.w, Math.round(point.x - m.w / 2)),
-              ),
-              y: Math.max(
-                0,
-                Math.min(100 - m.h, Math.round(point.y - m.h / 2)),
-              ),
-            }
-          : m,
-      )
-    change("annotations", JSON.stringify(next))
   }
   const hasFile = !!file || files.length > 0,
     hasInspector = spec.fields.length > 0 && (!isFile || hasFile)
@@ -326,23 +254,11 @@ export function Workspace({ id }: { id: string }) {
           reset()
           setFile(null)
           setSourceSize(null)
-          setPast([])
-          setFuture([])
           setInspector(false)
         }}
         download={download}
-        undo={() => travel(true)}
-        redo={() => travel(false)}
-        canUndo={!!past.length}
-        canRedo={!!future.length}
         open={inspector}
         setOpen={setInspector}
-        marks={marks}
-        markIndex={markIndex}
-        setIndex={setMarkIndex}
-        mode={studioTab}
-        setMode={setStudioTab}
-        onPosition={positionMark}
       />
     )
   return (
@@ -393,7 +309,7 @@ export function Workspace({ id }: { id: string }) {
             }
           }}
         >
-          {!(studio && file) && (
+          {
             <div className="panel-title">
               <h2>
                 {isFile
@@ -418,7 +334,7 @@ export function Workspace({ id }: { id: string }) {
                 </Button>
               )}
             </div>
-          )}
+          }
           {isFile && !hasFile && (
             <FilePicker
               label="Open a local file"
@@ -441,7 +357,7 @@ export function Workspace({ id }: { id: string }) {
               {file?.name ?? files.length + " files selected"}
             </p>
           )}
-          {(spec.input === "text" || (!studio && isFile && hasFile)) && (
+          {(spec.input === "text" || (isFile && hasFile)) && (
             <label className="field">
               {hasFile
                 ? spec.input === "files"
@@ -518,11 +434,9 @@ export function Workspace({ id }: { id: string }) {
               />
             </label>
           )}
-          {spec.note && (!studio || !file) && (
-            <p className="hint">{spec.note}</p>
-          )}
+          {spec.note && <p className="hint">{spec.note}</p>}
           <div className="toolbar">
-            {!studio && (
+            {
               <Button
                 disabled={
                   busy ||
@@ -533,8 +447,8 @@ export function Workspace({ id }: { id: string }) {
               >
                 Run tool
               </Button>
-            )}
-            {busy && !studio && (
+            }
+            {busy && (
               <Button
                 variant="outline"
                 onClick={() => {
@@ -550,7 +464,7 @@ export function Workspace({ id }: { id: string }) {
         {(!isFile || hasFile) && (
           <section className="panel output">
             <div className="panel-title">
-              <h2>{studio ? "Screenshot preview" : "Result"}</h2>
+              <h2>Result</h2>
               <Badge variant="secondary" aria-live="polite">
                 {busy ? "Processing" : result ? "Ready" : "Waiting"}
               </Badge>
@@ -600,7 +514,7 @@ export function Workspace({ id }: { id: string }) {
                   </dl>
                 )}
                 <div className="toolbar">
-                  {!studio && (
+                  {
                     <Button
                       variant="outline"
                       disabled={busy || !!error}
@@ -608,7 +522,7 @@ export function Workspace({ id }: { id: string }) {
                     >
                       Download
                     </Button>
-                  )}
+                  }
                   {typeof result.value === "string" && (
                     <Button
                       variant="outline"

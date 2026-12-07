@@ -1,3 +1,4 @@
+import { checkFrames } from "./check-frames"
 import { checkMatte } from "./check-matte"
 import { checkQr } from "./check-qr"
 import { checkPdfAudit } from "./check-pdf-audit"
@@ -293,7 +294,7 @@ try {
   await inspector.getByLabel("Start color", { exact: true }).fill("#db3322")
   await page.waitForFunction(() => {
     const img = document.querySelector<HTMLImageElement>("img.studio-preview")
-    return img?.naturalWidth === 176 && img.naturalHeight === 176
+    return img?.naturalWidth === 192 && img.naturalHeight === 192
   })
   const downloadShot = page.waitForEvent("download")
   await page.getByRole("button", { name: "Export screenshot" }).click()
@@ -304,8 +305,8 @@ try {
   const exported = await downloadShot
   assert.equal(exported.suggestedFilename(), "screenshot.png")
   const bytes = await Bun.file((await exported.path())!).arrayBuffer()
-  assert.equal(new DataView(bytes).getUint32(16), 176)
-  assert.equal(new DataView(bytes).getUint32(20), 176)
+  assert.equal(new DataView(bytes).getUint32(16), 192)
+  assert.equal(new DataView(bytes).getUint32(20), 192)
   const pixels = await page.evaluate(async (b) => {
     const img = await createImageBitmap(
       new Blob([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))]),
@@ -315,7 +316,7 @@ try {
     img.close()
     return [
       [0, 0],
-      [88, 88],
+      [96, 96],
     ].map(([x, y]) => Array.from(ctx.getImageData(x, y, 1, 1).data))
   }, Buffer.from(bytes).toString("base64"))
   assert.deepEqual(pixels, [
@@ -359,7 +360,7 @@ try {
       )!
       ctx.drawImage(image, 0, 0)
       image.close()
-      return Array.from(ctx.getImageData(88, 88, 1, 1).data)
+      return Array.from(ctx.getImageData(96, 96, 1, 1).data)
     },
     Buffer.from(
       await Bun.file((await artifact.path())!).arrayBuffer(),
@@ -503,6 +504,7 @@ try {
   await checkNavigation(browser, server.url)
   await checkEffects(browser, server.url)
   await checkPdfRender(browser, server.url)
+  await checkFrames(browser, server.url)
   await checkMatte(browser, server.url)
   await checkQr(browser, server.url)
   await checkPdfAudit(browser, server.url)

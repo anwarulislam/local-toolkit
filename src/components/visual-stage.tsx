@@ -29,6 +29,7 @@ import { StudioAnnotations } from "./studio-annotations"
 import { Inspector, ChoiceRow } from "./inspector"
 import type { Mark } from "@/core/engines/annotations"
 import type { Spec, Options, Option, Result } from "@/core/types"
+import { isStudio } from "@/core/engines/studio-specs"
 import { byId } from "@/catalog"
 const modes = [
   ["Design", Palette],
@@ -44,7 +45,7 @@ const bytes = (n: number) =>
   n >= 1048576
     ? (n / 1048576).toFixed(1) + " MB"
     : (n / 1024).toFixed(1) + " KB"
-export function VisualStage(p: {
+export function VisualStage(props: {
   id: string
   reopen: string
   spec: Spec
@@ -60,24 +61,38 @@ export function VisualStage(p: {
   load: (f: File[]) => void
   clear: () => void
   download: () => void
-  undo: () => void
-  redo: () => void
-  canUndo: boolean
-  canRedo: boolean
+  undo?: () => void
+  redo?: () => void
+  canUndo?: boolean
+  canRedo?: boolean
   open: boolean
   setOpen: (v: boolean) => void
-  marks: Mark[]
-  markIndex: number
-  setIndex: (v: number) => void
-  mode: string
-  setMode: (v: string) => void
-  onPosition: (e: React.PointerEvent<HTMLImageElement>) => void
+  marks?: Mark[]
+  markIndex?: number
+  setIndex?: (v: number) => void
+  mode?: string
+  setMode?: (v: string) => void
+  onPosition?: (e: React.PointerEvent<HTMLImageElement>) => void
   sourceSize: { w: number; h: number } | null
 }) {
+  const p = {
+    undo: () => {},
+    redo: () => {},
+    canUndo: false,
+    canRedo: false,
+    marks: [] as Mark[],
+    markIndex: 0,
+    setIndex: (_v: number) => {},
+    mode: "Design",
+    setMode: (_v: string) => {},
+    onPosition: undefined,
+    ...props,
+  }
+
   const [exporting, setExporting] = useState(false),
     [locked, setLocked] = useState(true),
     [msg, setMsg] = useState(""),
-    studio = p.id === "screenshot-studio",
+    studio = isStudio(p.id),
     compress = p.id === "image-compress",
     resize = p.id === "image-resize",
     ready = !!p.result && !p.busy && !p.error,
@@ -249,6 +264,43 @@ export function VisualStage(p: {
       )
     }
   }
+  useEffect(() => {
+    if (!studio || !p.file) return
+    const handler = (e: KeyboardEvent) => {
+      if (
+        e.defaultPrevented ||
+        document.querySelector("[role=dialog]") ||
+        (e.target instanceof Element &&
+          e.target.closest("input,textarea,[contenteditable=true]"))
+      )
+        return
+      const k = e.key.toLowerCase()
+      if ((e.ctrlKey || e.metaKey) && k === "z") {
+        e.preventDefault()
+        if (e.shiftKey) p.redo()
+        else p.undo()
+        return
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      const tool = (
+        {
+          v: "Select",
+          a: "Arrow",
+          t: "Text",
+          r: "Box",
+          h: "Highlight",
+          x: "Cover",
+          p: "Pixelate",
+        } as Record<string, string>
+      )[k]
+      if (tool) {
+        e.preventDefault()
+        mode(tool)
+      }
+    }
+    document.addEventListener("keydown", handler)
+    return () => document.removeEventListener("keydown", handler)
+  })
   const commands = p.file ? (
     <>
       {studio && (

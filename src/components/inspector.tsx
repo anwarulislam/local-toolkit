@@ -3,7 +3,7 @@ import { Slider } from "./ui/slider"
 import { useEffect, useId, useState } from "react"
 import { PanelRightClose, Settings2 } from "lucide-react"
 import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group"
-import { palettes } from "@/core/engines/studio-specs"
+import { palettes, isStudio } from "@/core/engines/studio-specs"
 import {
   Sheet,
   SheetContent,
@@ -233,7 +233,7 @@ export function Inspector({
         : ["width", "height"].includes(key)
           ? options.mode !== "Percentage"
           : true
-    if (spec.id !== "screenshot-studio") return true
+    if (!isStudio(spec.id)) return true
     if (key === "palette" || key === "angle")
       return options.background === "Gradient"
     if (key === "startColor")
@@ -243,6 +243,7 @@ export function Inspector({
       )
     if (key === "endColor")
       return options.background === "Gradient" && options.palette === "Custom"
+    if (key === "address") return options.frame === "Browser"
     if (key === "theme") return options.frame !== "None"
     if (key === "position" || key === "captionColor") return !!options.caption
     return true
@@ -251,9 +252,7 @@ export function Inspector({
     <FieldGroup>
       {sections
         .filter(
-          (s) =>
-            s.keys.length &&
-            (s.title !== "Export" || spec.id !== "screenshot-studio"),
+          (s) => s.keys.length && (s.title !== "Export" || !isStudio(spec.id)),
         )
         .map((s) => (
           <FieldSet key={s.title} className="side-section">

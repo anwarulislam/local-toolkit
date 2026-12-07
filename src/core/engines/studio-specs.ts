@@ -43,6 +43,9 @@ export const studioSpecs: Spec[] = [
         "None",
       ]),
       select("theme", "Frame appearance", ["Light", "Dark"]),
+      text("address", "Address bar", "example.com"),
+      numeric("tiltX", "Tilt vertical (°)", -35, 35, 1, 0),
+      numeric("tiltY", "Tilt horizontal (°)", -35, 35, 1, 0),
       numeric("radius", "Corner radius (px)", 0, 40, 1, 14),
       numeric("shadow", "Shadow (%)", 0, 100, 1, 55),
       select("aspect", "Canvas aspect", [
@@ -66,11 +69,43 @@ export const studioSpecs: Spec[] = [
         title: "Background",
         keys: ["background", "palette", "startColor", "endColor", "angle"],
       },
-      { title: "Frame", keys: ["frame", "theme", "radius", "shadow"] },
-      { title: "Layout", keys: ["aspect", "padding", "rotate"] },
+      { title: "Frame", keys: ["frame", "theme", "address", "radius"] },
+      { title: "Layout", keys: ["padding", "shadow", "aspect"] },
+      { title: "Perspective", keys: ["rotate", "tiltX", "tiltY"] },
       { title: "Caption", keys: ["caption", "position", "captionColor"] },
       { title: "Export", keys: ["format", "scale"] },
     ],
     note: "The preview updates as you edit. Export saves the rendered frame and caption as one image.",
   },
 ]
+
+export const framePresets: Record<string, string> = {
+  "browser-mockup": "Browser",
+  "macos-window-frame": "macOS",
+  "windows-window-frame": "Windows",
+  "phone-mockup": "Phone",
+  "laptop-mockup": "Laptop",
+}
+export const isStudio = (id: string) =>
+  id === "screenshot-studio" || Object.hasOwn(framePresets, id)
+for (const [id, frame] of Object.entries(framePresets)) {
+  const s = studioSpecs[0]
+  studioSpecs.push({
+    ...s,
+    id,
+    fields: s.fields.map((f) =>
+      f.key === "frame" && f.type === "select"
+        ? { ...f, initial: frame }
+        : f.key === "theme" && f.type === "select"
+          ? { ...f, initial: "Dark" }
+          : f.key === "palette" && f.type === "select"
+            ? { ...f, initial: "Custom" }
+            : f.key === "startColor" && f.type === "text"
+              ? { ...f, initial: "#7c3aed" }
+              : f.key === "endColor" && f.type === "text"
+                ? { ...f, initial: "#06b6d4" }
+                : f,
+    ),
+    sections: s.sections?.filter((s) => s.title !== "Caption"),
+  })
+}

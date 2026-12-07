@@ -48,3 +48,36 @@ test("annotations stay anchored to the screenshot within a rotated canvas", () =
   ])
     expect(() => readMarks(JSON.stringify(v))).toThrow("annotations")
 })
+test("device geometry matches the five observed default frame sizes", () => {
+  for (const [id, W, H] of [
+    ["browser-mockup", 189, 157],
+    ["macos-window-frame", 189, 151],
+    ["windows-window-frame", 189, 153],
+    ["phone-mockup", 212, 152],
+    ["laptop-mockup", 243, 173],
+  ] as const) {
+    const o = validate(describeTool(id).fields, {})
+    expect(studioLayout(160, 100, o)).toMatchObject({ W, H })
+  }
+})
+test("inverse projection preserves source coordinates after tilt and rotation", () => {
+  const o = validate(describeTool("phone-mockup").fields, {
+      tiltX: 23,
+      tiltY: -15,
+      rotate: 8,
+    }),
+    g = studioLayout(500, 320, o),
+    p = g.projection.project(
+      g.dx + 500 * 0.21 - g.fw / 2,
+      g.dy + 320 * 0.7 - g.fh / 2,
+    ),
+    pt = sourcePoint(
+      0.5 + (p.x - g.projection.centerX) / g.width,
+      0.5 + (p.y - g.projection.centerY) / g.height,
+      500,
+      320,
+      o,
+    )
+  expect(pt?.x).toBeCloseTo(21, 6)
+  expect(pt?.y).toBeCloseTo(70, 6)
+})
