@@ -1,6 +1,6 @@
 # Local Toolkit
 
-A collection of local-first tools built with Next.js, Tailwind CSS and shadcn/ui. Each processing engine can be called directly from JavaScript or TypeScript. The web app supplies controls, previews and downloads. The [implementation tracker](plans/README.md) lists the full catalog and its acceptance criteria. The [integration inventory](plans/integrations.md) links each available tool to its source, tests and category plan.
+A collection of local-first tools built with Next.js, Tailwind CSS and shadcn/ui. Each processing engine can be called directly from JavaScript or TypeScript. The web app supplies controls, previews and downloads. The [catalog](src/catalog/generated.json) lists the tools and their categories. The [manifest](src/core/manifest.ts) identifies the available processing engines. The optional `plans/` folder stays local and is ignored by Git.
 
 ## Install and run
 
