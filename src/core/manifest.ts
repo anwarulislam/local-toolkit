@@ -1,3 +1,4 @@
+import { jsonToolsSpecs } from "./engines/json-tools-specs"
 import { socialArtSpecs } from "./engines/social-art-specs"
 import { businessSpecs } from "./engines/business-specs"
 import { batchSpecs } from "./engines/batch-specs"
@@ -19,6 +20,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  "json-tools": jsonToolsSpecs,
   "social-art": socialArtSpecs,
   business: businessSpecs,
   "pdf-reader": pdfReaderSpecs,
