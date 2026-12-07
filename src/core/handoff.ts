@@ -51,7 +51,7 @@ export function suggestTools(files: readonly Descriptor[]) {
     "image-resize",
     ...(files.length === 1 ? ["pdf-page-counter"] : []),
     ...(files.length > 1
-      ? ["batch-resize", "batch-convert", "images-to-pdf"]
+      ? ["batch-resize", "batch-convert", "batch-compress", "images-to-pdf"]
       : []),
     "pdf-merge",
     "json-formatter",

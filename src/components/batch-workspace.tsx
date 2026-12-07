@@ -50,6 +50,14 @@ function Thumbnail({ file }: { file: File }) {
   )
 }
 type Entry = { file: File; key: number; overrides: Options }
+function byteChange(before: number, after: number) {
+  const delta = after - before
+  return delta === 0
+    ? "the same size"
+    : Math.abs(delta).toLocaleString() +
+        " bytes " +
+        (delta > 0 ? "larger" : "smaller")
+}
 export function BatchWorkspace({ id }: { id: string }) {
   const spec = describeTool(id),
     name = byId.get(id)!.name
@@ -346,7 +354,7 @@ export function BatchWorkspace({ id }: { id: string }) {
                       <small className="block break-words">
                         {item?.error ??
                           (item?.output
-                            ? `${item.output} · ${item.dimensions} · ${item.bytes} bytes`
+                            ? `${item.output} · ${item.dimensions} · ${item.bytes} bytes${id === "batch-compress" ? " · " + byteChange(file.size, item.bytes!) : ""}`
                             : `${file.size} bytes · Queued`)}
                       </small>
                     </div>
@@ -378,6 +386,16 @@ export function BatchWorkspace({ id }: { id: string }) {
                 )
               })}
             </ol>
+            {result && id === "batch-compress" && (
+              <p role="status">
+                The exported images are{" "}
+                {byteChange(
+                  Number(result.metrics?.["Input bytes"]),
+                  Number(result.metrics?.["Output bytes"]),
+                )}{" "}
+                before ZIP packaging.
+              </p>
+            )}
             <p className="hint">
               {spec.note} The ZIP includes a report for every file.
             </p>

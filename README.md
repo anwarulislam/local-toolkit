@@ -33,7 +33,9 @@ On phones, opening a file keeps the preview visible. Tap **Design**, **Compressi
 
 ## Batch image processing
 
-Open **Batch Resize** to resize a queue of images, or **Batch Converter** to save a queue in one format. The converter defaults to PNG at the original dimensions. When converting transparency to JPEG, choose the fill color in the sidebar. Set the defaults in the right sidebar, or open the settings beside one filename to override them for that image. On a phone, tap **Batch settings**. Choose **Process**, then **Download ZIP**. Each archive includes the successful images and a `manifest.json` that records dimensions, output names and any errors. Duplicate filenames are numbered. Canceling a job leaves its inputs available.
+Open **Batch Resize** to resize a queue of images, or **Batch Converter** to save a queue in one format. **Batch Compressor** defaults to WebP at 72% quality and keeps the original dimensions. It reports how much smaller or larger each output is, plus the combined change across successful images. The converter defaults to PNG at the original dimensions. When converting transparency to JPEG, choose the fill color in the sidebar. Set the defaults in the right sidebar, or open the settings beside one filename to override them for that image. On a phone, tap **Batch settings**. Choose **Process**, then **Download ZIP**. Each archive includes the successful images and a `manifest.json` that records dimensions, output names and any errors. Duplicate filenames are numbered. Canceling a job leaves its inputs available.
+
+[View the batch image workspace](docs/screenshots/batch-images.png).
 
 The browser SDK accepts an ordered array of files. Pass an optional fourth argument for per-image settings, progress or an `AbortSignal`:
 

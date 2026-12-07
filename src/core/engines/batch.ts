@@ -34,7 +34,8 @@ export const runBatch: Engine = async (input, defaults, id, context = {}) => {
     used = new Set<string>(),
     items: BatchItem[] = []
   let total = 0,
-    exported = 0
+    exported = 0,
+    sourceBytes = 0
   for (const [index, file] of files.entries()) {
     context.signal?.throwIfAborted()
     const name = (file as File).name || "image-" + (index + 1)
@@ -79,18 +80,21 @@ export const runBatch: Engine = async (input, defaults, id, context = {}) => {
       )
       entries[output] = bytes
       total += bytes.length
+      sourceBytes += file.size
       exported++
       item = {
         index,
         name,
         output,
         bytes: bytes.length,
+        inputBytes: file.size,
         dimensions: String(r.metrics?.Dimensions),
       }
     } catch (e) {
       item = {
         index,
         name,
+        inputBytes: file.size,
         error: e instanceof Error ? e.message : "Could not process image.",
       }
     }
@@ -106,7 +110,13 @@ export const runBatch: Engine = async (input, defaults, id, context = {}) => {
     }),
     mime: "application/zip",
     filename: id + ".zip",
-    metrics: { Exported: exported, Skipped: files.length - exported },
+    metrics: {
+      Exported: exported,
+      Skipped: files.length - exported,
+      "Input bytes": sourceBytes,
+      "Output bytes": total,
+      "Size change": ((total / sourceBytes - 1) * 100).toFixed(1) + "%",
+    },
     items,
   }
 }

@@ -1,4 +1,8 @@
-import { checkBatch, checkBatchConverter } from "./check-batch"
+import {
+  checkBatch,
+  checkBatchConverter,
+  checkBatchCompressor,
+} from "./check-batch"
 import { checkLibrary } from "./check-library"
 import { liveIds } from "../src/core/manifest"
 import { collections } from "../src/catalog"
@@ -479,6 +483,7 @@ try {
     return canvas.toDataURL().split(",")[1]
   })
   await checkBatchConverter(page, server.url, transparent)
+  await checkBatchCompressor(page, server.url, fixture)
   await checkLibrary(browser, server.url)
   assert.deepEqual(external, [])
   assert.deepEqual(failures, [])

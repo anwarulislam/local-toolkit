@@ -60,6 +60,7 @@ function batch(
   }
 }
 export const batchSpecs = [
+  batch("batch-compress", "WebP", "None", "-compressed", 72),
   batch("batch-convert", "PNG", "None", "-converted", 85),
   batch("batch-resize", "Same", "Max size", "-resized", 85),
 ]

@@ -65,3 +65,20 @@ test("batch conversion accepts mixed raster formats and validates per-image opti
   expect(items[0].error).toMatch(/hex color/)
   expect(items[1].error).toMatch(/Output format/)
 })
+
+test("multiple images offer batch compression, with WebP at 72% quality", async () => {
+  const { describeTool } = await import("../src/core")
+  const inputs = [new File([], "photo.jpg"), new File([], "other.png")]
+  expect(suggestTools(inputs).slice(0, 4)).toContain("batch-compress")
+  const defaults = Object.fromEntries(
+    describeTool("batch-compress").fields.map((f) => [f.key, f.initial]),
+  )
+  expect(defaults).toMatchObject({
+    format: "WebP",
+    resize: "None",
+    quality: 72,
+  })
+  await expect(
+    runTool("batch-compress", inputs, { quality: 0 }),
+  ).rejects.toThrow("Quality")
+})

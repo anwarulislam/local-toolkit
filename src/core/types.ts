@@ -33,6 +33,7 @@ export type BatchItem = {
   index: number
   name: string
   output?: string
+  inputBytes?: number
   dimensions?: string
   bytes?: number
   error?: string
