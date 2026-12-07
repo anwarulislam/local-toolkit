@@ -1,0 +1,19 @@
+.preference-page {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+.preference-intro {
+  padding-block: clamp(12px, 2.8vw, 40px) 24px;
+  border-bottom: 1px solid var(--border);
+}
+.preference-intro h1 {
+  font-size: clamp(2.6rem, 5.6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1.03;
+  margin: 0 0 12px;
+}
+.preference-intro p {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  max-width: 72ch;
+}

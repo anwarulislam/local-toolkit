@@ -1,6 +1,7 @@
 import { AppShell } from "@/components/app-shell"
 import "./globals.css"
 import "./workbench.css"
+import "./preferences.css"
 import type { Metadata } from "next"
 export const metadata: Metadata = {
   icons: { icon: "/local-toolkit.svg" },

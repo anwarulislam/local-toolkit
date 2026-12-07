@@ -104,6 +104,7 @@ function NavContents({ path, close }: { path: string; close?: () => void }) {
 const pageTitles: Record<string, string> = {
   "/": "Dashboard",
   "/settings/": "Settings",
+  "/contact/": "Contact",
   "/privacy/": "Privacy",
   "/recent/": "Recent",
   "/favorites/": "Favorites",
@@ -149,6 +150,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <ShellActions />
         <NavContents path={path} />
         <div className="rail-foot">
+          <Link href="/contact/">Contact</Link>
           <Link href="/privacy/">Privacy</Link>
           <Link href="/settings/" title="Settings">
             <Settings />
@@ -188,6 +190,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               Search tools
             </Button>
             <NavContents path={path} close={() => setMenu(false)} />
+            <Link href="/contact/" onClick={() => setMenu(false)}>
+              Contact
+            </Link>
             <Link href="/settings/" onClick={() => setMenu(false)}>
               Settings
             </Link>

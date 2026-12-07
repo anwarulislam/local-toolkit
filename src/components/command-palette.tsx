@@ -39,7 +39,7 @@ const descriptions: Record<string, string> = {
   media: "Generate and inspect audio and video.",
   career: "Explore career opportunities.",
 }
-const pages = ["Recent", "Favorites", "Settings", "Privacy"]
+const pages = ["Recent", "Favorites", "Settings", "Privacy", "Contact"]
 export function SearchPalette({
   library: l,
   close,
