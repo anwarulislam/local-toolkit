@@ -1,3 +1,4 @@
+import { checkPdfAudit } from "./check-pdf-audit"
 import { checkComparison } from "./check-comparison"
 import { checkPostCount } from "./check-post-count"
 import { checkJsonTools } from "./check-json-tools"
@@ -500,6 +501,7 @@ try {
   await checkNavigation(browser, server.url)
   await checkEffects(browser, server.url)
   await checkPdfRender(browser, server.url)
+  await checkPdfAudit(browser, server.url)
   await checkComparison(browser, server.url)
   await checkPostCount(browser, server.url)
   await checkJsonTools(browser, server.url)

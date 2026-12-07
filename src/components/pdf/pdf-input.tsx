@@ -1,13 +1,13 @@
 "use client"
 import { FilePicker, Shortcut } from "../file-picker"
 import { Alert, AlertDescription } from "../ui/alert"
-import type { useDocument } from "./use-document"
+import type { usePdfFile } from "./use-pdf-file"
 export function PdfInput({
   state,
   title = "Drop a PDF",
   description,
 }: {
-  state: ReturnType<typeof useDocument>
+  state: ReturnType<typeof usePdfFile>
   title?: string
   description: string
 }) {

@@ -47,6 +47,7 @@ export async function runTool(
   return (await engines[group]())(input, opts, id, context)
 }
 const engines: Record<Group, () => Promise<Engine>> = {
+  "pdf-audit": async () => (await import("./engines/pdf-audit")).runPdfAudit,
   comparison: async () => (await import("./engines/comparison")).runComparison,
   "post-count": async () => (await import("./engines/post-count")).runPostCount,
   "json-tools": async () => (await import("./engines/json-tools")).runJsonTools,

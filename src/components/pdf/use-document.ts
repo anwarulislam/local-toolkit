@@ -1,59 +1,12 @@
 "use client"
-import { useCallback, useEffect, useState } from "react"
-import { pageHandoff } from "@/core/handoff"
-import { consumeReopenHint } from "@/core/reopen"
-import { rememberFile } from "../use-library"
+import { useState, useEffect } from "react"
 import { openPdf, type PdfDoc } from "@/core/engines/pdf-render"
+import { usePdfFile } from "./use-pdf-file"
 export function useDocument(id: string) {
-  const [file, setFile] = useState<File | null>(null),
-    [doc, setDoc] = useState<PdfDoc | null>(null),
-    [error, setError] = useState(""),
-    [hint, setHint] = useState("")
-  const load = useCallback(
-    (files: File[]) => {
-      const f = files[0]
-      if (!f) return
-      setError("")
-      setDoc(null)
-      setHint("")
-      setFile(f)
-      void rememberFile(f, id)
-    },
-    [id],
-  )
-  const close = useCallback(() => {
-    setFile(null)
-    setDoc(null)
-    setHint("")
-    setError("")
-  }, [])
-  useEffect(() => {
-    const take = () => {
-      load(pageHandoff.take(id))
-      const h = consumeReopenHint(id)
-      if (h) {
-        close()
-        setHint(h)
-      }
-    }
-    const paste = (e: ClipboardEvent) => {
-      if (e.defaultPrevented || document.querySelector('[role="dialog"]'))
-        return
-      const f = e.clipboardData?.files[0]
-      if (f && (f.type === "application/pdf" || /\.pdf$/i.test(f.name))) {
-        e.preventDefault()
-        load([f])
-      }
-    }
-    const frame = requestAnimationFrame(take)
-    window.addEventListener("local-toolkit-open-files", take)
-    document.addEventListener("paste", paste)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener("local-toolkit-open-files", take)
-      document.removeEventListener("paste", paste)
-    }
-  }, [id, load, close])
+  const state = usePdfFile(id),
+    { file, setError } = state,
+    [loaded, setLoaded] = useState<{ file: File; doc: PdfDoc } | null>(null)
+  const doc = loaded?.file === file ? loaded.doc : null
   useEffect(() => {
     if (!file) return
     const ctrl = new AbortController()
@@ -65,7 +18,7 @@ export function useDocument(id: string) {
           return
         }
         opened = d
-        setDoc(d)
+        setLoaded({ file, doc: d })
       })
       .catch((e) => {
         if (!ctrl.signal.aborted)
@@ -75,8 +28,8 @@ export function useDocument(id: string) {
       ctrl.abort()
       if (opened) void opened.loadingTask.destroy()
     }
-  }, [file])
-  return { file, doc, error, hint, load, close }
+  }, [file, setError])
+  return { ...state, doc }
 }
 export function downloadResult(
   value: Blob | string,

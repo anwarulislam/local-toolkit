@@ -1,3 +1,4 @@
+import { pdfAuditSpecs } from "./engines/pdf-audit-specs"
 import { comparisonSpecs } from "./engines/comparison-specs"
 import { postCountSpecs } from "./engines/post-count-specs"
 import { jsonToolsSpecs } from "./engines/json-tools-specs"
@@ -22,6 +23,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  "pdf-audit": pdfAuditSpecs,
   comparison: comparisonSpecs,
   "post-count": postCountSpecs,
   "json-tools": jsonToolsSpecs,

@@ -1,3 +1,4 @@
+import { AuditPage } from "@/components/pdf/audit-data"
 import { ComparisonPage } from "@/components/editors/comparison-page"
 import { PostCounterPage } from "@/components/social/post-counter-page"
 import { JsonTransformPage } from "@/components/editors/json-transform-page"
@@ -29,6 +30,7 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "pdf-audit") return <AuditPage key={slug} id={slug} />
   if (group === "comparison") return <ComparisonPage key={slug} id={slug} />
   if (group === "post-count") return <PostCounterPage />
   if (
