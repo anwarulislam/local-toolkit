@@ -3,6 +3,7 @@ import "./globals.css"
 import "./workbench.css"
 import type { Metadata } from "next"
 export const metadata: Metadata = {
+  icons: { icon: "/local-toolkit.svg" },
   title: { default: "Local Toolkit", template: "%s · Local Toolkit" },
   description: "Local tools for your everyday files and data.",
 }

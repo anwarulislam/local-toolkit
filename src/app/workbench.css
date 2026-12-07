@@ -909,3 +909,42 @@
     display: none;
   }
 }
+
+.app-shell {
+  background:
+    radial-gradient(
+      ellipse 78vw 520px at 12% 0%,
+      var(--sky-start),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 56vw 640px at 100% 10%,
+      var(--sky-end),
+      transparent
+    ),
+    var(--background);
+}
+.app-shell.is-tool .bench {
+  background: var(--card);
+}
+.dashboard-intro mark {
+  background: var(--brand-sun);
+  color: #39203d;
+}
+.app-sidebar {
+  background: color-mix(in srgb, var(--card) 82%, var(--background));
+}
+.app-links a[aria-current="page"] small {
+  color: var(--primary-foreground);
+}
+.brand-mark {
+  flex: none;
+}
+.rail-small .brand-mark {
+  width: 22px;
+  height: 22px;
+}
+.collection-intro,
+.dashboard-intro [data-slot="empty"] {
+  background: color-mix(in srgb, var(--card) 65%, var(--background));
+}

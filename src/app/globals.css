@@ -144,16 +144,26 @@ body {
   }
 }
 :root {
-  --background: #f7f6f0;
-  --foreground: #252921;
-  --card: #fffefa;
-  --primary: #344e35;
-  --primary-foreground: white;
-  --muted: #eaeae1;
-  --muted-foreground: #586052;
-  --border: #d7dbcf;
-  --input: #a9b09f;
-  --ring: #537449;
+  --background: #d4c5ff;
+  --foreground: #261b3b;
+  --card: #fffcff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #522aba;
+  --primary-foreground: #fff;
+  --muted: #ede7ff;
+  --muted-foreground: #59476f;
+  --secondary: #e5daff;
+  --secondary-foreground: #341b69;
+  --accent: #e9ddff;
+  --accent-foreground: #361879;
+  --border: #cfbfe5;
+  --input: #aa90c3;
+  --ring: #7144ce;
+  --brand-sun: #ffab57;
+  --sky-start: #c1a5ff;
+  --sky-end: #f6cced;
   --font-sans: system-ui, sans-serif;
 }
 * {
@@ -183,23 +193,6 @@ body {
   font-size: 19px;
   font-weight: 750;
   letter-spacing: -0.045em;
-}
-.mark {
-  display: grid;
-  grid-template-columns: repeat(2, 9px);
-  gap: 2px;
-  transform: rotate(-8deg);
-}
-.mark i {
-  height: 9px;
-  background: #446942;
-  border-radius: 2px;
-}
-.mark i:nth-child(2) {
-  background: #b5d152;
-}
-.mark i:nth-child(3) {
-  background: #e9ad75;
 }
 .local {
   display: flex;
@@ -580,15 +573,22 @@ footer {
 }
 .dark {
   color-scheme: dark;
-  --background: #151913;
-  --card: #1e241d;
-  --foreground: #e5eadb;
-  --muted: #2e352a;
-  --muted-foreground: #b0baa6;
-  --border: #3a4435;
-  --primary: #cadcab;
-  --primary-foreground: #1a2916;
-  --input: #66725c;
+  --background: #261c39;
+  --card: #241b30;
+  --foreground: #f6edff;
+  --muted: #392b4a;
+  --muted-foreground: #d1bddf;
+  --border: #574263;
+  --primary: #c9aaff;
+  --primary-foreground: #291342;
+  --input: #81688f;
+  --secondary: #463258;
+  --secondary-foreground: #f4e8ff;
+  --accent: #493259;
+  --accent-foreground: #f3dfff;
+  --ring: #c69dfb;
+  --sky-start: #342054;
+  --sky-end: #45263f;
 }
 .dark .hero {
   background: #283620;

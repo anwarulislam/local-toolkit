@@ -121,12 +121,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="app-sidebar" aria-label="App navigation">
         <div className="brand-row">
           <Link href="/" aria-label="Local Toolkit home" className="brand">
-            <span className="mark" aria-hidden>
-              <i />
-              <i />
-              <i />
-              <i />
-            </span>
+            <img
+              className="brand-mark"
+              src="/local-toolkit.svg"
+              alt=""
+              width={32}
+              height={32}
+            />
             <span>Local Toolkit</span>
           </Link>
           <Button
@@ -163,7 +164,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </SheetTrigger>
           <SheetContent side="left" className="overflow-y-auto">
             <SheetHeader>
-              <SheetTitle>Local Toolkit</SheetTitle>
+              <SheetTitle className="flex items-center gap-2">
+                <img src="/local-toolkit.svg" alt="" width={28} height={28} />
+                Local Toolkit
+              </SheetTitle>
               <SheetDescription>Browse tools and collections</SheetDescription>
             </SheetHeader>
             <NavContents path={path} close={() => setMenu(false)} />
