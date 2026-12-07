@@ -47,6 +47,7 @@ export async function runTool(
   return (await engines[group]())(input, opts, id, context)
 }
 const engines: Record<Group, () => Promise<Engine>> = {
+  "video-edit": async () => (await import("./engines/video-edit")).runVideoEdit,
   "video-frames": async () =>
     (await import("./engines/video-frames")).runVideoFrames,
   "audio-analysis": async () =>

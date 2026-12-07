@@ -1,3 +1,4 @@
+import { videoEditSpecs } from "./engines/video-edit-specs"
 import { videoFrameSpecs } from "./engines/video-frames-specs"
 import { audioAnalysisSpecs } from "./engines/audio-analysis-specs"
 import { audioEditSpecs } from "./engines/audio-edit-specs"
@@ -40,6 +41,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  "video-edit": videoEditSpecs,
   "video-frames": videoFrameSpecs,
   "audio-analysis": audioAnalysisSpecs,
   "audio-edit": audioEditSpecs,
