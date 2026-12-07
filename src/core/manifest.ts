@@ -1,3 +1,4 @@
+import { styleSpecs } from "./engines/style-specs"
 import { captureSpecs } from "./engines/capture-specs"
 import { gifSpecs } from "./engines/gif-specs"
 import { videoEditSpecs } from "./engines/video-edit-specs"
@@ -43,6 +44,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  style: styleSpecs,
   capture: captureSpecs,
   gif: gifSpecs,
   "video-edit": videoEditSpecs,

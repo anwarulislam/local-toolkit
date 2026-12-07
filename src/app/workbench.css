@@ -3370,3 +3370,70 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   max-height: 45vh;
   max-width: 100%;
 }
+.design-layout {
+  display: grid;
+  grid-template-rows: minmax(18rem, 1fr) auto;
+  gap: 1rem;
+  padding: 1.2rem;
+  min-height: 100%;
+}
+.style-preview {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  overflow: hidden;
+}
+.style-preview > button {
+  height: auto;
+}
+.style-preview > .card {
+  padding: 2.4rem 4rem;
+  font-size: 1.5rem;
+}
+.style-preview > .sample {
+  width: min(55%, 270px);
+  aspect-ratio: 1;
+}
+.style-preview[data-family="glassmorphism-generator"] {
+  background:
+    radial-gradient(circle at 20% 35%, #fa578f 0, transparent 45%),
+    radial-gradient(circle at 75% 30%, #9b73f6 0, transparent 55%),
+    linear-gradient(135deg, #4282ec, #47cdb3);
+}
+.style-preview[data-family="glassmorphism-generator"] .sample {
+  width: min(85%, 320px);
+  aspect-ratio: auto;
+  text-align: left;
+  padding: 1.5rem;
+  color: #16151a;
+}
+.style-preview[data-family="text-shadow-generator"] .sample {
+  width: auto;
+  aspect-ratio: auto;
+  font-weight: 800;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.style-preview[data-family="css-noise-generator"] .sample {
+  display: grid;
+  place-items: center;
+  border-radius: 1rem;
+  color: white;
+  font-weight: 800;
+}
+.design-code {
+  padding: 1rem;
+  max-height: 30vh;
+  overflow: auto;
+}
+.design-code pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    0.81rem/1.5 ui-monospace,
+    monospace;
+}
