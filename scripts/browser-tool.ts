@@ -1,13 +1,18 @@
-import { chromium } from "playwright-core"
+import { launchTestBrowser } from "./test-browser"
 import type { Options, Result } from "../src/core"
 import { fileURLToPath } from "node:url"
 // Provide browser codecs to Bun callers without a web server or app components.
 export async function runInChromium(
   id: string,
-  input: Blob,
+  input: Blob | Blob[],
   options: Options,
 ): Promise<Result> {
-  if (input.size > 32 * 1024 * 1024) throw new Error("File exceeds 32 MiB.")
+  const files = Array.isArray(input) ? input : [input]
+  if (
+    files.length > 100 ||
+    files.reduce((sum, f) => sum + f.size, 0) > 96 * 1024 * 1024
+  )
+    throw new Error("Browser jobs support up to 100 files and 96 MiB.")
   const build = await Bun.build({
     entrypoints: [
       fileURLToPath(new URL("../src/core/index.ts", import.meta.url)),
@@ -18,9 +23,7 @@ export async function runInChromium(
   if (!build.success)
     throw new Error("Could not build the local toolkit module.")
   const js = await build.outputs[0].text()
-  const browser = await chromium.launch({
-    executablePath: Bun.env.CHROMIUM_PATH || undefined,
-  })
+  const { browser, close } = await launchTestBrowser()
   try {
     const page = await browser.newPage()
     await page.route("**/*", (route) => {
@@ -36,13 +39,18 @@ export async function runInChromium(
     })
     await page.goto("http://toolkit.local/")
     const result = await page.evaluate(
-      async ({ id, bytes, mime, options }) => {
+      async ({ id, payload, multiple, options }) => {
         const path = "/sdk.js"
         const sdk: typeof import("../src/core") = await import(path)
-        const value = new Blob(
-          [Uint8Array.from(atob(bytes), (x) => x.charCodeAt(0))],
-          { type: mime },
+        const values = payload.map(
+          ({ bytes, mime, name }) =>
+            new File(
+              [Uint8Array.from(atob(bytes), (x) => x.charCodeAt(0))],
+              name,
+              { type: mime },
+            ),
         )
+        const value = multiple ? values : values[0]
         const r = await sdk.runTool(id, value, options)
         if (typeof r.value === "string")
           return { ...r, value: r.value, binary: false }
@@ -60,8 +68,14 @@ export async function runInChromium(
       },
       {
         id,
-        bytes: Buffer.from(await input.arrayBuffer()).toString("base64"),
-        mime: input.type,
+        multiple: Array.isArray(input),
+        payload: await Promise.all(
+          files.map(async (f, i) => ({
+            bytes: Buffer.from(await f.arrayBuffer()).toString("base64"),
+            mime: f.type,
+            name: (f as File).name || "image-" + (i + 1),
+          })),
+        ),
         options,
       },
     )
@@ -72,6 +86,6 @@ export async function runInChromium(
         : result.value,
     }
   } finally {
-    await browser.close()
+    await close()
   }
 }

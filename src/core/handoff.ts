@@ -50,7 +50,7 @@ export function suggestTools(files: readonly Descriptor[]) {
     "screenshot-studio",
     "image-resize",
     ...(files.length === 1 ? ["pdf-page-counter"] : []),
-    ...(files.length > 1 ? ["images-to-pdf"] : []),
+    ...(files.length > 1 ? ["batch-resize", "images-to-pdf"] : []),
     "pdf-merge",
     "json-formatter",
     ...(extension(files[0]) === "txt" ? ["word-counter"] : []),

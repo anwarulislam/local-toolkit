@@ -30,9 +30,11 @@ function Control({
   f,
   value,
   change,
+  disabledChoices,
   slider = false,
   visual = false,
 }: {
+  disabledChoices?: string[]
   visual?: boolean
   slider?: boolean
   f: Definition
@@ -47,6 +49,7 @@ function Control({
         values={f.choices}
         value={String(value)}
         set={(v) => change(f.key, v)}
+        disabledChoices={disabledChoices}
         swatches={f.key === "palette"}
       />
     )
@@ -114,12 +117,14 @@ export function ChoiceRow({
   values,
   value,
   set,
+  disabledChoices,
   swatches = false,
 }: {
   label: string
   values: readonly string[]
   value: string
   set: (v: string) => void
+  disabledChoices?: string[]
   swatches?: boolean
 }) {
   return (
@@ -138,7 +143,12 @@ export function ChoiceRow({
           <ToggleGroupItem
             key={v}
             value={v}
-            title={v}
+            disabled={disabledChoices?.includes(v)}
+            title={
+              disabledChoices?.includes(v)
+                ? v + " encoding is unavailable in this browser"
+                : v
+            }
             aria-label={v}
             style={
               swatches && palettes[v]
@@ -189,10 +199,35 @@ export function Inspector({
     mq.addEventListener("change", update)
     return () => mq.removeEventListener("change", update)
   }, [])
+  const [avif, setAvif] = useState(false)
+  useEffect(() => {
+    if (!spec.id.startsWith("batch-") || typeof OffscreenCanvas === "undefined")
+      return
+    let active = true
+    const canvas = new OffscreenCanvas(1, 1)
+    if (canvas.getContext("2d"))
+      void canvas
+        .convertToBlob({ type: "image/avif" })
+        .then((b) => {
+          if (active) setAvif(b.type === "image/avif")
+        })
+        .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [spec.id])
   const sections = spec.sections ?? [
     { title: "Settings", keys: spec.fields.map((f) => f.key) },
   ]
   function visible(key: string) {
+    if (spec.id.startsWith("batch-")) {
+      if (key === "longest") return options.resize === "Max size"
+      if (key === "percent") return options.resize === "Percent"
+      if (key === "width" || key === "height") return options.resize === "Exact"
+      if (key === "quality") return options.format !== "PNG"
+      if (key === "backgroundColor")
+        return ["JPEG", "Same"].includes(String(options.format))
+    }
     if (spec.id === "image-resize")
       return key === "percent"
         ? options.mode === "Percentage"
@@ -231,6 +266,13 @@ export function Inspector({
                   <Control
                     key={key}
                     f={f}
+                    disabledChoices={
+                      spec.id.startsWith("batch-") &&
+                      f.key === "format" &&
+                      !avif
+                        ? ["AVIF"]
+                        : undefined
+                    }
                     value={options[key]}
                     change={change}
                     slider={

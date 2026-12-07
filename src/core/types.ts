@@ -29,7 +29,21 @@ export type Spec = {
   example?: string
   note?: string
 }
+export type BatchItem = {
+  index: number
+  name: string
+  output?: string
+  dimensions?: string
+  bytes?: number
+  error?: string
+}
+export type RunContext = {
+  itemOptions?: readonly (Options | null)[]
+  onItem?: (item: BatchItem) => void
+  signal?: AbortSignal
+}
 export type Result = {
+  items?: BatchItem[]
   value: string | Blob
   filename: string
   mime: string
@@ -39,6 +53,7 @@ export type Engine = (
   input: string | Blob | Blob[],
   options: Options,
   id: string,
+  context?: RunContext,
 ) => Promise<Result> | Result
 export const select = (
   key: string,

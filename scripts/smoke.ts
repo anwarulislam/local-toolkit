@@ -1,3 +1,4 @@
+import { checkBatch } from "./check-batch"
 import { checkLibrary } from "./check-library"
 import { liveIds } from "../src/core/manifest"
 import { collections } from "../src/catalog"
@@ -470,6 +471,7 @@ try {
     "misc.unrecognized",
   )
 
+  await checkBatch(page, server.url, fixture)
   await checkLibrary(browser, server.url)
   assert.deepEqual(external, [])
   assert.deepEqual(failures, [])

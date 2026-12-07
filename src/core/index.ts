@@ -1,13 +1,27 @@
 export { suggestTools, type Descriptor } from "./handoff"
 export { recognizeFiles } from "./recognize"
 import { lookupTool, type Group } from "./manifest"
-import { validate, type Engine, type Options, type Result } from "./types"
+import {
+  validate,
+  type Engine,
+  type Options,
+  type RunContext,
+  type Result,
+} from "./types"
 export { describeTool, liveIds, specs } from "./manifest"
-export type { Field, Options, Spec, Result } from "./types"
+export type {
+  Field,
+  Options,
+  Spec,
+  Result,
+  RunContext,
+  BatchItem,
+} from "./types"
 export async function runTool(
   id: string,
   input: string | Blob | Blob[] = "",
   options: Options = {},
+  context: RunContext = {},
 ): Promise<Result> {
   const { spec, group } = lookupTool(id),
     opts = validate(spec.fields, options)
@@ -24,9 +38,10 @@ export async function runTool(
     throw new TypeError("Expected a nonempty array of files")
   if (typeof input === "string" && input.length > 8_000_000)
     throw new Error("Text exceeds the 8 million character limit")
-  return (await engines[group]())(input, opts, id)
+  return (await engines[group]())(input, opts, id, context)
 }
 const engines: Record<Group, () => Promise<Engine>> = {
+  batch: async () => (await import("./engines/batch")).runBatch,
   studio: async () => (await import("./engines/studio")).runStudio,
   random: async () => (await import("./engines/random")).runRandom,
   social: async () => (await import("./engines/social")).runSocial,

@@ -85,7 +85,7 @@ export const runImage: Engine = async (input, opts, id): Promise<Result> => {
     if (!["webp", "png", "avif", "jpeg"].includes(to))
       throw new Error("Choose a supported output format instead of Same.")
     if (to === "jpeg") {
-      ctx.fillStyle = "#ffffff"
+      ctx.fillStyle = String(opts.backgroundColor ?? "#ffffff")
       ctx.fillRect(0, 0, canvas.width, canvas.height)
     }
     ctx.translate(canvas.width / 2, canvas.height / 2)

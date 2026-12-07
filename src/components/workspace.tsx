@@ -1,4 +1,6 @@
 "use client"
+import { BatchWorkspace } from "./batch-workspace"
+import { lookupTool } from "@/core/manifest"
 import { useEffect, useRef, useState } from "react"
 import { rememberFile } from "./use-library"
 import { consumeReopenHint } from "@/core/reopen"
@@ -31,6 +33,13 @@ function useUrl(blob?: Blob) {
   return url
 }
 export function Workspace({ id }: { id: string }) {
+  return lookupTool(id).group === "batch" ? (
+    <BatchWorkspace key={id} id={id} />
+  ) : (
+    <SingleWorkspace key={id} id={id} />
+  )
+}
+function SingleWorkspace({ id }: { id: string }) {
   const [reopen, setReopen] = useState("")
   const spec = describeTool(id)
   const studio = id === "screenshot-studio",

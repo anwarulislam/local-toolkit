@@ -31,6 +31,26 @@ On phones, opening a file keeps the preview visible. Tap **Design**, **Compressi
 
 [Global uploader](docs/screenshots/open-files.png) · [Screenshot Studio](docs/screenshots/screenshot-studio.png) · [Compressor](docs/screenshots/image-compressor.png) · [Resizer](docs/screenshots/image-resizer.png) · [Phone layout](docs/screenshots/image-compressor-mobile.png)
 
+## Batch image processing
+
+Open **Batch Resize** to resize a queue of images. Set the defaults in the right sidebar, or open the settings beside one filename to override them for that image. On a phone, tap **Batch settings**. Choose **Process**, then **Download ZIP**. Each archive includes the successful images and a `manifest.json` that records dimensions, output names and any errors. Duplicate filenames are numbered. Canceling a job leaves its inputs available.
+
+The browser SDK accepts an ordered array of files. Pass an optional fourth argument for per-image settings, progress or an `AbortSignal`:
+
+```ts
+await runTool(
+  "batch-resize",
+  files,
+  { resize: "Max size", longest: 1200 },
+  {
+    itemOptions: [{ resize: "Percent", percent: 50 }],
+    onItem: (item) => console.log(item.name, item.output ?? item.error),
+  },
+)
+```
+
+The CLI accepts repeated inputs, for example `bun run tool batch-resize --input first.png --input second.jpg --output images.zip`. Batches support up to 100 files, 32 MiB per image and 96 MiB each for batch input and encoded images. GIF exports one frame. BMP and GIF export as PNG when **Same** is selected. AVIF encoding depends on browser support.
+
 ## Test, lint and format
 
 | Command                | Purpose                                              |

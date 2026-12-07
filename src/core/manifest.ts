@@ -1,3 +1,4 @@
+import { batchSpecs } from "./engines/batch-specs"
 import { studioSpecs } from "./engines/studio-specs"
 import { randomSpecs } from "./engines/random-specs"
 import { socialSpecs } from "./engines/social-specs"
@@ -10,6 +11,7 @@ import { csvSpecs } from "./engines/csv-specs"
 import { imageSpecs } from "./engines/image-specs"
 import { jsonSpecs } from "./engines/json-specs"
 export const groups = {
+  batch: batchSpecs,
   studio: studioSpecs,
   random: randomSpecs,
   social: socialSpecs,
