@@ -33,7 +33,7 @@ try {
   })
 
   const failures: string[] = []
-  page.on("pageerror", (e) => failures.push(e.message))
+  page.on("pageerror", (e) => failures.push(page.url() + " " + e.message))
   await page.goto(new URL("/tools/json-formatter/", server.url).href)
   await page.getByLabel("Source text").fill('{"number":9007199254740993}')
   await page.getByRole("button", { name: "Run tool" }).click()
@@ -220,6 +220,23 @@ try {
     900,
     false,
   ])
+  // Scrolling a long inspector must leave the canvas and document in place.
+  await page.setViewportSize({ width: 1360, height: 660 })
+  assert.equal(
+    await inspector.evaluate((side) => {
+      const stage = document.querySelector(".bench-stage")!,
+        start = stage.getBoundingClientRect().top
+      side.scrollTop = 100
+      const ok =
+        side.scrollTop > 0 &&
+        stage.getBoundingClientRect().top === start &&
+        window.scrollY === 0
+      side.scrollTop = 0
+      return ok
+    }),
+    true,
+  )
+  await page.setViewportSize({ width: 1360, height: 900 })
   const rendered = page.getByAltText("Screenshot preview")
   await rendered.waitFor()
   assert.ok(

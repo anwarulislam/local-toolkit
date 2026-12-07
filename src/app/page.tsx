@@ -1,32 +1,76 @@
 import { Drop } from "@/components/drop"
 import { Catalog } from "@/components/catalog"
-import { collections, tools } from "@/catalog"
+import { collectionIcons } from "@/components/collection-icons"
+import { collections, byId } from "@/catalog"
 import { liveIds } from "@/core/manifest"
+import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
+const shortcuts = [
+  "screenshot-studio",
+  "image-compress",
+  "image-resize",
+  "pdf-merge",
+  "json-formatter",
+  "word-counter",
+  "file-inspector",
+  "tone-generator",
+]
 export default function Home() {
   return (
     <main id="main">
-      <section className="hero">
-        <p className="eyebrow">TOOL LIBRARY / OVERVIEW</p>
-        <h1>
-          Your browser
-          <br />
-          workbench<span>.</span>
-        </h1>
-        <p>Choose a tool to work with files and text on your device.</p>
-        <div className="metrics">
-          <span>
-            <b>{liveIds.length}</b> available
-          </span>
-          <span>
-            <b>{tools.length}</b> cataloged
-          </span>
-          <span>
-            <b>{collections.length}</b> collections
-          </span>
+      <div className="dashboard-lead">
+        <div className="dashboard-intro">
+          <p className="eyebrow">
+            <i className="local-dot" /> Local Toolkit
+          </p>
+          <h1>
+            Your everyday
+            <br />
+            toolkit<span>.</span>
+          </h1>
+          <h2>
+            Right on <mark>your device.</mark>
+          </h2>
+          <p>
+            Resize an image, merge PDFs or clean up a spreadsheet. Open a file
+            to see which tools can work with it.
+          </p>
+          <p className="muted-copy">
+            {liveIds.length} available tools across the library. No account
+            required.
+          </p>
+          <Drop />
         </div>
-      </section>
-      <Drop />
+        <section className="quick-directory" aria-labelledby="quick-title">
+          <header>
+            <p className="eyebrow">Tool library</p>
+            <h2 id="quick-title">Quick actions</h2>
+          </header>
+          <div>
+            {shortcuts
+              .filter((id) => liveIds.includes(id))
+              .map((id) => {
+                const t = byId.get(id)!,
+                  Icon = collectionIcons[t.owner]
+                return (
+                  <Link key={id} href={"/tools/" + id + "/"}>
+                    <span className="quick-glyph">
+                      <Icon />
+                    </span>
+                    <span>
+                      <strong>{t.name}</strong>
+                      <small>{t.summary}</small>
+                    </span>
+                    <ArrowUpRight />
+                  </Link>
+                )
+              })}
+          </div>
+          <Link className="directory-footer" href="#directory">
+            Browse all available tools <ArrowUpRight size={16} />
+          </Link>
+        </section>
+      </div>
       <nav aria-label="Browse collections" className="categories">
         {collections.map((c) => (
           <Link key={c.id} href={"/" + c.id + "/"}>

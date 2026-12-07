@@ -6,19 +6,6 @@ import {
   Home,
   Clock,
   Star,
-  ImageIcon,
-  FileText,
-  Database,
-  Code,
-  Type,
-  Palette,
-  Briefcase,
-  Folder,
-  Calculator,
-  ChartNoAxesCombined,
-  MessageCircle,
-  Shield,
-  Music,
   PanelLeftClose,
   PanelLeftOpen,
   Menu,
@@ -37,21 +24,7 @@ import {
   SheetHeader,
   SheetTrigger,
 } from "./ui/sheet"
-const icons = [
-  ImageIcon,
-  FileText,
-  Database,
-  Code,
-  Type,
-  Palette,
-  Briefcase,
-  Folder,
-  Calculator,
-  ChartNoAxesCombined,
-  MessageCircle,
-  Shield,
-  Music,
-]
+import { collectionIcons } from "./collection-icons"
 function NavContents({ path, close }: { path: string; close?: () => void }) {
   const slug = path.split("/")[2],
     owner = byId.get(slug)?.owner ?? path.split("/")[1]
@@ -77,8 +50,8 @@ function NavContents({ path, close }: { path: string; close?: () => void }) {
         )
       })}
       <p className="rail-label">Tools</p>
-      {collections.map((c, i) => {
-        const Icon = icons[i],
+      {collections.map((c) => {
+        const Icon = collectionIcons[c.id],
           current = c.id === owner
         return (
           <div key={c.id}>
@@ -121,8 +94,21 @@ function NavContents({ path, close }: { path: string; close?: () => void }) {
     </nav>
   )
 }
+const pageTitles: Record<string, string> = {
+  "/": "Dashboard",
+  "/settings/": "Settings",
+  "/privacy/": "Privacy",
+  "/recent/": "Recent",
+  "/favorites/": "Favorites",
+  ...Object.fromEntries(collections.map((c) => ["/" + c.id + "/", c.name])),
+}
+const knownPaths = new Set([
+  ...Object.keys(pageTitles),
+  ...liveIds.map((id) => "/tools/" + id + "/"),
+])
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const path = usePathname(),
+  const requested = usePathname().replace(/\/?$/, "/"),
+    path = knownPaths.has(requested) ? requested : "/404/",
     tool = path.startsWith("/tools/"),
     [small, setSmall] = useState(false),
     [menu, setMenu] = useState(false)
@@ -200,10 +186,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="app-page">
         {!tool && (
           <header className="page-bar">
-            <span>
-              {collections.find((c) => "/" + c.id + "/" === path)?.name ??
-                (path === "/" ? "Dashboard" : path.split("/")[1])}
-            </span>
+            <span>{pageTitles[path] ?? "Page not found"}</span>
             <Link href="/privacy/" className="local-pill">
               ● Local
             </Link>
