@@ -501,12 +501,16 @@
   background: var(--primary);
   color: var(--primary-foreground);
 }
-.image-comparison input {
+.image-comparison .compare-slider {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   opacity: 0;
+  cursor: ew-resize;
+}
+.image-comparison .compare-slider > div {
+  height: 100%;
   cursor: ew-resize;
 }
 .image-comparison:focus-within {

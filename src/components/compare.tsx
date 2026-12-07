@@ -1,4 +1,5 @@
 "use client"
+import { Slider } from "./ui/slider"
 import { useState } from "react"
 import { MoveHorizontal } from "lucide-react"
 export function Compare({
@@ -26,13 +27,13 @@ export function Compare({
       <i style={{ left: split + "%" }}>
         <MoveHorizontal />
       </i>
-      <input
-        type="range"
-        aria-label="Comparison divider"
-        min="0"
-        max="100"
-        value={split}
-        onChange={(e) => setSplit(Number(e.target.value))}
+      <Slider
+        className="compare-slider"
+        thumbLabel="Comparison divider"
+        min={0}
+        max={100}
+        value={[split]}
+        onValueChange={(v) => setSplit(Array.isArray(v) ? v[0] : v)}
       />
     </figure>
   )

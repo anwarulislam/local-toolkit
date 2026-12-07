@@ -21,7 +21,7 @@ import {
   FieldLegend,
   FieldSet,
 } from "./ui/field"
-import { NativeSelect, NativeSelectOption } from "./ui/native-select"
+import { MenuSelect } from "./menu-select"
 import { Checkbox } from "./ui/checkbox"
 import { Button } from "./ui/button"
 import { Input } from "./ui/input"
@@ -57,16 +57,13 @@ function Control({
     <Field orientation={f.type === "boolean" ? "horizontal" : "vertical"}>
       <FieldLabel htmlFor={id}>{f.label}</FieldLabel>
       {f.type === "select" ? (
-        <NativeSelect
-          className="w-full"
+        <MenuSelect
           id={id}
+          label={f.label}
           value={String(value)}
-          onChange={(e) => change(f.key, e.target.value)}
-        >
-          {f.choices.map((v) => (
-            <NativeSelectOption key={v}>{v}</NativeSelectOption>
-          ))}
-        </NativeSelect>
+          change={(v) => change(f.key, v)}
+          options={f.choices}
+        />
       ) : f.type === "boolean" ? (
         <Checkbox
           id={id}
@@ -276,8 +273,8 @@ export function Inspector({
                     value={options[key]}
                     change={change}
                     slider={
-                      visual &&
                       f.type === "number" &&
+                      (visual || (f.max - f.min) / f.step <= 500) &&
                       !["width", "height"].includes(key)
                     }
                     visual={visual}

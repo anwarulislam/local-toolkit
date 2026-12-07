@@ -12,6 +12,7 @@ import { BenchFrame } from "./bench-frame"
 import { FilePicker } from "./file-picker"
 import { Inspector } from "./inspector"
 import { Alert, AlertDescription } from "./ui/alert"
+import { Input } from "./ui/input"
 import { Button } from "./ui/button"
 import { Badge } from "./ui/badge"
 import { byId } from "@/catalog"
@@ -312,7 +313,7 @@ export function BatchWorkspace({ id }: { id: string }) {
           }
         }}
       >
-        <input
+        <Input
           type="file"
           hidden
           multiple

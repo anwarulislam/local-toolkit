@@ -15,7 +15,7 @@ import {
   CardTitle,
   CardDescription,
 } from "./ui/card"
-import { NativeSelect, NativeSelectOption } from "./ui/native-select"
+import { MenuSelect } from "./menu-select"
 import {
   Dialog,
   DialogContent,
@@ -191,17 +191,15 @@ export function Drop({
                 </div>
                 <label className="field">
                   All compatible tools
-                  <NativeSelect
-                    className="w-full"
+                  <MenuSelect
+                    label="All compatible tools"
                     value={tool}
-                    onChange={(e) => setTool(e.target.value)}
-                  >
-                    {ids.map((id) => (
-                      <NativeSelectOption key={id} value={id}>
-                        {byId.get(id)?.name}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
+                    change={setTool}
+                    options={ids.map((id) => ({
+                      value: id,
+                      label: byId.get(id)?.name ?? id,
+                    }))}
+                  />
                 </label>
                 <div className="flex flex-wrap gap-2">
                   <Button onClick={() => launch(tool)}>Open tool</Button>

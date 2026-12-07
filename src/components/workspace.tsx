@@ -475,23 +475,29 @@ function SingleWorkspace({ id }: { id: string }) {
                   <span>
                     {i + 1}. {f.name}
                   </span>
-                  <button
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
                     type="button"
                     disabled={i === 0}
                     onClick={() => moveFile(i, -1)}
                     aria-label={"Move " + f.name + " up"}
                   >
                     ↑
-                  </button>
-                  <button
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
                     type="button"
                     disabled={i === files.length - 1}
                     onClick={() => moveFile(i, 1)}
                     aria-label={"Move " + f.name + " down"}
                   >
                     ↓
-                  </button>
-                  <button
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
                     type="button"
                     onClick={() => {
                       reset()
@@ -500,7 +506,7 @@ function SingleWorkspace({ id }: { id: string }) {
                     aria-label={"Remove " + f.name}
                   >
                     ×
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ol>

@@ -322,9 +322,8 @@ try {
     .getByRole("navigation", { name: "Screenshot editing modes" })
     .getByRole("button", { name: "Select", exact: true })
     .click()
-  await inspector
-    .getByLabel("Annotation tool", { exact: true })
-    .selectOption("Cover")
+  await inspector.getByLabel("Annotation tool", { exact: true }).click()
+  await page.getByRole("option", { name: "Cover", exact: true }).click()
   await inspector.getByRole("button", { name: "Add annotation" }).click()
   // Move the new cover with the keyboard-accessible source coordinates.
   await inspector.getByLabel("Left (%)", { exact: true }).fill("40")

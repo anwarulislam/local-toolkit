@@ -9,6 +9,7 @@ import {
   EmptyTitle,
   EmptyDescription,
 } from "./ui/empty"
+import { Input } from "./ui/input"
 import { Button } from "./ui/button"
 import { Kbd, KbdGroup } from "./ui/kbd"
 export function FilePicker({
@@ -53,7 +54,7 @@ export function FilePicker({
       </EmptyHeader>
       <EmptyContent>
         <div className="flex flex-wrap justify-center gap-2">
-          <input
+          <Input
             ref={ref}
             type="file"
             hidden

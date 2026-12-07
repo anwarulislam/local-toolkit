@@ -4,8 +4,9 @@ import type { Mark } from "@/core/engines/annotations"
 import { markTypes } from "@/core/engines/annotations"
 import { Button } from "./ui/button"
 import { Field, FieldGroup, FieldLabel, FieldDescription } from "./ui/field"
+import { Slider } from "./ui/slider"
 import { Input } from "./ui/input"
-import { NativeSelect, NativeSelectOption } from "./ui/native-select"
+import { MenuSelect } from "./menu-select"
 export function StudioAnnotations({
   marks,
   index,
@@ -28,16 +29,13 @@ export function StudioAnnotations({
     <FieldGroup>
       <Field>
         <FieldLabel htmlFor={uid + "type"}>Annotation tool</FieldLabel>
-        <NativeSelect
-          className="w-full"
+        <MenuSelect
           id={uid + "type"}
+          label="Annotation tool"
           value={kind}
-          onChange={(e) => setKind(e.target.value as Mark["type"])}
-        >
-          {markTypes.map((t) => (
-            <NativeSelectOption key={t}>{t}</NativeSelectOption>
-          ))}
-        </NativeSelect>
+          options={markTypes}
+          change={(v) => setKind(v as Mark["type"])}
+        />
       </Field>
       <Button
         variant="outline"
@@ -64,18 +62,16 @@ export function StudioAnnotations({
         <>
           <Field>
             <FieldLabel htmlFor={uid + "edit"}>Selected annotation</FieldLabel>
-            <NativeSelect
-              className="w-full"
+            <MenuSelect
               id={uid + "edit"}
-              value={i}
-              onChange={(e) => select(Number(e.target.value))}
-            >
-              {marks.map((v, j) => (
-                <NativeSelectOption value={j} key={j}>
-                  {j + 1}. {v.type}
-                </NativeSelectOption>
-              ))}
-            </NativeSelect>
+              label="Selected annotation"
+              value={String(i)}
+              options={marks.map((v, j) => ({
+                value: String(j),
+                label: j + 1 + ". " + v.type,
+              }))}
+              change={(v) => select(Number(v))}
+            />
             <FieldDescription>
               Click the screenshot to position the selection, or set its
               coordinates below.
@@ -112,6 +108,19 @@ export function StudioAnnotations({
                   <FieldLabel htmlFor={uid + k}>
                     {["Left (%)", "Top (%)", "Width (%)", "Height (%)"][n]}
                   </FieldLabel>
+                  <Slider
+                    thumbLabel={
+                      ["Left", "Top", "Width", "Height"][n] + " slider"
+                    }
+                    min={min}
+                    max={max}
+                    disabled={min === max}
+                    step={1}
+                    value={[m[k]]}
+                    onValueChange={(v) =>
+                      update({ [k]: Array.isArray(v) ? v[0] : v })
+                    }
+                  />
                   <Input
                     id={uid + k}
                     type="number"

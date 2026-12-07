@@ -144,7 +144,9 @@ export function LibrarySections({
               <div className="recent-files">
                 {files.slice(0, compact ? 3 : undefined).map((f) => (
                   <article key={f.key}>
-                    <button
+                    <Button
+                      variant="ghost"
+                      className="h-auto justify-start whitespace-normal"
                       type="button"
                       onClick={() => void reopenFile(f, router.push)}
                     >
@@ -159,7 +161,7 @@ export function LibrarySections({
                           {f.saved ? " · Copy saved" : ""}
                         </small>
                       </span>
-                    </button>
+                    </Button>
                     <Button
                       variant="ghost"
                       size="icon-sm"
