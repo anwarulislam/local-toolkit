@@ -1,0 +1,7 @@
+bun.lock
+plans/
+.next/
+out/
+node_modules/
+next-env.d.ts
+src/catalog/generated.json

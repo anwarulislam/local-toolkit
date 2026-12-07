@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.vercel/
+.wrangler/
+.env*
+!.env.example
+test-results/
+/plans/
