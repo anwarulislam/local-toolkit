@@ -4,6 +4,8 @@ import { WorksheetPage } from "@/components/calculators/worksheet-page"
 import { PdfTextPage } from "@/components/pdf/text-page"
 import { PdfRasterPage } from "@/components/pdf/raster-page"
 import { isRasterPdf } from "@/core/engines/pdf-render-specs"
+import { PdfReaderPage } from "@/components/pdf/reader-page"
+import { PresentationPage } from "@/components/pdf/presentation-page"
 import { BatchWorkspace } from "@/components/batch-workspace"
 import { EffectsWorkspace } from "@/components/effects-workspace"
 import { liveIds, lookupTool } from "@/core/manifest"
@@ -30,6 +32,12 @@ export default async function Tool({ params }: Props) {
       <PdfRasterPage key={slug} id={slug} />
     ) : (
       <PdfTextPage key={slug} id={slug} />
+    )
+  if (group === "pdf-reader")
+    return slug === "pdf-presentation" ? (
+      <PresentationPage key={slug} id={slug} />
+    ) : (
+      <PdfReaderPage key={slug} id={slug} />
     )
   if (group === "batch") return <BatchWorkspace key={slug} id={slug} />
   if (group === "effects") return <EffectsWorkspace key={slug} id={slug} />

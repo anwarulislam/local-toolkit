@@ -15,7 +15,9 @@ import { codecsSpecs } from "./engines/codecs-specs"
 import { styledSpecs } from "./engines/styled-specs"
 import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
+import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  "pdf-reader": pdfReaderSpecs,
   "pdf-render": pdfRenderSpecs,
   worksheet: worksheetSpecs,
   styled: styledSpecs,

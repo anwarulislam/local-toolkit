@@ -45,6 +45,7 @@ const engines: Record<Group, () => Promise<Engine>> = {
   styled: async () => (await import("./engines/styled")).runStyled,
   worksheet: async () => (await import("./engines/worksheet")).runWorksheet,
   "pdf-render": async () => (await import("./engines/pdf-render")).runPdfRender,
+  "pdf-reader": async () => (await import("./engines/pdf-reader")).runPdfReader,
   effects: async () => (await import("./engines/effects")).runEffects,
   batch: async () => (await import("./engines/batch")).runBatch,
   studio: async () => (await import("./engines/studio")).runStudio,
