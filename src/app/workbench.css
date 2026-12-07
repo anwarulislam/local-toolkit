@@ -2321,3 +2321,13 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   align-items: start;
 }
+.matte-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  padding: 0.35rem 0.8rem;
+  font-size: 0.8rem;
+}

@@ -1,3 +1,4 @@
+import { MattePage } from "@/components/matte-page"
 import { ScanPage } from "@/components/codes/scan-page"
 import { QrPage } from "@/components/codes/qr-page"
 import { BarcodePage } from "@/components/codes/barcode-page"
@@ -33,6 +34,7 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "matte") return <MattePage key={slug} id={slug} />
   if (group === "qr-scan") return <ScanPage />
   if (group === "qr") return <QrPage key={slug} id={slug} />
   if (group === "barcode") return <BarcodePage key={slug} id={slug} />

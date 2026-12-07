@@ -47,6 +47,7 @@ export async function runTool(
   return (await engines[group]())(input, opts, id, context)
 }
 const engines: Record<Group, () => Promise<Engine>> = {
+  matte: async () => (await import("./engines/matte")).runMatte,
   "qr-scan": async () => (await import("./engines/qr-scan")).runQrScan,
   qr: async () => (await import("./engines/qr")).runQr,
   barcode: async () => (await import("./engines/barcode")).runBarcode,
