@@ -28,4 +28,5 @@ const engines: Record<Group, () => Promise<Engine>> = {
   json: async () => (await import("./engines/json")).runJson,
   image: async () => (await import("./engines/image")).runImage,
   csv: async () => (await import("./engines/csv")).runCsv,
+  pdf: async () => (await import("./engines/pdf")).runPdf,
 }
