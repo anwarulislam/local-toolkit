@@ -18,11 +18,11 @@ export function useObjectUrl(blob?: Blob | null) {
   }, [blob])
   return pair?.blob === blob ? pair?.url : ""
 }
-export function useImageJob(id: string, options: Options) {
+export function useImageJob(id: string, options: Options, allowBlank = false) {
   const [file, setFile] = useState<File | null>(null),
     [hint, setHint] = useState("")
   const [reply, setReply] = useState<{
-    file: File
+    file: File | null
     options: Options
     result?: Result
     error?: string
@@ -72,7 +72,7 @@ export function useImageJob(id: string, options: Options) {
     }
   }, [id, load])
   useEffect(() => {
-    if (!file) return
+    if (!file && !allowBlank) return
     let worker: Worker | undefined,
       active = true
     const timer = setTimeout(() => {
@@ -96,7 +96,7 @@ export function useImageJob(id: string, options: Options) {
             })
           worker?.terminate()
         }
-        worker.postMessage({ id, input: file, options })
+        worker.postMessage({ id, input: file ?? "", options })
       } catch (e) {
         if (active) setReply({ file, options, error: String(e) })
       }
@@ -106,7 +106,7 @@ export function useImageJob(id: string, options: Options) {
       clearTimeout(timer)
       worker?.terminate()
     }
-  }, [file, id, options])
+  }, [file, id, options, allowBlank])
   const current = reply?.file === file && reply?.options === options
   const source = useObjectUrl(file),
     output = useObjectUrl(
@@ -122,7 +122,7 @@ export function useImageJob(id: string, options: Options) {
     output,
     result: current ? reply?.result : undefined,
     error: current ? reply?.error : "",
-    busy: !!file && !current,
+    busy: (!!file || allowBlank) && !current,
     clear: () => {
       setFile(null)
       setReply(null)

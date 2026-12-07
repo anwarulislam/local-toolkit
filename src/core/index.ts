@@ -25,6 +25,12 @@ export async function runTool(
 ): Promise<Result> {
   const { spec, group } = lookupTool(id),
     opts = validate(spec.fields, options)
+  if (
+    spec.input === "optional-file" &&
+    !(input instanceof Blob) &&
+    input !== ""
+  )
+    throw new TypeError("Expected a Blob, File, or empty input")
   if (spec.input === "text" && typeof input !== "string")
     throw new TypeError("Expected text input")
   if (spec.input === "file" && !(input instanceof Blob))
@@ -41,6 +47,7 @@ export async function runTool(
   return (await engines[group]())(input, opts, id, context)
 }
 const engines: Record<Group, () => Promise<Engine>> = {
+  "social-art": async () => (await import("./engines/social-art")).runSocialArt,
   business: async () => (await import("./engines/business")).runBusiness,
   codecs: async () => (await import("./engines/codecs")).runCodecs,
   styled: async () => (await import("./engines/styled")).runStyled,

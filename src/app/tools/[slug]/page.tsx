@@ -1,3 +1,4 @@
+import { SocialArtPage } from "@/components/social/art-page"
 import { BusinessPage } from "@/components/business/document-page"
 import { CodecWorkspace } from "@/components/editors/codec-workspace"
 import { StyledWorkspace } from "@/components/editors/styled-workspace"
@@ -25,6 +26,7 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "social-art") return <SocialArtPage key={slug} id={slug} />
   if (group === "business") return <BusinessPage key={slug} id={slug} />
   if (group === "codecs") return <CodecWorkspace key={slug} id={slug} />
   if (group === "styled") return <StyledWorkspace key={slug} id={slug} />

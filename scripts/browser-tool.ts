@@ -4,10 +4,10 @@ import { fileURLToPath } from "node:url"
 // Provide browser codecs to Bun callers without a web server or app components.
 export async function runInChromium(
   id: string,
-  input: Blob | Blob[],
+  input: Blob | Blob[] | "",
   options: Options,
 ): Promise<Result> {
-  const files = Array.isArray(input) ? input : [input]
+  const files = input === "" ? [] : Array.isArray(input) ? input : [input]
   if (
     files.length > 100 ||
     files.reduce((sum, f) => sum + f.size, 0) > 96 * 1024 * 1024
@@ -75,7 +75,7 @@ export async function runInChromium(
               { type: mime },
             ),
         )
-        const value = multiple ? values : values[0]
+        const value = multiple ? values : (values[0] ?? "")
         const r = await sdk.runTool(id, value, options)
         if (typeof r.value === "string")
           return { ...r, value: r.value, binary: false }

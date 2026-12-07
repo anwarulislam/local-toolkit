@@ -1,3 +1,4 @@
+import { checkSocialArt } from "./check-social-art"
 import { checkBusiness } from "./check-business"
 import { checkCodecs, checkTextStyles } from "./check-codecs"
 import { checkWorksheets } from "./check-worksheets"
@@ -496,6 +497,7 @@ try {
   await checkNavigation(browser, server.url)
   await checkEffects(browser, server.url)
   await checkPdfRender(browser, server.url)
+  await checkSocialArt(browser, server.url)
   await checkBusiness(browser, server.url)
   await checkWorksheets(browser, server.url)
   await checkCodecs(browser, server.url)

@@ -2113,3 +2113,64 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
     padding: 0 0.5rem;
   }
 }
+
+.art-stage {
+  min-height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 1rem;
+  gap: 0.6rem;
+  width: 100%;
+  background-color: var(--background);
+  background-image: repeating-conic-gradient(
+    var(--muted) 0 25%,
+    transparent 0 50%
+  );
+  background-size: 20px 20px;
+}
+.art-stage figure {
+  position: relative;
+  margin: 0;
+}
+.art-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.art-guide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px dashed white;
+  box-shadow: 0 0 0 1px #1118;
+  pointer-events: none;
+}
+.art-value,
+.art-color {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.art-value label {
+  margin-right: auto;
+}
+.art-value input {
+  width: 4.5rem;
+}
+.art-palette {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.art-color input[type="color"] {
+  padding: 0.1rem;
+  width: 2.35rem;
+  flex: none;
+}
+.art-color input[type="text"] {
+  min-width: 0;
+  font-family: monospace;
+}
