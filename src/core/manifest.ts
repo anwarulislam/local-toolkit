@@ -1,3 +1,4 @@
+import { keygenSpecs } from "./engines/keygen-specs"
 import { privacySpecs } from "./engines/privacy-specs"
 import { tokenSpecs } from "./engines/token-specs"
 import { b64Specs } from "./engines/base64-specs"
@@ -57,6 +58,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  keygen: keygenSpecs,
   privacy: privacySpecs,
   token: tokenSpecs,
   base64: b64Specs,

@@ -1,3 +1,4 @@
+import { checkKeygen } from "./check-keygen"
 import { checkPrivacy } from "./check-privacy"
 import { checkToken } from "./check-token"
 import { checkBase64 } from "./check-base64"
@@ -551,6 +552,7 @@ try {
   await checkBase64(browser, server.url)
   await checkToken(browser, server.url)
   await checkPrivacy(browser, server.url)
+  await checkKeygen(browser, server.url)
   await checkRegex(browser, server.url)
   await checkClean(browser, server.url)
   await checkMarkdown(browser, server.url)

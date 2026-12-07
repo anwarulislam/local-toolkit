@@ -1,3 +1,4 @@
+import { KeygenPage } from "@/components/security/keygen-page"
 import { PrivacyPage } from "@/components/security/privacy-page"
 import { TokenPage } from "@/components/security/token-page"
 import { Base64Page } from "@/components/base64/page"
@@ -85,6 +86,7 @@ export default async function Tool({ params }: Props) {
   if (group === "base64") return <Base64Page id={slug} key={slug} />
   if (group === "token") return <TokenPage id={slug} key={slug} />
   if (group === "privacy") return <PrivacyPage id={slug} key={slug} />
+  if (group === "keygen") return <KeygenPage id={slug} key={slug} />
   if (group === "regex")
     return ["regex-splitter", "regex-match-extractor"].includes(slug) ? (
       <RegexPartsPage id={slug} key={slug} />
