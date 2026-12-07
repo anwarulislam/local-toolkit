@@ -1,3 +1,6 @@
+import { qrScanSpecs } from "./engines/qr-scan-specs"
+import { qrSpecs } from "./engines/qr-specs"
+import { barcodeSpecs } from "./engines/barcode-specs"
 import { pdfAuditSpecs } from "./engines/pdf-audit-specs"
 import { comparisonSpecs } from "./engines/comparison-specs"
 import { postCountSpecs } from "./engines/post-count-specs"
@@ -23,6 +26,9 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  "qr-scan": qrScanSpecs,
+  qr: qrSpecs,
+  barcode: barcodeSpecs,
   "pdf-audit": pdfAuditSpecs,
   comparison: comparisonSpecs,
   "post-count": postCountSpecs,

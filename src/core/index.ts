@@ -47,6 +47,9 @@ export async function runTool(
   return (await engines[group]())(input, opts, id, context)
 }
 const engines: Record<Group, () => Promise<Engine>> = {
+  "qr-scan": async () => (await import("./engines/qr-scan")).runQrScan,
+  qr: async () => (await import("./engines/qr")).runQr,
+  barcode: async () => (await import("./engines/barcode")).runBarcode,
   "pdf-audit": async () => (await import("./engines/pdf-audit")).runPdfAudit,
   comparison: async () => (await import("./engines/comparison")).runComparison,
   "post-count": async () => (await import("./engines/post-count")).runPostCount,

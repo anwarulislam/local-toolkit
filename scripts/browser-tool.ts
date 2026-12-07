@@ -4,10 +4,11 @@ import { fileURLToPath } from "node:url"
 // Provide browser codecs to Bun callers without a web server or app components.
 export async function runInChromium(
   id: string,
-  input: Blob | Blob[] | "",
+  input: Blob | Blob[] | string,
   options: Options,
 ): Promise<Result> {
-  const files = input === "" ? [] : Array.isArray(input) ? input : [input]
+  const files =
+    typeof input === "string" ? [] : Array.isArray(input) ? input : [input]
   if (
     files.length > 100 ||
     files.reduce((sum, f) => sum + f.size, 0) > 96 * 1024 * 1024
@@ -64,7 +65,7 @@ export async function runInChromium(
     })
     await page.goto("http://localhost/")
     const result = await page.evaluate(
-      async ({ id, payload, multiple, options }) => {
+      async ({ id, payload, multiple, options, textInput }) => {
         const path = "/sdk.js"
         const sdk: typeof import("../src/core") = await import(path)
         const values = payload.map(
@@ -75,7 +76,7 @@ export async function runInChromium(
               { type: mime },
             ),
         )
-        const value = multiple ? values : (values[0] ?? "")
+        const value = textInput ?? (multiple ? values : (values[0] ?? ""))
         const r = await sdk.runTool(id, value, options)
         if (typeof r.value === "string")
           return { ...r, value: r.value, binary: false }
@@ -94,6 +95,7 @@ export async function runInChromium(
       {
         id,
         multiple: Array.isArray(input),
+        textInput: typeof input === "string" ? input : undefined,
         payload: await Promise.all(
           files.map(async (f, i) => ({
             bytes: Buffer.from(await f.arrayBuffer()).toString("base64"),

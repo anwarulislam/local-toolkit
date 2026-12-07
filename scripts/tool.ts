@@ -51,11 +51,9 @@ async function main() {
             ? (file ?? new Blob([await Bun.stdin.arrayBuffer()]))
             : (values.text ?? (await (file ?? Bun.stdin).text()))
   const options = JSON.parse(values.options ?? "{}") as Options
-  const result =
-    spec.browser &&
-    (input instanceof Blob || Array.isArray(input) || input === "")
-      ? await (await import("./browser-tool")).runInChromium(id, input, options)
-      : await runTool(id, input, options)
+  const result = spec.browser
+    ? await (await import("./browser-tool")).runInChromium(id, input, options)
+    : await runTool(id, input, options)
   if (values.output) await Bun.write(values.output, result.value)
   else if (typeof result.value === "string")
     process.stdout.write(result.value + "\n")

@@ -2284,3 +2284,40 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   gap: 0.7rem;
 }
+.code-center {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+.qr-symbol {
+  display: block;
+  width: min(26rem, 90%, 65dvh);
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px #0001;
+}
+.code-center code {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.barcode-stage {
+  min-height: 12rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.barcode-stage img {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+.barcode-settings {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: start;
+}

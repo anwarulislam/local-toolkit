@@ -1,3 +1,4 @@
+import { checkQr } from "./check-qr"
 import { checkPdfAudit } from "./check-pdf-audit"
 import { checkComparison } from "./check-comparison"
 import { checkPostCount } from "./check-post-count"
@@ -501,6 +502,7 @@ try {
   await checkNavigation(browser, server.url)
   await checkEffects(browser, server.url)
   await checkPdfRender(browser, server.url)
+  await checkQr(browser, server.url)
   await checkPdfAudit(browser, server.url)
   await checkComparison(browser, server.url)
   await checkPostCount(browser, server.url)
