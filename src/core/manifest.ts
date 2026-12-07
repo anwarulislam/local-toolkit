@@ -1,3 +1,4 @@
+import { fileSpecs } from "./engines/file-specs"
 import { textSpecs } from "./engines/text-specs"
 import { pdfSpecs } from "./engines/pdf-specs"
 import { csvSpecs } from "./engines/csv-specs"
@@ -9,6 +10,7 @@ export const groups = {
   csv: csvSpecs,
   pdf: pdfSpecs,
   text: textSpecs,
+  files: fileSpecs,
 }
 export type Group = keyof typeof groups
 const entries = Object.entries(groups).flatMap(([group, items]) =>

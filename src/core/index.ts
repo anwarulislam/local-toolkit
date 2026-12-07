@@ -30,4 +30,5 @@ const engines: Record<Group, () => Promise<Engine>> = {
   csv: async () => (await import("./engines/csv")).runCsv,
   pdf: async () => (await import("./engines/pdf")).runPdf,
   text: async () => (await import("./engines/text")).runText,
+  files: async () => (await import("./engines/files")).runFile,
 }
