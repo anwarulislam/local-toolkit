@@ -2853,3 +2853,112 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   border: 1px solid var(--border);
   border-radius: 0.45rem;
 }
+.compose-stage,
+.combine-stage,
+.tile-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.compose-stage {
+  height: 100%;
+  overflow: auto;
+}
+.compose-stage > .canvas-zone {
+  flex: 1;
+}
+.combine-stage,
+.tile-stage {
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.combine-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.tile-stage {
+  container-type: size;
+}
+.tile-stage > div {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+}
+.tile-stage > div img {
+  display: block;
+  object-fit: contain;
+  height: 100%;
+  width: 100%;
+}
+.tile-overlay {
+  display: grid;
+  position: absolute;
+  inset: 0;
+}
+.tile-overlay span {
+  border: 1px dashed currentColor;
+  display: flex;
+  align-items: start;
+}
+.tile-overlay b {
+  padding: 0.1rem 0.3rem;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font: 600 0.75rem monospace;
+  border: 1px solid currentColor;
+}
+.sprite-stage {
+  padding: 1.25rem;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1rem;
+}
+.sprite-stage img {
+  max-width: 100%;
+  background: repeating-conic-gradient(var(--muted) 0% 25%, transparent 0% 50%)
+    0 0/15px 15px;
+}
+.sprite-stage [data-slot="card"] {
+  padding: 0.9rem;
+  width: 100%;
+}
+.sprite-stage header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sprite-stage textarea {
+  height: min(40vh, 20rem);
+  font-family: monospace;
+}
+.compose-order {
+  list-style: none;
+  display: grid;
+  gap: 0.3rem;
+}
+.compose-order li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  padding: 0.2rem;
+}
+.compose-order li > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  font-size: 0.8rem;
+}
+.compose-order li img {
+  object-fit: contain;
+  max-height: 2rem;
+}

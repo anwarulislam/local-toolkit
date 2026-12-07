@@ -4,7 +4,7 @@ import { pageHandoff } from "@/core/handoff"
 import { consumeReopenHint } from "@/core/reopen"
 import { checkBatchSize } from "@/core/engines/batch-specs"
 import { rememberFile } from "./use-library"
-export function useLocalImages(id: string) {
+export function useLocalImages(id: string, single = false) {
   const [state, set] = useState<{
       files: File[]
       index: number
@@ -17,10 +17,10 @@ export function useLocalImages(id: string) {
       H("")
       set((s) => {
         try {
-          checkBatchSize([...s.files, ...added])
+          checkBatchSize(single ? added.slice(0, 1) : [...s.files, ...added])
           return {
-            files: [...s.files, ...added],
-            index: s.files.length ? s.index : 0,
+            files: single ? added.slice(0, 1) : [...s.files, ...added],
+            index: single ? 0 : s.files.length ? s.index : 0,
             error: "",
           }
         } catch (e) {
@@ -32,7 +32,7 @@ export function useLocalImages(id: string) {
       })
       void rememberFile(added[0], id)
     },
-    [id],
+    [id, single],
   )
   useEffect(() => {
     const take = () => {
@@ -69,6 +69,25 @@ export function useLocalImages(id: string) {
     ...state,
     hint,
     add,
+    clear: () => {
+      set({ files: [], index: 0, error: "" })
+      H("")
+    },
+    move: (from: number, to: number) =>
+      set((s) => {
+        if (
+          from < 0 ||
+          to < 0 ||
+          from >= s.files.length ||
+          to >= s.files.length ||
+          from === to
+        )
+          return s
+        const fs = [...s.files],
+          selected = fs[s.index]
+        fs.splice(to, 0, fs.splice(from, 1)[0])
+        return { ...s, files: fs, index: fs.indexOf(selected) }
+      }),
     select: (i: number) => set((s) => ({ ...s, index: i })),
     remove: (i: number) =>
       set((s) => {

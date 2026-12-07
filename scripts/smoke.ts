@@ -1,3 +1,4 @@
+import { checkCompose } from "./check-compose"
 import { checkTransform } from "./check-transform"
 import { checkClocks } from "./check-clocks"
 import { checkCalendar } from "./check-calendar"
@@ -519,6 +520,7 @@ try {
   await checkCalendar(browser, server.url)
   await checkClocks(browser, server.url)
   await checkTransform(browser, server.url)
+  await checkCompose(browser, server.url)
   await checkMatte(browser, server.url)
   await checkQr(browser, server.url)
   await checkPdfAudit(browser, server.url)

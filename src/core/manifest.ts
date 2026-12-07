@@ -1,3 +1,4 @@
+import { composeSpecs } from "./engines/compose-specs"
 import { transformSpecs } from "./engines/transform-specs"
 import { clockSpecs } from "./engines/clocks-specs"
 import { calendarSpecs } from "./engines/calendar-specs"
@@ -34,6 +35,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  compose: composeSpecs,
   transform: transformSpecs,
   clocks: clockSpecs,
   calendar: calendarSpecs,
