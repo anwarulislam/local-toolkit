@@ -15,11 +15,17 @@ Visit [localhost on port 3000](http://localhost:3000). No database, account, API
 
 ## Open a file
 
-Use **Open files** in the header from any page, press Ctrl+O (⌘O on macOS), or drop files on the dashboard. Select one of the suggested tools to carry your files into it. Unknown formats can go to File Inspector. The selection stays in this tab and is lost on refresh.
+Use **Open files** in the left navigation (the folder button in the top bar on a phone), press Ctrl+O (⌘O on macOS), or drop a file on the dashboard. Choose a suggested tool to open the same file there. Unknown formats can go to File Inspector. Files stay in this tab and are lost on refresh.
 
-For screenshots, choose **Screenshot Studio**. Opening an image reveals the options on the right, or in a sheet on a phone. Use **Design** for the frame, background, canvas and export settings. Use **Annotate** to place text, arrows, boxes, highlights, covers or pixelation. **Export screenshot** downloads the current preview.
+| Tool              | After opening an image                                                                                                                                                                                                                      |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Screenshot Studio | Choose **Design** or an annotation in the editing rail beside the canvas. Change the frame, background or selected annotation in the right sidebar. **Export** opens format and scale controls, then **Download** saves the rendered image. |
+| Image Compressor  | Drag the divider across the image to compare the original and output. Change format, quality or maximum dimension in the sidebar. The output size and savings update before you download.                                                   |
+| Image Resizer     | Choose pixels, a percentage or a size preset. Use the aspect-ratio lock when editing pixel dimensions. The preview shows the result before you download.                                                                                    |
 
-[View the global uploader](docs/screenshots/open-files.png) · [View the Screenshot Studio workspace](docs/screenshots/screenshot-studio.png)
+On phones, opening a file keeps the preview visible. Tap **Design**, **Compression** or **Resize** in the bottom bar to open settings.
+
+[Global uploader](docs/screenshots/open-files.png) · [Screenshot Studio](docs/screenshots/screenshot-studio.png) · [Compressor](docs/screenshots/image-compressor.png) · [Resizer](docs/screenshots/image-resizer.png) · [Phone layout](docs/screenshots/image-compressor-mobile.png)
 
 ## Test, lint and format
 
