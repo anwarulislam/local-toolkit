@@ -1,3 +1,4 @@
+import { jsonStudioSpecs } from "./engines/json-studio-specs"
 import { mockSpecs } from "./engines/mock-specs"
 import { scienceSpecs } from "./engines/science-specs"
 import { zoneSpecs } from "./engines/time-zone-specs"
@@ -63,6 +64,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  "json-studio": jsonStudioSpecs,
   mock: mockSpecs,
   science: scienceSpecs,
   "time-zone": zoneSpecs,

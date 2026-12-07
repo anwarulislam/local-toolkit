@@ -3608,3 +3608,47 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
     border-top: 1px solid var(--border);
   }
 }
+.data-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+.data-side h2 {
+  font-size: 14px;
+  font-weight: 650;
+}
+.data-side dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding: 4px 0;
+  gap: 8px;
+}
+.json-document-tree {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--foreground);
+  padding: 12px;
+}
+.json-tree-root {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9rem;
+}
+@media (max-width: 760px) {
+  .bench-body:has(.data-side) {
+    flex-direction: column;
+    overflow: auto;
+  }
+  .bench-body:has(.data-side) .bench-stage {
+    min-height: 45dvh;
+    flex: none;
+  }
+  .data-side {
+    flex: 1 0 auto;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
