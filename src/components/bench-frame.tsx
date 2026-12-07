@@ -1,4 +1,5 @@
 "use client"
+import { OpenFilesButton } from "./drop"
 import { ToolIcon } from "@/components/tool-icon"
 import Link from "next/link"
 import { useState } from "react"
@@ -57,7 +58,12 @@ export function BenchFrame({
         >
           <Workflow />
         </Button>
-        <div className="bench-commands">{commands}</div>
+        <div className="bench-commands">
+          <span className="desktop-upload">
+            <OpenFilesButton />
+          </span>
+          {commands}
+        </div>
         <Link className="local-pill" href="/privacy/">
           ● Local
         </Link>

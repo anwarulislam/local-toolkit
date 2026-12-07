@@ -1,7 +1,8 @@
 "use client"
+import { ActionArrow } from "@/components/action-arrow"
 import { useEffect, useState, type ReactNode } from "react"
 import Link from "next/link"
-import { Sun, Moon, Laptop, Trash2, ArrowUpRight } from "lucide-react"
+import { Sun, Moon, Laptop, Trash2 } from "lucide-react"
 import { palettes } from "@/core/themes"
 import { supportUrl } from "@/core/contact"
 import { dispatch, useLibrary, estimatedLibraryBytes } from "./use-library"
@@ -231,7 +232,7 @@ export function SettingsPage() {
           {supportUrl === "/contact/"
             ? "Contact the maintainer"
             : "Support Local Toolkit"}
-          <ArrowUpRight />
+          <ActionArrow />
         </a>
       </Row>
       <AlertDialog open={confirm} onOpenChange={setConfirm}>

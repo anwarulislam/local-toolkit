@@ -1,5 +1,7 @@
 "use client"
-import { CategoryIcon, ToolIcon } from "@/components/tool-icon"
+import { CategoryMenu } from "./category-menu"
+import { useSidebarSpring } from "./use-sidebar-spring"
+import { GlobalUpload, OpenFilesButton } from "./drop"
 import { useState } from "react"
 import { usePathname } from "next/navigation"
 import Link from "next/link"
@@ -10,7 +12,8 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Menu,
-  FolderOpen,
+  Mail,
+  Shield,
   Settings,
 } from "lucide-react"
 import { collections, byId } from "@/catalog"
@@ -29,7 +32,8 @@ import {
 } from "./ui/sheet"
 
 function NavContents({ path, close }: { path: string; close?: () => void }) {
-  const library = useLibrary()
+  const library = useLibrary(),
+    [active, setActive] = useState<string | null>(null)
   const slug = path.split("/")[2],
     owner = byId.get(slug)?.owner ?? path.split("/")[1]
   return (
@@ -45,6 +49,7 @@ function NavContents({ path, close }: { path: string; close?: () => void }) {
             href={String(url)}
             key={String(url)}
             onClick={close}
+            aria-label={String(name)}
             title={String(name)}
             aria-current={path === url ? "page" : undefined}
           >
@@ -57,47 +62,16 @@ function NavContents({ path, close }: { path: string; close?: () => void }) {
         )
       })}
       <p className="rail-label">Tools</p>
-      {collections.map((c) => {
-        const current = c.id === owner
-        return (
-          <div key={c.id}>
-            <Link
-              href={"/" + c.id + "/"}
-              title={c.name}
-              onClick={close}
-              className={current ? "current-collection" : ""}
-              aria-current={path === "/" + c.id + "/" ? "page" : undefined}
-            >
-              <CategoryIcon id={c.id} />
-              <span>{c.name}</span>
-              <small>{c.ids.length}</small>
-            </Link>
-            {current && (
-              <div className="rail-shortcuts">
-                {[
-                  ...new Set([
-                    ...c.ids.filter((id) => liveIds.includes(id)).slice(0, 3),
-                    ...(byId.has(slug) ? [slug] : []),
-                  ]),
-                ].map((id) => (
-                  <Link
-                    href={"/tools/" + id + "/"}
-                    key={id}
-                    onClick={close}
-                    aria-current={id === slug ? "page" : undefined}
-                  >
-                    <ToolIcon id={id} />
-                    {byId.get(id)?.name}
-                  </Link>
-                ))}
-                <Link href={"/" + c.id + "/"} onClick={close}>
-                  All {c.ids.length} →
-                </Link>
-              </div>
-            )}
-          </div>
-        )
-      })}
+      {collections.map((c) => (
+        <CategoryMenu
+          key={c.id}
+          c={c}
+          current={c.id === owner}
+          active={active}
+          setActive={setActive}
+          onNavigate={close}
+        />
+      ))}
     </nav>
   )
 }
@@ -120,15 +94,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     tool = path.startsWith("/tools/"),
     small = useLibrary().collapsed,
     [menu, setMenu] = useState(false)
+  const shell = useSidebarSpring(small)
   return (
     <div
+      ref={shell}
       className={
         "app-shell" + (small ? " rail-small" : "") + (tool ? " is-tool" : "")
       }
     >
       <aside className="app-sidebar" aria-label="App navigation">
         <div className="brand-row">
-          <Link href="/" aria-label="Local Toolkit home" className="brand">
+          <Link
+            href="/"
+            aria-label="Local Toolkit home"
+            aria-hidden={small || undefined}
+            tabIndex={small ? -1 : undefined}
+            className="brand"
+          >
             <img
               className="brand-mark"
               src="/local-toolkit.svg"
@@ -148,13 +130,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Button>
         </div>
         <ShellActions />
-        <NavContents path={path} />
+        <NavContents key={path} path={path} />
         <div className="rail-foot">
-          <Link href="/contact/">Contact</Link>
-          <Link href="/privacy/">Privacy</Link>
-          <Link href="/settings/" title="Settings">
+          <Link href="/contact/" aria-label="Contact" title="Contact">
+            <Mail />
+            <span>Contact</span>
+          </Link>
+          <Link href="/privacy/" aria-label="Privacy" title="Privacy">
+            <Shield />
+            <span>Privacy</span>
+          </Link>
+          <Link href="/settings/" title="Settings" aria-label="Settings">
             <Settings />
-            Settings
+            <span>Settings</span>
           </Link>
         </div>
       </aside>
@@ -198,21 +186,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
           </SheetContent>
         </Sheet>
-        <Button
-          aria-label="Open files"
-          size="icon-sm"
-          variant="ghost"
-          onClick={() =>
-            window.dispatchEvent(new Event("toolkit-global-upload"))
-          }
-        >
-          <FolderOpen />
-        </Button>
+        <OpenFilesButton />
       </div>
+      <GlobalUpload />
       <div className="app-page">
         {!tool && (
           <header className="page-bar">
             <span>{pageTitles[path] ?? "Page not found"}</span>
+            <span className="desktop-upload">
+              <OpenFilesButton />
+            </span>
             <Link href="/privacy/" className="local-pill">
               ● Local
             </Link>

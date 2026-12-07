@@ -1,5 +1,4 @@
 "use client"
-import { GlobalUpload } from "./drop"
 import { Shortcut } from "./file-picker"
 import { useEffect, useRef, useState } from "react"
 import { SearchPalette } from "./command-palette"
@@ -52,7 +51,6 @@ export function ShellActions() {
         <span className="search-caption">Search tools</span>
         <Shortcut letter="K" />
       </Button>
-      <GlobalUpload />
       <Link href="/settings/" aria-label="Settings">
         <Settings size={19} />
       </Link>

@@ -19,7 +19,7 @@ Press **⌘K** on macOS or **Ctrl+K** on Windows and Linux. Search a tool, categ
 
 ## Open a file
 
-Use **Open files** in the left navigation (the folder button in the top bar on a phone) or drop a file on the dashboard. Choose a suggested tool to open the same file there. Unknown formats can go to File Inspector. Recent keeps up to 30 file entries and 30 tool visits in this browser. File entries include names, sizes and small image previews. To reopen a file after refresh, choose it again or enable **Keep copies of recent files** in Settings before opening it. Copies are off by default and limited to 25 MiB per file.
+Use the **Open files** folder button in the top bar or drop a file on the dashboard. Choose a suggested tool to open the same file there. Unknown formats can go to File Inspector. Recent keeps up to 30 file entries and 30 tool visits in this browser. File entries include names, sizes and small image previews. To reopen a file after refresh, choose it again or enable **Keep copies of recent files** in Settings before opening it. Copies are off by default and limited to 25 MiB per file.
 
 | Tool              | After opening an image                                                                                                                                                                                                                      |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -121,3 +121,11 @@ import { recognizeFiles, suggestTools } from "/sdk/index.js"
 const files = Array.from(fileInput.files)
 const compatibleToolIds = suggestTools(await recognizeFiles(files))
 ```
+
+## Appearance and navigation
+
+Settings stores the workspace palette, light/dark/system mode and desktop sidebar width in this browser. Iris, Lagoon, Ember, Tide and Berry each include both modes. System follows changes to the device setting. Reduced-motion preferences disable the sidebar spring and animated transitions.
+
+Hover over a desktop sidebar category to search its available tools. You can also focus its button, press Enter, type a query and use the arrow keys and Enter to open a result. Escape dismisses the menu. On a phone, open Browse navigation and tap a category to search it. [View Settings](docs/screenshots/settings-themes.png) · [View the searchable sidebar](docs/screenshots/sidebar-search.png).
+
+[The contact page](src/app/contact/page.tsx) provides separate email drafts for bugs, tool requests and feedback. When hosting your own copy, set `NEXT_PUBLIC_CONTACT_EMAIL` before building to use your inbox. Optionally set `NEXT_PUBLIC_SUPPORT_URL` for your support destination. The default support link opens Contact.

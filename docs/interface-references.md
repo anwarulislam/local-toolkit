@@ -1,0 +1,9 @@
+# Settings and navigation references
+
+I inspected [Jellykit Settings](https://jellykit.site/settings/), [Jellykit Contact](https://jellykit.site/contact/) and the [Alcove homepage](https://tryalcove.com/) in desktop Chromium on 7 December 2026.
+
+Jellykit places each setting in a separate horizontal row. Explanations are on the left and controls are on the right. Mode choices use preview cards. Recent-file metadata, saved copies, sidebar width, tool history and local data have distinct controls. Local Toolkit keeps that organization, adds the five palettes and retains its existing option to disable tool history. The support row opens Contact by default. The contact topics open email drafts addressed to the maintainer listed on [anwar.bd](https://anwar.bd/).
+
+On Alcove I exercised hover, pointer-down and release on the twelve visible homepage links, including the header, download and purchase actions, and footer icons. Link navigation was suppressed while sampling visual states. No purchase or download was initiated. I also opened the interactive lock-screen demo. Navigation links faded in a low-opacity fill over 300 ms with cubic-bezier(.4, 0, .2, 1). Footer glyphs grew to about 1.05 times their resting size. Download actions used a clipped horizontal transition between icon states. These were different treatments for different controls.
+
+Local Toolkit uses these timings for menu highlights, icon growth and the sliding action arrow. Sidebar width uses an interruptible Motion spring between 248 and 64 pixels. The damping, stiffness and mass are tuned for this sidebar. Reduced motion skips the spring and transitions. Hover and keyboard open a shadcn popover with a searchable command list. Touch navigation uses an inline list inside the existing navigation sheet. Only available tools can be launched, and each submenu links to the full category.

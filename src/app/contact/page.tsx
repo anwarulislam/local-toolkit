@@ -1,13 +1,7 @@
+import { ActionArrow } from "@/components/action-arrow"
 import type { Metadata } from "next"
 import Link from "next/link"
-import {
-  ArrowUpRight,
-  Bug,
-  Lightbulb,
-  Mail,
-  MessageCircle,
-  UserRound,
-} from "lucide-react"
+import { Bug, Lightbulb, Mail, MessageCircle, UserRound } from "lucide-react"
 import {
   contactEmail,
   contactTopics,
@@ -71,7 +65,7 @@ export default function Contact() {
                   aria-label={title + " by email"}
                 >
                   Email me
-                  <ArrowUpRight />
+                  <ActionArrow />
                 </a>
               </CardFooter>
             </Card>

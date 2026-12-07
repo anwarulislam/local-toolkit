@@ -1,3 +1,4 @@
+import { checkNavigation } from "./check-navigation"
 import {
   checkBatch,
   checkBatchConverter,
@@ -17,6 +18,7 @@ try {
     ...liveIds.map((id) => "/tools/" + id + "/"),
     ...collections.map((c) => "/" + c.id + "/"),
     "/settings/",
+    "/contact/",
     "/favorites/",
     "/recent/",
     "/privacy/",
@@ -485,6 +487,7 @@ try {
   await checkBatchConverter(page, server.url, transparent)
   await checkBatchCompressor(page, server.url, fixture)
   await checkLibrary(browser, server.url)
+  await checkNavigation(browser, server.url)
   assert.deepEqual(external, [])
   assert.deepEqual(failures, [])
   console.info(

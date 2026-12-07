@@ -22,7 +22,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-  DialogTrigger,
 } from "./ui/dialog"
 import { FilePicker } from "./file-picker"
 const blank: File[] = []
@@ -266,12 +265,6 @@ export function GlobalUpload() {
         if (!v) setSeed({ files: [] })
       }}
     >
-      <DialogTrigger
-        render={<Button variant="outline" aria-label="Open files" />}
-      >
-        <FolderOpen data-icon="inline-start" />
-        <span>Open files</span>
-      </DialogTrigger>
       <DialogContent className="max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Open files</DialogTitle>
@@ -291,5 +284,19 @@ export function GlobalUpload() {
         )}
       </DialogContent>
     </Dialog>
+  )
+}
+
+export function OpenFilesButton() {
+  return (
+    <Button
+      aria-label="Open files"
+      title="Open files"
+      size="icon-sm"
+      variant="ghost"
+      onClick={() => window.dispatchEvent(new Event("toolkit-global-upload"))}
+    >
+      <FolderOpen />
+    </Button>
   )
 }
