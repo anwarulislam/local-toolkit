@@ -1,3 +1,4 @@
+import { backgroundSpecs } from "./engines/background-specs"
 import { styleSpecs } from "./engines/style-specs"
 import { captureSpecs } from "./engines/capture-specs"
 import { gifSpecs } from "./engines/gif-specs"
@@ -44,6 +45,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  background: backgroundSpecs,
   style: styleSpecs,
   capture: captureSpecs,
   gif: gifSpecs,

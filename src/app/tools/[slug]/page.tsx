@@ -1,3 +1,4 @@
+import { BackgroundPage } from "@/components/design/background-page"
 import { StylePage } from "@/components/design/style-page"
 import { CapturePage } from "@/components/capture/page"
 import { GifMakerPage } from "@/components/gif/maker-page"
@@ -59,6 +60,7 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "background") return <BackgroundPage key={slug} id={slug} />
   if (group === "style") return <StylePage key={slug} id={slug} />
   if (group === "capture") return <CapturePage key={slug} id={slug} />
   if (group === "gif")

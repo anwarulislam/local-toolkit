@@ -47,6 +47,7 @@ export async function runTool(
   return (await engines[group]())(input, opts, id, context)
 }
 const engines: Record<Group, () => Promise<Engine>> = {
+  background: async () => (await import("./engines/background")).runBackground,
   style: async () => (await import("./engines/style")).runStyle,
   capture: async () => (await import("./engines/capture")).runCapture,
   gif: async () => (await import("./engines/gif")).runGif,
