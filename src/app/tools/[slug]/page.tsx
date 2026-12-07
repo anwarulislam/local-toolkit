@@ -1,3 +1,5 @@
+import { MeasurePage } from "@/components/design/measure-page"
+import { ScalePage } from "@/components/design/scale-page"
 import { BackgroundPage } from "@/components/design/background-page"
 import { StylePage } from "@/components/design/style-page"
 import { CapturePage } from "@/components/capture/page"
@@ -60,6 +62,12 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "measure")
+    return ["type-scale", "spacing-calculator"].includes(slug) ? (
+      <ScalePage key={slug} id={slug} />
+    ) : (
+      <MeasurePage key={slug} id={slug} />
+    )
   if (group === "background") return <BackgroundPage key={slug} id={slug} />
   if (group === "style") return <StylePage key={slug} id={slug} />
   if (group === "capture") return <CapturePage key={slug} id={slug} />

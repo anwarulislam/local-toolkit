@@ -3482,3 +3482,30 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
 .bg-color-row .art-color {
   flex: 1;
 }
+.type-specimen {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-block: 0.5rem;
+  overflow: hidden;
+}
+.type-specimen small {
+  min-width: 5rem;
+  font-family: monospace;
+}
+.space-token {
+  display: block;
+  max-width: 160px;
+  height: 0.65rem;
+  background: var(--primary);
+}
+.ratio-sample {
+  display: grid;
+  place-items: center;
+  width: min(11rem, 100%);
+  max-height: 13rem;
+  background: var(--accent);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+}

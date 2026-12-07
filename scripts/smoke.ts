@@ -1,3 +1,4 @@
+import { checkMeasure } from "./check-measure"
 import { checkBackgrounds } from "./check-backgrounds"
 import { checkStyles } from "./check-styles"
 import { checkCapture } from "./check-capture"
@@ -532,6 +533,7 @@ try {
   await checkTransform(browser, server.url)
   await checkCompose(browser, server.url)
   await checkUrlTools(browser, server.url)
+  await checkMeasure(browser, server.url)
   await checkBackgrounds(browser, server.url)
   await checkStyles(browser, server.url)
   await checkCapture(browser, server.url)
