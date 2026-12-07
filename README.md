@@ -129,3 +129,5 @@ Settings stores the workspace palette, light/dark/system mode and desktop sideba
 Hover over a desktop sidebar category to search its available tools. You can also focus its button, press Enter, type a query and use the arrow keys and Enter to open a result. Escape dismisses the menu. On a phone, open Browse navigation and tap a category to search it. [Light appearance](docs/screenshots/settings-themes.png) · [Dark appearance](docs/screenshots/settings-dark.png) · [View the searchable sidebar](docs/screenshots/sidebar-search.png).
 
 [The contact page](src/app/contact/page.tsx) provides separate email drafts for bugs, tool requests and feedback. When hosting your own copy, set `NEXT_PUBLIC_CONTACT_EMAIL` before building to use your inbox. Optionally set `NEXT_PUBLIC_SUPPORT_URL` for your support destination. The default support link opens Contact.
+
+PDF rendering uses Mozilla PDF.js. Both `bun run dev` and `bun run build` copy its worker, character maps, fonts and image decoders into the site. Include the resulting `vendor/pdfjs/` directory when hosting the static export. No CDN or remote document service is required.

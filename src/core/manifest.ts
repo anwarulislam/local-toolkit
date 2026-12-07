@@ -14,7 +14,9 @@ import { effectsSpecs } from "./engines/effects-specs"
 import { codecsSpecs } from "./engines/codecs-specs"
 import { styledSpecs } from "./engines/styled-specs"
 import { worksheetSpecs } from "./engines/worksheet-specs"
+import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 export const groups = {
+  "pdf-render": pdfRenderSpecs,
   worksheet: worksheetSpecs,
   styled: styledSpecs,
   codecs: codecsSpecs,

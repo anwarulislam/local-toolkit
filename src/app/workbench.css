@@ -1798,3 +1798,65 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
     grid-template-columns: 1fr;
   }
 }
+.pdf-raster-form {
+  max-width: 896px;
+  margin: auto;
+  padding: 32px;
+  display: grid;
+  gap: 20px;
+  font-size: 13px;
+}
+.pdf-raster-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.pdf-raster-fields [data-slot="toggle-group"] {
+  width: 100%;
+  flex-wrap: wrap;
+}
+.pdf-raster-fields [data-slot="toggle-group-item"] {
+  flex: 1;
+  font-size: 12px;
+}
+.pdf-text-form {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+.pdf-text-form textarea {
+  flex: 1;
+  font-family: monospace;
+  resize: none;
+  field-sizing: fixed;
+}
+.pdf-report {
+  display: grid;
+  gap: 18px;
+  padding: clamp(14px, 3vw, 32px);
+}
+.pdf-report iframe {
+  width: 100%;
+  height: 55vh;
+  background: white;
+  border: 1px solid var(--border);
+}
+.pdf-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  .pdf-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pdf-raster-fields {
+    grid-template-columns: 1fr;
+  }
+  .pdf-raster-form {
+    padding: 16px;
+  }
+}

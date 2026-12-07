@@ -26,18 +26,43 @@ export async function runInChromium(
   const { browser, close } = await launchTestBrowser()
   try {
     const page = await browser.newPage()
-    await page.route("**/*", (route) => {
+    await page.context().route("**/*", async (route) => {
       const u = route.request().url()
-      return u === "http://toolkit.local/"
+      const requested = new URL(u)
+      if (
+        requested.origin === "http://localhost" &&
+        requested.pathname.startsWith("/vendor/pdfjs/")
+      ) {
+        const asset = requested.pathname.slice("/vendor/pdfjs/".length)
+        const assetPath = /^pdf(?:\.worker)?\.min\.mjs$/.test(asset)
+          ? "build/" + asset
+          : /^(cmaps|iccs|standard_fonts|wasm)\/[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/.test(
+                asset,
+              )
+            ? asset
+            : null
+        if (!assetPath) return route.abort()
+        const file = Bun.file(
+          fileURLToPath(
+            new URL(assetPath, import.meta.resolve("pdfjs-dist/package.json")),
+          ),
+        )
+        if (!(await file.exists())) return route.abort()
+        return route.fulfill({
+          contentType: asset.endsWith(".mjs") ? "text/javascript" : file.type,
+          body: Buffer.from(await file.arrayBuffer()),
+        })
+      }
+      return u === "http://localhost/"
         ? route.fulfill({
             contentType: "text/html",
             body: "<!doctype html><title>Local tool runner</title>",
           })
-        : u === "http://toolkit.local/sdk.js"
+        : u === "http://localhost/sdk.js"
           ? route.fulfill({ contentType: "text/javascript", body: js })
           : route.abort()
     })
-    await page.goto("http://toolkit.local/")
+    await page.goto("http://localhost/")
     const result = await page.evaluate(
       async ({ id, payload, multiple, options }) => {
         const path = "/sdk.js"
