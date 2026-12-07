@@ -2,26 +2,10 @@
 import { GlobalUpload } from "./drop"
 import { Shortcut } from "./file-picker"
 import { useEffect, useRef, useState } from "react"
-import { useRouter } from "next/navigation"
+import { SearchPalette } from "./command-palette"
 import Link from "next/link"
-import { collections, searchCatalog } from "@/catalog"
-import { liveIds } from "@/core/manifest"
 import { dispatch, useLibrary } from "./use-library"
 import { Button } from "./ui/button"
-import {
-  Command,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandEmpty,
-} from "./ui/command"
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-} from "./ui/dialog"
 import {
   AlertDialog,
   AlertDialogContent,
@@ -39,9 +23,7 @@ import { LibrarySections } from "./library-views"
 import { Search, Star, Settings } from "lucide-react"
 export function ShellActions() {
   const [open, setOpen] = useState(false),
-    [q, setQ] = useState(""),
-    l = useLibrary(),
-    router = useRouter()
+    l = useLibrary()
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -49,8 +31,13 @@ export function ShellActions() {
         setOpen((v) => !v)
       }
     }
+    const show = () => setOpen(true)
+    window.addEventListener("toolkit-search", show)
     window.addEventListener("keydown", key)
-    return () => window.removeEventListener("keydown", key)
+    return () => {
+      window.removeEventListener("keydown", key)
+      window.removeEventListener("toolkit-search", show)
+    }
   }, [])
   useEffect(() => {
     const dark = matchMedia("(prefers-color-scheme: dark)")
@@ -63,26 +50,12 @@ export function ShellActions() {
     dark.addEventListener("change", apply)
     return () => dark.removeEventListener("change", apply)
   }, [l.theme])
-  const go = (path: string) => {
-    setOpen(false)
-    setQ("")
-    router.push(path)
-  }
-  const tools = searchCatalog(q)
-    .filter((t) => liveIds.includes(t.id))
-    .sort(
-      (a, b) =>
-        Number(l.favorites.includes(b.id)) - Number(l.favorites.includes(a.id)),
-    )
-    .slice(0, 35)
   return (
     <div className="mast-actions">
-      <GlobalUpload />
       <Button
         variant="outline"
         aria-label="Search tools"
         onClick={() => {
-          setQ("")
           setOpen(true)
         }}
       >
@@ -90,6 +63,7 @@ export function ShellActions() {
         <span className="search-caption">Search tools</span>
         <Shortcut letter="K" />
       </Button>
+      <GlobalUpload />
       <Link href="/settings/" aria-label="Settings">
         <Settings size={19} />
       </Link>
@@ -97,62 +71,7 @@ export function ShellActions() {
         <i />
         Local
       </Link>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent>
-          <DialogTitle>Search the toolkit</DialogTitle>
-          <DialogDescription>
-            Open a workspace, tool or collection.
-          </DialogDescription>
-          <Command shouldFilter={false}>
-            <CommandInput
-              placeholder="Search tools and collections"
-              value={q}
-              onValueChange={setQ}
-            />
-            <CommandList>
-              <CommandEmpty>No matches.</CommandEmpty>
-              <CommandGroup heading="Workspace">
-                {["favorites", "recent", "settings", "privacy"]
-                  .filter((n) => n.includes(q.toLowerCase()))
-                  .map((n) => (
-                    <CommandItem
-                      key={n}
-                      value={"page-" + n}
-                      onSelect={() => go("/" + n + "/")}
-                    >
-                      {n[0].toUpperCase() + n.slice(1)}
-                    </CommandItem>
-                  ))}
-              </CommandGroup>
-              <CommandGroup heading="Available tools">
-                {tools.map((t) => (
-                  <CommandItem
-                    key={t.id}
-                    value={t.id}
-                    onSelect={() => go("/tools/" + t.id + "/")}
-                  >
-                    {t.name}
-                    {l.favorites.includes(t.id) ? " ★" : ""}
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-              <CommandGroup heading="Collections">
-                {collections
-                  .filter((c) => c.name.toLowerCase().includes(q.toLowerCase()))
-                  .map((c) => (
-                    <CommandItem
-                      key={c.id}
-                      value={"category-" + c.id}
-                      onSelect={() => go("/" + c.id + "/")}
-                    >
-                      {c.name}
-                    </CommandItem>
-                  ))}
-              </CommandGroup>
-            </CommandList>
-          </Command>
-        </DialogContent>
-      </Dialog>
+      {open && <SearchPalette library={l} close={() => setOpen(false)} />}
     </div>
   )
 }

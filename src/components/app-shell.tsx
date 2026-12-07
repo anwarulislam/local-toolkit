@@ -15,6 +15,8 @@ import {
 } from "lucide-react"
 import { collections, byId } from "@/catalog"
 import { liveIds } from "@/core/manifest"
+import { useLibrary } from "./use-library"
+import { Search } from "lucide-react"
 import { ShellActions } from "./library"
 import { Button } from "./ui/button"
 import {
@@ -27,6 +29,7 @@ import {
 } from "./ui/sheet"
 
 function NavContents({ path, close }: { path: string; close?: () => void }) {
+  const library = useLibrary()
   const slug = path.split("/")[2],
     owner = byId.get(slug)?.owner ?? path.split("/")[1]
   return (
@@ -47,6 +50,9 @@ function NavContents({ path, close }: { path: string; close?: () => void }) {
           >
             <I />
             <span>{String(name)}</span>
+            {name === "Favorites" && library.favorites.length > 0 && (
+              <small>{library.favorites.length}</small>
+            )}
           </Link>
         )
       })}
@@ -171,6 +177,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </SheetTitle>
               <SheetDescription>Browse tools and collections</SheetDescription>
             </SheetHeader>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setMenu(false)
+                window.dispatchEvent(new Event("toolkit-search"))
+              }}
+            >
+              <Search />
+              Search tools
+            </Button>
             <NavContents path={path} close={() => setMenu(false)} />
             <Link href="/settings/" onClick={() => setMenu(false)}>
               Settings

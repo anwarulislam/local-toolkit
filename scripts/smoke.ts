@@ -1,3 +1,4 @@
+import { checkLibrary } from "./check-library"
 import { liveIds } from "../src/core/manifest"
 import { collections } from "../src/catalog"
 import { chromium } from "playwright-core"
@@ -105,7 +106,7 @@ try {
     .waitFor()
   await page.keyboard.press("Control+k")
   await page
-    .getByPlaceholder("Search tools and collections")
+    .getByPlaceholder("Search tools, categories, recent files…")
     .fill("json formatter")
   await page.keyboard.press("Enter")
   await page.waitForURL("**/tools/json-formatter/")
@@ -467,6 +468,7 @@ try {
     "misc.unrecognized",
   )
 
+  await checkLibrary(browser, server.url)
   assert.deepEqual(external, [])
   assert.deepEqual(failures, [])
   console.info(
