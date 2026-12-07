@@ -3166,3 +3166,34 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   align-items: center;
 }
+.video-inspection {
+  padding: clamp(0.7rem, 2vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(270px, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+.video-preview {
+  padding: 0;
+  overflow: hidden;
+}
+.video-preview video {
+  aspect-ratio: 16/9;
+  width: 100%;
+  background: black;
+}
+.video-frame-options {
+  display: grid;
+  gap: 1rem;
+}
+.video-frame-options .audio-stats {
+  grid-template-columns: 1fr 1fr;
+}
+.video-frame-options .audio-stats > [data-slot="card"] {
+  background: var(--accent);
+}
+@media (max-width: 800px) {
+  .video-inspection {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

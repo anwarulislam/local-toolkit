@@ -1,3 +1,4 @@
+import { checkVideoFrames } from "./check-video-frames"
 import { checkAudioAnalysis } from "./check-audio-analysis"
 import { checkAudioEdit } from "./check-audio-edit"
 import { checkAudioFx } from "./check-audio-fx"
@@ -526,6 +527,7 @@ try {
   await checkTransform(browser, server.url)
   await checkCompose(browser, server.url)
   await checkUrlTools(browser, server.url)
+  await checkVideoFrames(browser, server.url)
   await checkAudioAnalysis(browser, server.url)
   await checkAudioEdit(browser, server.url)
   await checkAudioFx(browser, server.url)

@@ -1,3 +1,4 @@
+import { VideoFramePage } from "@/components/video/frame-page"
 import { AudioAnalysisPage } from "@/components/audio/analysis-page"
 import { SelectionPage } from "@/components/audio/selection-page"
 import { JoinPage } from "@/components/audio/join-page"
@@ -52,6 +53,7 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "video-frames") return <VideoFramePage key={slug} id={slug} />
   if (group === "audio-analysis")
     return <AudioAnalysisPage key={slug} id={slug} />
   if (group === "audio-edit")
