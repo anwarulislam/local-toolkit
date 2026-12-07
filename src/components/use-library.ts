@@ -6,14 +6,15 @@ import {
   updateLibrary,
   type LibraryAction,
 } from "@/core/library"
-const key = "browser-toolkit:library:v1",
+const key = "local-toolkit:library:v1",
+  legacyKey = "browser-toolkit:library:v1",
   event = "toolkit-library-change"
 let memory: string | null = null,
   unavailable = false
 function raw() {
   if (unavailable) return memory
   try {
-    return localStorage.getItem(key)
+    return localStorage.getItem(key) ?? localStorage.getItem(legacyKey)
   } catch {
     unavailable = true
     return memory
@@ -28,6 +29,7 @@ export function dispatch(action: LibraryAction) {
   try {
     if (next === null) localStorage.removeItem(key)
     else localStorage.setItem(key, next)
+    localStorage.removeItem(legacyKey)
   } catch {
     unavailable = true
   }
@@ -35,7 +37,7 @@ export function dispatch(action: LibraryAction) {
 }
 function subscribe(fn: () => void) {
   const storage = (e: StorageEvent) => {
-    if (e.key === null || e.key === key) fn()
+    if (e.key === null || e.key === key || e.key === legacyKey) fn()
   }
   window.addEventListener(event, fn)
   window.addEventListener("storage", storage)

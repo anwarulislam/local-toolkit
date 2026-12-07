@@ -1,4 +1,4 @@
-name: Check browser toolkit
+name: Check Local Toolkit
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read

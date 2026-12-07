@@ -4,7 +4,7 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import { collections } from "@/catalog"
 export const metadata: Metadata = {
-  title: { default: "Browser Toolkit", template: "%s · Browser Toolkit" },
+  title: { default: "Local Toolkit", template: "%s · Local Toolkit" },
   description: "Local tools for your everyday files and data.",
 }
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -22,7 +22,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <i />
               <i />
             </span>
-            Browser Toolkit
+            Local Toolkit
           </Link>
           <ShellActions />
         </header>
@@ -44,7 +44,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="pane">
             {children}
             <footer>
-              Browser Toolkit <span>Built for local processing</span>
+              Local Toolkit <span>Built for local processing</span>
             </footer>
           </div>
         </div>
