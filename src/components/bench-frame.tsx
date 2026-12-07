@@ -22,6 +22,7 @@ export function BenchFrame({
   status,
   children,
   visual = false,
+  connects = false,
 }: {
   id: string
   commands?: React.ReactNode
@@ -29,6 +30,7 @@ export function BenchFrame({
   inspector?: React.ReactNode
   status: string
   children: React.ReactNode
+  connects?: boolean
   visual?: boolean
 }) {
   const tool = byId.get(id)!,
@@ -65,7 +67,7 @@ export function BenchFrame({
           {commands}
         </div>
         <Link className="local-pill" href="/privacy/">
-          ● Local
+          {connects ? "↗ Direct request" : "● Local"}
         </Link>
       </header>
       <div className="bench-body">
@@ -82,7 +84,11 @@ export function BenchFrame({
       <div className="bench-status" role="status">
         <span>●</span>
         <span>{status}</span>
-        <small>Processed on this device</small>
+        <small>
+          {connects
+            ? "Send connects to the URL you choose"
+            : "Processed on this device"}
+        </small>
       </div>
       <Dialog open={related} onOpenChange={setRelated}>
         <DialogContent>

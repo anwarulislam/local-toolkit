@@ -1,3 +1,4 @@
+import { RequestPage } from "@/components/requests/page"
 import { PlaygroundPage } from "@/components/playground/page"
 import { DiagnosticsPage } from "@/components/diagnostics/page"
 import { GridPage } from "@/components/data/grid-page"
@@ -105,6 +106,7 @@ export default async function Tool({ params }: Props) {
   if (group === "data-grid") return <GridPage id={slug} key={slug} />
   if (group === "diagnostics") return <DiagnosticsPage id={slug} key={slug} />
   if (group === "playground") return <PlaygroundPage id={slug} key={slug} />
+  if (group === "requests") return <RequestPage id={slug} key={slug} />
   if (group === "regex")
     return ["regex-splitter", "regex-match-extractor"].includes(slug) ? (
       <RegexPartsPage id={slug} key={slug} />
