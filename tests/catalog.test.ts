@@ -39,3 +39,20 @@ test.skipIf(!(await Bun.file("plans/integrations.md").exists()))(
     )
   },
 )
+
+test("published checklist marks every unique tool against the current manifest", async () => {
+  const { implementationChecklist } =
+    await import("../scripts/implementation-checklist")
+  const report = await Bun.file("docs/implementation-checklist.md").text()
+  expect(report).toBe(implementationChecklist())
+  const rows = [...report.matchAll(/^- \[([x ])\] .+ \(`([a-z0-9-]+)`\)$/gm)]
+  expect(rows.map((r) => r[2]).sort()).toEqual(
+    catalog.tools.map((t) => t.id).sort(),
+  )
+  expect(
+    rows
+      .filter((r) => r[1] === "x")
+      .map((r) => r[2])
+      .sort(),
+  ).toEqual([...liveIds].sort())
+})

@@ -2,6 +2,8 @@
 
 A collection of local-first tools built with Next.js, Tailwind CSS and shadcn/ui. Each processing engine can be called directly from JavaScript or TypeScript. The web app supplies controls, previews and downloads. The [catalog](src/catalog/generated.json) lists the tools and their categories. The [manifest](src/core/manifest.ts) identifies the available processing engines. The optional `plans/` folder stays local and is ignored by Git.
 
+[View the implementation checklist](docs/implementation-checklist.md) for completed work, remaining tools and the shared workspace checklist.
+
 ## Install and run
 
 Install [Bun](https://bun.sh/docs/installation) on macOS, Linux or Windows. Use Bun 1.3.14 to match this project's lockfile workflow. Open a terminal in the directory containing this README and run:

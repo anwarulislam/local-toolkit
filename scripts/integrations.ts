@@ -1,3 +1,4 @@
+import { implementationChecklist } from "./implementation-checklist"
 import { tools, collections } from "../src/catalog"
 import { liveIds, lookupTool } from "../src/core/manifest"
 export function integrationReport() {
@@ -44,5 +45,8 @@ export function integrationReport() {
   }
   return lines.join("\n") + "\n"
 }
-if (import.meta.main)
-  await Bun.write("plans/integrations.md", integrationReport())
+if (import.meta.main) {
+  await Bun.write("docs/implementation-checklist.md", implementationChecklist())
+  if (await Bun.file("plans/categories/images.md").exists())
+    await Bun.write("plans/integrations.md", integrationReport())
+}
