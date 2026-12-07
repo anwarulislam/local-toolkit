@@ -1,3 +1,4 @@
+import { checkNumberLab } from "./check-number-lab"
 import { checkDraw } from "./check-draw"
 import { checkPdfLayout } from "./check-pdf-layout"
 import { checkPdfStamp } from "./check-pdf-stamp"
@@ -511,6 +512,7 @@ try {
   await checkPdfStamp(browser, server.url)
   await checkPdfLayout(browser, server.url)
   await checkDraw(browser, server.url)
+  await checkNumberLab(browser, server.url)
   await checkMatte(browser, server.url)
   await checkQr(browser, server.url)
   await checkPdfAudit(browser, server.url)

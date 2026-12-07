@@ -1,3 +1,7 @@
+import { StatisticsPage } from "@/components/calculators/statistics-page"
+import { NumeralsPage } from "@/components/calculators/numerals-page"
+import { ArithmeticPage } from "@/components/calculators/arithmetic-page"
+import { statIds, numeralIds } from "@/core/engines/number-lab-specs"
 import { DrawPage } from "@/components/draw/draw-page"
 import { LayoutPage } from "@/components/pdf/layout-page"
 import { StampPage } from "@/components/pdf/stamp-page"
@@ -38,6 +42,14 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "number-lab")
+    return statIds.includes(slug) ? (
+      <StatisticsPage key={slug} id={slug} />
+    ) : numeralIds.includes(slug) ? (
+      <NumeralsPage key={slug} id={slug} />
+    ) : (
+      <ArithmeticPage key={slug} id={slug} />
+    )
   if (group === "draw") return <DrawPage key={slug} id={slug} />
   if (group === "pdf-layout") return <LayoutPage key={slug} id={slug} />
   if (group === "pdf-stamp") return <StampPage key={slug} id={slug} />
