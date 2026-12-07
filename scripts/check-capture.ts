@@ -1,0 +1,84 @@
+import assert from "node:assert/strict"
+import type { Browser } from "playwright-core"
+import { captureIds } from "../src/core/engines/capture-specs"
+export async function checkCapture(browser: Browser, url: URL) {
+  const p = await browser.newPage()
+  await p.addInitScript(() => {
+    const synth = async (o: MediaStreamConstraints) => {
+      const s = new MediaStream()
+      if (o.video) {
+        const c = document.createElement("canvas")
+        c.width = 160
+        c.height = 100
+        const t = c.captureStream(8).getVideoTracks()[0]
+        const timer = setInterval(() => {
+          const x = c.getContext("2d")!
+          x.fillStyle = "orange"
+          x.fillRect(0, 0, 160, 100)
+          if (t.readyState === "ended") clearInterval(timer)
+        }, 65)
+        s.addTrack(t)
+      }
+      if (o.audio) {
+        const a = new AudioContext(),
+          osc = a.createOscillator(),
+          dest = a.createMediaStreamDestination()
+        osc.connect(dest)
+        osc.start()
+        await a.resume()
+        s.addTrack(dest.stream.getAudioTracks()[0])
+      }
+      return s
+    }
+    Object.defineProperty(navigator.mediaDevices, "getUserMedia", {
+      value: synth,
+    })
+    Object.defineProperty(navigator.mediaDevices, "getDisplayMedia", {
+      value: () => synth({ video: true, audio: true }),
+    })
+  })
+  try {
+    for (const id of captureIds) {
+      await p.goto(new URL("/tools/" + id + "/", url).href)
+      if (id !== "screen-recorder")
+        await p
+          .getByRole("button", {
+            name: id === "voice-recorder" ? "Test microphone" : "Start camera",
+            exact: true,
+          })
+          .click()
+      if (id === "webcam-photo") {
+        await p.getByRole("button", { name: "Take photo" }).click()
+        const dl = p.waitForEvent("download")
+        await p.getByRole("button", { name: "PNG", exact: true }).click()
+        const raw = await Bun.file((await (await dl).path())!).bytes(),
+          v = new DataView(raw.buffer, raw.byteOffset)
+        assert.equal(v.getUint32(16), 160)
+        assert.equal(v.getUint32(20), 100)
+      } else {
+        await p.getByRole("button", { name: "Record", exact: true }).click()
+        await p.waitForTimeout(450)
+        await p.getByRole("button", { name: "Pause", exact: true }).click()
+        await p.getByRole("button", { name: "Resume", exact: true }).click()
+        await p.waitForTimeout(400)
+        await p.getByRole("button", { name: "Stop", exact: true }).click()
+        const dl = p.waitForEvent("download")
+        await p
+          .getByRole("button", {
+            name: id === "voice-recorder" ? "Download WAV" : "Download WEBM",
+            exact: true,
+          })
+          .click()
+        const raw = await Bun.file((await (await dl).path())!).bytes()
+        assert.ok(raw.length > 150)
+        if (id === "voice-recorder")
+          assert.equal(new TextDecoder().decode(raw.slice(0, 4)), "RIFF")
+        await p.getByRole("button", { name: "Discard" }).click()
+      }
+      if (id !== "screen-recorder")
+        await p.getByRole("button", { name: "Turn off" }).click()
+    }
+  } finally {
+    await p.close()
+  }
+}

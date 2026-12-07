@@ -1,3 +1,4 @@
+import { checkCapture } from "./check-capture"
 import { checkGif } from "./check-gif"
 import { checkVideoEdit } from "./check-video-edit"
 import { checkVideoFrames } from "./check-video-frames"
@@ -529,6 +530,7 @@ try {
   await checkTransform(browser, server.url)
   await checkCompose(browser, server.url)
   await checkUrlTools(browser, server.url)
+  await checkCapture(browser, server.url)
   await checkGif(browser, server.url)
   await checkVideoEdit(browser, server.url)
   await checkVideoFrames(browser, server.url)

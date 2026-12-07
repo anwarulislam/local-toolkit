@@ -1,3 +1,4 @@
+import { CapturePage } from "@/components/capture/page"
 import { GifMakerPage } from "@/components/gif/maker-page"
 import { GifFramesPage } from "@/components/gif/frames-page"
 import { VideoGifPage } from "@/components/gif/video-page"
@@ -57,6 +58,7 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "capture") return <CapturePage key={slug} id={slug} />
   if (group === "gif")
     return slug === "gif-frames" ? (
       <GifFramesPage />

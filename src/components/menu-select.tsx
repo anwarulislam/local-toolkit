@@ -13,7 +13,9 @@ export function MenuSelect({
   value,
   options,
   change,
+  disabled,
 }: {
+  disabled?: boolean
   id?: string
   label: string
   value: string
@@ -25,6 +27,7 @@ export function MenuSelect({
   )
   return (
     <Select
+      disabled={disabled}
       items={items}
       value={value}
       onValueChange={(v) => {
