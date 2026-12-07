@@ -167,7 +167,23 @@ try {
   await page.setViewportSize({ width: 1360, height: 900 })
   await page.goto(new URL("/settings/", server.url).href)
   assert.match(await page.title(), /Local Toolkit/)
-  await page.keyboard.press("Control+o")
+  for (const mod of ["ctrlKey", "metaKey"]) {
+    assert.equal(
+      await page.evaluate(
+        (m) =>
+          window.dispatchEvent(
+            new KeyboardEvent("keydown", {
+              key: "o",
+              [m]: true,
+              cancelable: true,
+            }),
+          ),
+        mod,
+      ),
+      true,
+    )
+  }
+  await page.getByRole("button", { name: "Open files", exact: true }).click()
   const uploader = page.getByRole("dialog", { name: "Open files" })
   await uploader.getByLabel("Choose local files").setInputFiles({
     name: "Screenshot.png",

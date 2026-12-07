@@ -23,7 +23,7 @@ import {
   DialogDescription,
   DialogTrigger,
 } from "./ui/dialog"
-import { FilePicker, Shortcut } from "./file-picker"
+import { FilePicker } from "./file-picker"
 const blank: File[] = []
 export function Drop({
   initial = blank,
@@ -244,24 +244,16 @@ export function GlobalUpload() {
         show([...e.clipboardData.files])
       }
     }
-    function key(e: KeyboardEvent) {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "o") {
-        e.preventDefault()
-        show([])
-      }
-    }
     const openBlank = () => show([])
     window.addEventListener("toolkit-global-upload", openBlank)
     window.addEventListener("dragover", drag)
     window.addEventListener("drop", drop)
     window.addEventListener("paste", paste)
-    window.addEventListener("keydown", key)
     return () => {
       window.removeEventListener("toolkit-global-upload", openBlank)
       window.removeEventListener("dragover", drag)
       window.removeEventListener("drop", drop)
       window.removeEventListener("paste", paste)
-      window.removeEventListener("keydown", key)
     }
   }, [])
   return (
@@ -277,7 +269,6 @@ export function GlobalUpload() {
       >
         <FolderOpen data-icon="inline-start" />
         <span>Open files</span>
-        <Shortcut letter="O" />
       </DialogTrigger>
       <DialogContent className="max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
