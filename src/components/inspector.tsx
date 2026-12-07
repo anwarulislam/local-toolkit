@@ -216,7 +216,11 @@ export function Inspector({
   const controls = (
     <FieldGroup>
       {sections
-        .filter((s) => s.title !== "Export" || spec.id !== "screenshot-studio")
+        .filter(
+          (s) =>
+            s.keys.length &&
+            (s.title !== "Export" || spec.id !== "screenshot-studio"),
+        )
         .map((s) => (
           <FieldSet key={s.title} className="side-section">
             <FieldLegend>{s.title}</FieldLegend>

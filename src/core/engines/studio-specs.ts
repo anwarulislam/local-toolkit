@@ -59,7 +59,7 @@ export const studioSpecs: Spec[] = [
       select("position", "Caption position", ["Bottom", "Top"]),
       text("captionColor", "Caption color", "#ffffff"),
       select("format", "Output format", ["PNG", "WebP", "JPEG"]),
-      select("scale", "Export scale", ["1×", "2×", "3×", "0.5×"]),
+      select("scale", "Export scale", ["1×", "2×", "3×", "0.5×", "0.25×"]),
     ],
     sections: [
       {

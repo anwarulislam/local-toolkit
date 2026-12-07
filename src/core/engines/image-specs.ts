@@ -48,14 +48,20 @@ export const imageSpecs = [
   ]),
   img("image-convert", [format, quality]),
   img("image-optimizer", [quality]),
-  img("image-resize", [
-    select("mode", "Sizing", ["Fit inside", "Percentage"]),
-    numeric("width", "Maximum width (px)", 1, 8192, 1, 1280),
-    numeric("height", "Maximum height (px)", 1, 8192, 1, 1280),
-    numeric("percent", "Scale (%)", 1, 400, 1, 50),
-    format,
-    quality,
-  ]),
+  {
+    ...img("image-resize", [
+      select("mode", "Sizing", ["Fit inside", "Pixels", "Percentage"]),
+      numeric("width", "Width (px)", 1, 8192, 1, 1280),
+      numeric("height", "Height (px)", 1, 8192, 1, 1280),
+      numeric("percent", "Scale (%)", 1, 400, 1, 50),
+      format,
+      quality,
+    ]),
+    sections: [
+      { title: "Size", keys: ["mode", "width", "height", "percent"] },
+      { title: "Output", keys: ["format", "quality"] },
+    ],
+  },
   img("image-rotate", [
     select("angle", "Clockwise rotation", ["90", "180", "270", "0"]),
     select("flip", "Flip", ["None", "Horizontal", "Vertical"]),

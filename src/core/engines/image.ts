@@ -17,8 +17,14 @@ export function dimensions(w: number, h: number, opts: Options) {
     scale = Math.min(Number(opts.width) / w, Number(opts.height) / h)
   else if (opts.limit && opts.limit !== "Original")
     scale = Math.min(1, Number(opts.limit) / Math.max(w, h))
-  const width = Math.max(1, Math.round(w * scale)),
-    height = Math.max(1, Math.round(h * scale))
+  const width = Math.max(
+      1,
+      Math.round(opts.mode === "Pixels" ? Number(opts.width) : w * scale),
+    ),
+    height = Math.max(
+      1,
+      Math.round(opts.mode === "Pixels" ? Number(opts.height) : h * scale),
+    )
   if (width * height > 48_000_000 || Math.max(width, height) > 16384)
     throw new Error("Output exceeds the 48 MP or 16,384 px per-side limit.")
   return { width, height }

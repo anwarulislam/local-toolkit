@@ -124,6 +124,17 @@ export function Workspace({ id }: { id: string }) {
         setOptions({
           ...defaults(),
           ...(id === "image-compress" ? { format: "JPEG" } : {}),
+          ...(id === "image-resize"
+            ? {
+                mode: "Pixels",
+                format:
+                  /image\/(png|jpeg|webp)$/.test(f.type) ||
+                  /\.(png|jpe?g|webp)$/i.test(f.name)
+                    ? "Same"
+                    : "PNG",
+                quality: 90,
+              }
+            : {}),
         })
       setFile(f)
       setInspector(!matchMedia("(max-width:760px)").matches)
@@ -280,6 +291,10 @@ export function Workspace({ id }: { id: string }) {
         source={sourceUrl}
         output={outputUrl}
         sourceSize={sourceSize}
+        patch={(values) => {
+          reset(true)
+          setOptions((o) => ({ ...o, ...values }))
+        }}
         options={options}
         change={change}
         result={result}

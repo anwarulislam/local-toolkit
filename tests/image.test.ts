@@ -28,3 +28,14 @@ test("rejects unknown file signatures and invalid options before decoding", asyn
     runTool("image-compress", new Blob(["x"]), { quality: 101 }),
   ).rejects.toThrow("Quality")
 })
+test("pixel presets set both dimensions while fit preserves source proportions", () => {
+  expect(
+    dimensions(960, 540, { mode: "Pixels", width: 512, height: 512 }),
+  ).toEqual({ width: 512, height: 512 })
+  expect(
+    dimensions(960, 540, { mode: "Fit inside", width: 512, height: 512 }),
+  ).toEqual({ width: 512, height: 288 })
+  expect(() =>
+    dimensions(960, 540, { mode: "Pixels", width: 8192, height: 8192 }),
+  ).toThrow("limit")
+})

@@ -362,6 +362,53 @@ try {
       .querySelector(".bench-status")
       ?.textContent?.includes("replacement.png"),
   )
+  // Paste on an unfocused resizer canvas, scale and inspect the downloaded PNG.
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(new URL("/tools/image-resize/", server.url).href)
+  await page.getByLabel("Open a local file").waitFor({ state: "attached" })
+  // Wait for hydration before sending a programmatic clipboard event.
+  await page.getByRole("button", { name: "Related tools" }).click()
+  await page.getByRole("dialog", { name: "Related tools" }).waitFor()
+  await page.keyboard.press("Escape")
+  await page.getByRole("dialog").waitFor({ state: "detached" })
+  await page.evaluate((b) => {
+    const data = new DataTransfer()
+    data.items.add(
+      new File(
+        [Uint8Array.from(atob(b), (ch) => ch.charCodeAt(0))],
+        "source.png",
+        { type: "image/png" },
+      ),
+    )
+    document.body.dispatchEvent(
+      new ClipboardEvent("paste", {
+        clipboardData: data,
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+  }, fixture)
+  const resize = page.getByRole("complementary", {
+    name: "Image Resizer options",
+  })
+  await resize.getByRole("button", { name: "50%", exact: true }).click()
+  const resizedDownload = page.waitForEvent("download")
+  await page.getByRole("button", { name: "Download", exact: true }).click()
+  const resized = new DataView(
+    await Bun.file((await (await resizedDownload).path())!).arrayBuffer(),
+  )
+  assert.deepEqual([resized.getUint32(16), resized.getUint32(20)], [80, 40])
+  await resize.getByText("Size presets", { exact: true }).click()
+  await resize.getByRole("button", { name: "512 × 512", exact: true }).click()
+  await page.waitForFunction(
+    () =>
+      document.querySelector<HTMLImageElement>("img.bench-image")
+        ?.naturalHeight === 512,
+  )
+  assert.equal(
+    await resize.getByLabel("Width (px)", { exact: true }).inputValue(),
+    "512",
+  )
   // A document-level drop from a collection page accepts opaque files.
   await page.goto(new URL("/files/", server.url).href)
   await page.evaluate(() => {

@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import {
   Palette,
   MousePointer2,
@@ -51,6 +51,7 @@ export function VisualStage(p: {
   source: string
   output: string
   options: Options
+  patch: (values: Options) => void
   change: (k: string, v: Option) => void
   result: Result | null
   error: string
@@ -73,6 +74,7 @@ export function VisualStage(p: {
   sourceSize: { w: number; h: number } | null
 }) {
   const [exporting, setExporting] = useState(false),
+    [locked, setLocked] = useState(true),
     [msg, setMsg] = useState(""),
     studio = p.id === "screenshot-studio",
     compress = p.id === "image-compress",
@@ -81,11 +83,129 @@ export function VisualStage(p: {
     blob = p.result?.value instanceof Blob ? p.result.value : null,
     metrics = p.result?.metrics
   const size =
-      metrics?.Dimensions ??
+      metrics?.Dimensions?.toString().replace(/ px$/, "") ??
       (metrics?.Width ? `${metrics.Width} × ${metrics.Height}` : ""),
     sourceDims = p.sourceSize ? `${p.sourceSize.w} × ${p.sourceSize.h}` : "",
     name = byId.get(p.id)!.name,
     title = studio ? "Drop or paste a screenshot" : "Drop or paste an image"
+  useEffect(() => {
+    // A paste with no focused control belongs to the active image canvas.
+    function paste(e: ClipboardEvent) {
+      if (
+        e.defaultPrevented ||
+        document.querySelector('[role="dialog"]') ||
+        !(
+          e.target === document.body ||
+          e.target === document.documentElement ||
+          e.target === document
+        )
+      )
+        return
+      const file = e.clipboardData?.files[0]
+      if (file && file.type.startsWith("image/")) {
+        e.preventDefault()
+        p.load([file])
+      }
+    }
+    document.addEventListener("paste", paste)
+    return () => document.removeEventListener("paste", paste)
+  }, [p.load])
+  function change(k: string, v: Option) {
+    if (
+      resize &&
+      locked &&
+      p.options.mode === "Pixels" &&
+      (k === "width" || k === "height") &&
+      typeof v === "number" &&
+      v > 0 &&
+      p.sourceSize
+    ) {
+      const ratio = p.sourceSize.w / p.sourceSize.h
+      const paired = Math.round(k === "width" ? v / ratio : v * ratio)
+      p.patch({
+        [k]: v,
+        [k === "width" ? "height" : "width"]: Math.max(
+          1,
+          Math.min(8192, paired),
+        ),
+      })
+    } else p.change(k, v)
+  }
+  const resizePresets = resize ? (
+    <div className="resize-presets">
+      {p.options.mode === "Pixels" && (
+        <Button
+          size="sm"
+          variant="outline"
+          aria-pressed={locked}
+          onClick={() => {
+            setLocked(!locked)
+            if (!locked && p.sourceSize)
+              p.patch({
+                height: Math.max(
+                  1,
+                  Math.min(
+                    8192,
+                    Math.round(
+                      (Number(p.options.width) * p.sourceSize.h) /
+                        p.sourceSize.w,
+                    ),
+                  ),
+                ),
+              })
+          }}
+        >
+          Lock aspect ratio
+        </Button>
+      )}
+      <div aria-label="Quick scales" className="scale-presets">
+        {[25, 50, 75, 100].map((percent) => (
+          <Button
+            key={percent}
+            size="sm"
+            variant="outline"
+            aria-pressed={
+              p.options.mode === "Percentage" && p.options.percent === percent
+            }
+            onClick={() => p.patch({ mode: "Percentage", percent })}
+          >
+            {percent}%
+          </Button>
+        ))}
+      </div>
+      <details>
+        <summary>Size presets</summary>
+        <div className="preset-list">
+          {(
+            [
+              [1920, 1080],
+              [1280, 720],
+              [1080, 1080],
+              [1080, 1920],
+              [1200, 630],
+              [512, 512],
+            ] as const
+          ).map(([w, h]) => (
+            <Button
+              size="sm"
+              key={w + "x" + h}
+              variant="ghost"
+              onClick={() => {
+                setLocked(false)
+                p.patch({ mode: "Pixels", width: w, height: h })
+              }}
+            >
+              {w} × {h}
+            </Button>
+          ))}
+        </div>
+        <small>
+          Fixed presets use both dimensions. Choose Fit inside to preserve
+          proportions.
+        </small>
+      </details>
+    </div>
+  ) : undefined
   const settings = studio
     ? "Design"
     : compress
@@ -214,6 +334,18 @@ export function VisualStage(p: {
           {sourceDims} → {size} px
         </small>
       </section>
+    ) : !studio && metrics && !p.spec.fields.length ? (
+      <section className="side-section">
+        <h2>Result</h2>
+        <dl className="size-metrics">
+          {Object.entries(metrics).map(([key, value]) => (
+            <div key={key}>
+              <dt>{key}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     ) : undefined
   const inspector =
     p.file && (p.spec.fields.length || metrics) ? (
@@ -221,7 +353,8 @@ export function VisualStage(p: {
         name={name}
         spec={p.spec}
         options={p.options}
-        change={p.change}
+        change={change}
+        extra={resizePresets}
         open={p.open}
         setOpen={p.setOpen}
         visual
@@ -335,7 +468,7 @@ export function VisualStage(p: {
           />
           <ChoiceRow
             label="Scale"
-            values={["0.5×", "1×", "2×", "3×"]}
+            values={["0.25×", "0.5×", "1×", "2×", "3×"]}
             value={String(p.options.scale)}
             set={(v) => p.change("scale", v)}
           />

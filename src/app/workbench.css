@@ -610,3 +610,26 @@
     padding: 20px;
   }
 }
+.resize-presets,
+.preset-list {
+  display: grid;
+  gap: 8px;
+}
+.resize-presets summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: 6px;
+}
+.scale-presets,
+.preset-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.scale-presets {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.resize-presets [aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
