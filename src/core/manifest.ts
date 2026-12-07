@@ -1,3 +1,4 @@
+import { mockSpecs } from "./engines/mock-specs"
 import { scienceSpecs } from "./engines/science-specs"
 import { zoneSpecs } from "./engines/time-zone-specs"
 import { estimates } from "./engines/estimate-specs"
@@ -62,6 +63,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  mock: mockSpecs,
   science: scienceSpecs,
   "time-zone": zoneSpecs,
   estimate: estimates,

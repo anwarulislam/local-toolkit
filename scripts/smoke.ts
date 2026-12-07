@@ -1,3 +1,4 @@
+import { checkMock } from "./check-mock"
 import { checkScience } from "./check-science"
 import { checkZones } from "./check-zones"
 import { checkEstimates } from "./check-estimates"
@@ -561,6 +562,7 @@ try {
   await checkEstimates(browser, server.url)
   await checkZones(browser, server.url)
   await checkScience(browser, server.url)
+  await checkMock(browser, server.url)
   await checkRegex(browser, server.url)
   await checkClean(browser, server.url)
   await checkMarkdown(browser, server.url)
