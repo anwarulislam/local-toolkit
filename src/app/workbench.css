@@ -2174,3 +2174,25 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   min-width: 0;
   font-family: monospace;
 }
+.post-limit {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+.post-limit > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.post-limit span {
+  font-variant-numeric: tabular-nums;
+}
+.post-limit[data-over="true"] small,
+.post-limit[data-over="true"] span {
+  color: var(--destructive);
+}
+.post-limit[data-over="true"] [data-slot="progress-indicator"] {
+  background: var(--destructive);
+}

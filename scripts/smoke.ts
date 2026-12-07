@@ -1,3 +1,4 @@
+import { checkPostCount } from "./check-post-count"
 import { checkJsonTools } from "./check-json-tools"
 import { checkSocialArt } from "./check-social-art"
 import { checkBusiness } from "./check-business"
@@ -498,6 +499,7 @@ try {
   await checkNavigation(browser, server.url)
   await checkEffects(browser, server.url)
   await checkPdfRender(browser, server.url)
+  await checkPostCount(browser, server.url)
   await checkJsonTools(browser, server.url)
   await checkSocialArt(browser, server.url)
   await checkBusiness(browser, server.url)

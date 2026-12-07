@@ -1,3 +1,4 @@
+import { PostCounterPage } from "@/components/social/post-counter-page"
 import { JsonTransformPage } from "@/components/editors/json-transform-page"
 import { SocialArtPage } from "@/components/social/art-page"
 import { BusinessPage } from "@/components/business/document-page"
@@ -27,6 +28,7 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "post-count") return <PostCounterPage />
   if (
     group === "json-tools" ||
     slug === "json-minifier" ||

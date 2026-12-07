@@ -1,3 +1,4 @@
+import { postCountSpecs } from "./engines/post-count-specs"
 import { jsonToolsSpecs } from "./engines/json-tools-specs"
 import { socialArtSpecs } from "./engines/social-art-specs"
 import { businessSpecs } from "./engines/business-specs"
@@ -20,6 +21,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  "post-count": postCountSpecs,
   "json-tools": jsonToolsSpecs,
   "social-art": socialArtSpecs,
   business: businessSpecs,
