@@ -1,5 +1,6 @@
 "use client"
 import { useEffect, useRef, useState } from "react"
+import { pageHandoff } from "@/core/handoff"
 import { Compare } from "./compare"
 import { describeTool } from "@/core/manifest"
 import type { Options, Result, Option } from "@/core/types"
@@ -72,13 +73,18 @@ export function Workspace({ id }: { id: string }) {
       if (ticket === fileRead.current) setError(String(e))
     }
   }
-  function loadFiles(list: FileList | null) {
+  function loadFiles(list: FileList | File[] | null) {
+    if (spec.input === "none") return
     if (!list?.length) return
     if (spec.input === "files") {
       reset()
       setFiles((prev) => [...prev, ...Array.from(list)])
     } else void load(list[0])
   }
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => loadFiles(pageHandoff.take(id)))
+    return () => cancelAnimationFrame(frame)
+  }, [id])
   function moveFile(i: number, by: number) {
     reset()
     setFiles((prev) => {

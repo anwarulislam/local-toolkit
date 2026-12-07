@@ -600,3 +600,14 @@ footer {
 .dark .compare-frame {
   background-color: #2d332c;
 }
+.dashboard-drop {
+  margin: 1rem 0;
+  border-style: dashed;
+}
+.dashboard-drop .toolbar,
+.dashboard-drop form {
+  margin-top: 1rem;
+}
+.dashboard-drop p {
+  overflow-wrap: anywhere;
+}

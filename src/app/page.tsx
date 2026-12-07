@@ -1,3 +1,4 @@
+import { Drop } from "@/components/drop"
 import { Catalog } from "@/components/catalog"
 import { collections, tools } from "@/catalog"
 import { liveIds } from "@/core/manifest"
@@ -25,6 +26,7 @@ export default function Home() {
           </span>
         </div>
       </section>
+      <Drop />
       <nav aria-label="Browse collections" className="categories">
         {collections.map((c) => (
           <Link key={c.id} href={"/" + c.id + "/"}>

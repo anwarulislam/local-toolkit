@@ -114,6 +114,29 @@ try {
     ),
   )
 
+  await page
+    .getByLabel("Choose local files")
+    .setInputFiles({
+      name: "roundtrip.json",
+      mimeType: "application/json",
+      buffer: Buffer.from('{"handoff":true}'),
+    })
+  await page.getByRole("button", { name: "Open tool", exact: true }).click()
+  await page.waitForURL("**/tools/json-formatter/")
+  await page.waitForFunction(() =>
+    document.querySelector("textarea")?.value.includes("handoff"),
+  )
+  await page.getByRole("button", { name: "Run tool" }).click()
+  assert.equal(
+    JSON.parse(await page.getByTestId("result").innerText()).handoff,
+    true,
+  )
+  await page.goto(new URL("/tools/tone-generator/", server.url).href)
+  await page.getByLabel("Duration (seconds)").fill("1")
+  await page.getByRole("button", { name: "Run tool" }).click()
+  await page.waitForFunction(
+    () => document.querySelector("audio")?.duration === 1,
+  )
   assert.deepEqual(failures, [])
   console.info("Browser smoke checks passed")
 } finally {
