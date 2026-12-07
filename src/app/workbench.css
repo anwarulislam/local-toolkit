@@ -2531,3 +2531,123 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
     padding: 1rem;
   }
 }
+.draw-tabs,
+.draw-controls,
+.draw-dice {
+  display: flex;
+  align-items: end;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.draw-tabs {
+  gap: 0;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  overflow: hidden;
+}
+.draw-tabs a {
+  padding: 0.3rem 0.45rem;
+  font-size: 0.75rem;
+}
+.draw-tabs a[aria-current="page"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.draw-workspace {
+  width: min(100%, 1200px);
+  padding: 2rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+.draw-options,
+.draw-result {
+  padding: 1.15rem;
+}
+.draw-result {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  overflow-wrap: anywhere;
+}
+.draw-result output {
+  white-space: pre-wrap;
+  font-family: monospace;
+  max-height: 60vh;
+  overflow: auto;
+}
+.draw-result output.draw-large,
+.draw-large {
+  font: 800 clamp(2rem, 5vw, 4rem)/1.1 system-ui;
+}
+.draw-numbers {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.draw-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.draw-controls > [data-slot="field"] {
+  width: auto;
+  min-width: 4.5rem;
+  max-width: 7rem;
+}
+.draw-options textarea {
+  min-height: 150px;
+}
+.draw-colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 0.7rem;
+}
+.draw-swatch {
+  padding: 0;
+  gap: 0;
+}
+.draw-swatch > i {
+  height: 6rem;
+}
+.draw-swatch > div {
+  padding: 0.5rem;
+  font: 0.78rem monospace;
+}
+.draw-swatch small {
+  display: block;
+}
+.draw-swatch button {
+  float: right;
+}
+.draw-names,
+.draw-dice {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.draw-names > span,
+.draw-dice > span {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  padding: 0.5rem 0.8rem;
+}
+@media (max-width: 760px) {
+  .draw-workspace {
+    padding: 1rem;
+  }
+  .draw-pair {
+    grid-template-columns: 1fr;
+  }
+  .draw-numbers {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bench-header:has(.draw-tabs) {
+    flex-wrap: wrap;
+    height: auto;
+  }
+  .draw-tabs {
+    max-width: 100%;
+  }
+}

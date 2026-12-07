@@ -1,3 +1,4 @@
+import { DrawPage } from "@/components/draw/draw-page"
 import { LayoutPage } from "@/components/pdf/layout-page"
 import { StampPage } from "@/components/pdf/stamp-page"
 import { FramePage } from "@/components/frame-page"
@@ -37,6 +38,7 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "draw") return <DrawPage key={slug} id={slug} />
   if (group === "pdf-layout") return <LayoutPage key={slug} id={slug} />
   if (group === "pdf-stamp") return <StampPage key={slug} id={slug} />
   if (group === "studio") return <FramePage key={slug} id={slug} />

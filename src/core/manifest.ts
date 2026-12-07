@@ -1,3 +1,4 @@
+import { drawSpecs } from "./engines/draw-specs"
 import { pdfLayoutSpecs } from "./engines/pdf-layout-specs"
 import { pdfStampSpecs } from "./engines/pdf-stamp-specs"
 import { matteSpecs } from "./engines/matte-specs"
@@ -29,6 +30,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  draw: drawSpecs,
   "pdf-layout": pdfLayoutSpecs,
   "pdf-stamp": pdfStampSpecs,
   matte: matteSpecs,
