@@ -1,3 +1,4 @@
+import { gifSpecs } from "./engines/gif-specs"
 import { videoEditSpecs } from "./engines/video-edit-specs"
 import { videoFrameSpecs } from "./engines/video-frames-specs"
 import { audioAnalysisSpecs } from "./engines/audio-analysis-specs"
@@ -41,6 +42,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  gif: gifSpecs,
   "video-edit": videoEditSpecs,
   "video-frames": videoFrameSpecs,
   "audio-analysis": audioAnalysisSpecs,

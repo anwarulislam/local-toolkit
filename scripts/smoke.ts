@@ -1,3 +1,4 @@
+import { checkGif } from "./check-gif"
 import { checkVideoEdit } from "./check-video-edit"
 import { checkVideoFrames } from "./check-video-frames"
 import { checkAudioAnalysis } from "./check-audio-analysis"
@@ -528,6 +529,7 @@ try {
   await checkTransform(browser, server.url)
   await checkCompose(browser, server.url)
   await checkUrlTools(browser, server.url)
+  await checkGif(browser, server.url)
   await checkVideoEdit(browser, server.url)
   await checkVideoFrames(browser, server.url)
   await checkAudioAnalysis(browser, server.url)
