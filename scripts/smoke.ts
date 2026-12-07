@@ -1,3 +1,4 @@
+import { checkReferences } from "./check-references"
 import { checkGitTools } from "./check-git-tools"
 import { checkSqlBuild } from "./check-sql-build"
 import { checkRegex } from "./check-regex"
@@ -541,6 +542,7 @@ try {
   await checkUrlTools(browser, server.url)
   await checkSqlBuild(browser, server.url)
   await checkGitTools(browser, server.url)
+  await checkReferences(browser, server.url)
   await checkRegex(browser, server.url)
   await checkClean(browser, server.url)
   await checkMarkdown(browser, server.url)

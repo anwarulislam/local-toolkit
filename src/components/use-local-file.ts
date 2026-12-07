@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from "react"
 import { pageHandoff } from "@/core/handoff"
 import { consumeReopenHint } from "@/core/reopen"
 import { rememberFile } from "./use-library"
-export function useLocalFile(id: string, accept: string) {
+export function useLocalFile(id: string, accept: string, history = true) {
   const [file, F] = useState<File | null>(null),
     [hint, H] = useState("")
   const load = useCallback(
@@ -11,10 +11,10 @@ export function useLocalFile(id: string, accept: string) {
       if (files[0]) {
         F(files[0])
         H("")
-        void rememberFile(files[0], id)
+        if (history) void rememberFile(files[0], id)
       }
     },
-    [id],
+    [id, history],
   )
   useEffect(() => {
     const take = () => {
@@ -39,11 +39,13 @@ export function useLocalFile(id: string, accept: string) {
           accept
             .split(",")
             .some((s) =>
-              s.startsWith(".")
-                ? f.name.toLowerCase().endsWith(s)
-                : s.endsWith("/*")
-                  ? f.type.startsWith(s.slice(0, -1))
-                  : f.type === s,
+              s === "*/*"
+                ? true
+                : s.startsWith(".")
+                  ? f.name.toLowerCase().endsWith(s)
+                  : s.endsWith("/*")
+                    ? f.type.startsWith(s.slice(0, -1))
+                    : f.type === s,
             )
         ) {
           e.preventDefault()
