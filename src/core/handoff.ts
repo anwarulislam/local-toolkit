@@ -74,7 +74,9 @@ export function suggestTools(files: readonly Descriptor[]) {
         s.input !== "none" &&
         (s.id !== "file-compare" || files.length === 2) &&
         (s.id !== "duplicate-files" || files.length > 1) &&
-        (files.length === 1 || s.input === "files") &&
+        (files.length === 1 ||
+          s.input === "files" ||
+          s.input === "text-or-files") &&
         (!s.accept || files.every((f) => accepts(s.accept, f))),
     )
     .sort(

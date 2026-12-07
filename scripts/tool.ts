@@ -34,24 +34,32 @@ async function main() {
     for (const path of values.input)
       if (!(await Bun.file(path).exists()))
         throw new Error("Missing file: " + path)
-  if (spec.input !== "files" && files.length > 1)
+  if (
+    spec.input !== "files" &&
+    spec.input !== "text-or-files" &&
+    files.length > 1
+  )
     throw new Error("This tool expects one input.")
   if (file && !(await file.exists()))
     throw new Error("Input file does not exist.")
   if (file && values.text !== undefined)
     throw new Error("Choose either --input or --text.")
   const input =
-    spec.input === "text-or-file"
-      ? (files[0] ?? values.text ?? (await Bun.stdin.text()))
-      : spec.input === "optional-file"
-        ? (file ?? "")
-        : spec.input === "none"
-          ? ""
-          : spec.input === "files"
-            ? files
-            : spec.input === "file"
-              ? (file ?? new Blob([await Bun.stdin.arrayBuffer()]))
-              : (values.text ?? (await (file ?? Bun.stdin).text()))
+    spec.input === "text-or-files"
+      ? files.length
+        ? files
+        : (values.text ?? (await Bun.stdin.text()))
+      : spec.input === "text-or-file"
+        ? (files[0] ?? values.text ?? (await Bun.stdin.text()))
+        : spec.input === "optional-file"
+          ? (file ?? "")
+          : spec.input === "none"
+            ? ""
+            : spec.input === "files"
+              ? files
+              : spec.input === "file"
+                ? (file ?? new Blob([await Bun.stdin.arrayBuffer()]))
+                : (values.text ?? (await (file ?? Bun.stdin).text()))
   const options = JSON.parse(values.options ?? "{}") as Options
   const result = spec.browser
     ? await (await import("./browser-tool")).runInChromium(id, input, options)

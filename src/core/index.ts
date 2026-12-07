@@ -32,6 +32,17 @@ export async function runTool(
   )
     throw new TypeError("Expected a Blob, File, or empty input")
   if (
+    spec.input === "text-or-files" &&
+    typeof input !== "string" &&
+    !(input instanceof Blob) &&
+    !(
+      Array.isArray(input) &&
+      input.length &&
+      input.every((v) => v instanceof Blob)
+    )
+  )
+    throw new TypeError("Expected text, a file, or a nonempty file list.")
+  if (
     spec.input === "text-or-file" &&
     typeof input !== "string" &&
     !(input instanceof Blob)
@@ -59,6 +70,7 @@ const engines: Record<Group, () => Promise<Engine>> = {
   cipher: async () => (await import("./engines/cipher")).runCipher,
   base64: async () => (await import("./engines/base64")).runB64,
   token: async () => (await import("./engines/token")).runToken,
+  privacy: async () => (await import("./engines/privacy")).runPrivacy,
   regex: async () => (await import("./engines/regex")).runRegex,
   clean: async () => (await import("./engines/clean")).runClean,
   markdown: async () => (await import("./engines/markdown")).runMarkdown,
