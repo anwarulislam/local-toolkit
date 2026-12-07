@@ -1,3 +1,4 @@
+import { checkClean } from "./check-clean"
 import { checkMarkdown } from "./check-markdown"
 import { checkSourceFormat } from "./check-source-format"
 import { checkMeasure } from "./check-measure"
@@ -535,6 +536,7 @@ try {
   await checkTransform(browser, server.url)
   await checkCompose(browser, server.url)
   await checkUrlTools(browser, server.url)
+  await checkClean(browser, server.url)
   await checkMarkdown(browser, server.url)
   await checkSourceFormat(browser, server.url)
   await checkMeasure(browser, server.url)

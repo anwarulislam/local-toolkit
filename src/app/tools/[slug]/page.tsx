@@ -1,3 +1,7 @@
+import { CleanerPage } from "@/components/editors/cleaner-page"
+import { RepeatsPage } from "@/components/editors/repeats-page"
+import { LoremPage } from "@/components/editors/lorem-page"
+import { cleanRoutes, extractRoutes } from "@/core/engines/clean-specs"
 import { MarkdownAuthor } from "@/components/editors/markdown-author"
 import { MarkdownToolsPage } from "@/components/editors/markdown-tools-page"
 import { SqlPage, FormatPage } from "@/components/editors/format-page"
@@ -65,6 +69,11 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (slug === "lorem-ipsum") return <LoremPage />
+  if (["repeated-phrase-finder", "duplicate-word-finder"].includes(slug))
+    return <RepeatsPage key={slug} id={slug} />
+  if (Object.hasOwn(cleanRoutes, slug) || extractRoutes.includes(slug))
+    return <CleanerPage key={slug} id={slug} />
   if (group === "markdown")
     return ["markdown-preview", "markdown-editor"].includes(slug) ? (
       <MarkdownAuthor key={slug} id={slug} />
