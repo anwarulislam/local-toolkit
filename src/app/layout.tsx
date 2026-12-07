@@ -1,3 +1,4 @@
+import { ShellActions } from "@/components/library"
 import "./globals.css"
 import Link from "next/link"
 import type { Metadata } from "next"
@@ -23,12 +24,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </span>
             Browser Toolkit
           </Link>
-          <span className="local">Local processing</span>
+          <ShellActions />
         </header>
         <div className="frame">
           <aside className="rail">
             <p className="eyebrow">WORKSPACE</p>
             <Link href="/">Overview</Link>
+            <Link href="/recent/">Recent</Link>
+            <Link href="/favorites/">Favorites</Link>
+            <Link href="/settings/">Settings</Link>
             <p className="eyebrow">COLLECTIONS</p>
             {collections.map((c, i) => (
               <Link href={"/" + c.id + "/"} key={c.id}>

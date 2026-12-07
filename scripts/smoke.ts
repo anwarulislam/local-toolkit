@@ -66,6 +66,54 @@ try {
     [160, 80],
   )
 
+  await page.getByRole("button", { name: "Add to favorites" }).click()
+  await page.goto(new URL("/favorites/", server.url).href)
+  await page
+    .locator("main")
+    .getByRole("link", { name: /Image Compressor/ })
+    .waitFor()
+  await page.goto(new URL("/recent/", server.url).href)
+  await page
+    .locator("main")
+    .getByRole("link", { name: /Image Compressor/ })
+    .waitFor()
+  await page.keyboard.press("Control+k")
+  await page
+    .getByPlaceholder("Search tools and collections")
+    .fill("json formatter")
+  await page.keyboard.press("Enter")
+  await page.waitForURL("**/tools/json-formatter/")
+  await page.goto(new URL("/settings/", server.url).href)
+  await page.getByLabel("Appearance").selectOption("dark")
+  await page.waitForFunction(() =>
+    document.documentElement.classList.contains("dark"),
+  )
+  await page.getByRole("button", { name: "Erase local data" }).click()
+  await page.getByRole("button", { name: "Erase everything" }).click()
+  await page.goto(new URL("/favorites/", server.url).href)
+  await page.getByRole("heading", { name: "No favorites yet" }).waitFor()
+  const moduleResults = await page.evaluate(async () => {
+    const path = "/sdk/index.js"
+    const sdk: typeof import("../src/core") = await import(path)
+    return [
+      sdk.liveIds.length,
+      (await sdk.runTool("word-counter", "a b c")).value,
+      (await sdk.runTool("contrast-checker")).value,
+    ]
+  })
+  assert.deepEqual(moduleResults, [
+    (await import("../src/core")).liveIds.length,
+    "3",
+    "21.00:1",
+  ])
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(server.url.href)
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  )
+
   assert.deepEqual(failures, [])
   console.info("Browser smoke checks passed")
 } finally {

@@ -1,3 +1,4 @@
+import { LibraryActions } from "@/components/library"
 import { liveIds } from "@/core/manifest"
 import { byId } from "@/catalog"
 import { Workspace } from "@/components/workspace"
@@ -25,7 +26,7 @@ export default async function Tool({ params }: Props) {
         <h1>{t.name}</h1>
         <p>{t.summary}</p>
       </header>
-
+      <LibraryActions id={slug} />
       <Workspace key={slug} id={slug} />
     </main>
   )
