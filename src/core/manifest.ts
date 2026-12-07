@@ -1,8 +1,10 @@
+import { csvSpecs } from "./engines/csv-specs"
 import { imageSpecs } from "./engines/image-specs"
 import { jsonSpecs } from "./engines/json-specs"
 export const groups = {
   json: jsonSpecs,
   image: imageSpecs,
+  csv: csvSpecs,
 }
 export type Group = keyof typeof groups
 const entries = Object.entries(groups).flatMap(([group, items]) =>
