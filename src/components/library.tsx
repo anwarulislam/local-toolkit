@@ -22,6 +22,27 @@ import {
   DialogTitle,
   DialogDescription,
 } from "./ui/dialog"
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+} from "./ui/alert-dialog"
+import { Field, FieldLabel, FieldDescription, FieldGroup } from "./ui/field"
+import { NativeSelect, NativeSelectOption } from "./ui/native-select"
+import { Badge } from "./ui/badge"
+import { Checkbox } from "./ui/checkbox"
+import {
+  Empty,
+  EmptyHeader,
+  EmptyTitle,
+  EmptyDescription,
+  EmptyContent,
+} from "./ui/empty"
 import { Search, Star, Settings } from "lucide-react"
 export function ShellActions() {
   const [open, setOpen] = useState(false),
@@ -174,36 +195,41 @@ export function LibraryPage({
       </header>
       {kind === "settings" ? (
         <div className="panel preferences">
-          <label className="field">
-            Appearance
-            <select
-              value={l.theme}
-              onChange={(e) =>
-                dispatch({
-                  type: "theme",
-                  theme: e.target.value as typeof l.theme,
-                })
-              }
-            >
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-              <option value="system">System</option>
-            </select>
-          </label>
-          <label>
-            <input
-              type="checkbox"
-              checked={l.remember}
-              onChange={(e) =>
-                dispatch({ type: "remember", value: e.target.checked })
-              }
-            />{" "}
-            Remember recently opened tools
-          </label>
-          <p className="hint">
-            Turning this off clears tool history. Files and pasted text are
-            never saved.
-          </p>
+          <FieldGroup>
+            <Field>
+              <FieldLabel htmlFor="appearance">Appearance</FieldLabel>
+              <NativeSelect
+                id="appearance"
+                value={l.theme}
+                onChange={(e) =>
+                  dispatch({
+                    type: "theme",
+                    theme: e.target.value as typeof l.theme,
+                  })
+                }
+              >
+                <NativeSelectOption value="light">Light</NativeSelectOption>
+                <NativeSelectOption value="dark">Dark</NativeSelectOption>
+                <NativeSelectOption value="system">System</NativeSelectOption>
+              </NativeSelect>
+            </Field>
+            <Field orientation="horizontal">
+              <Checkbox
+                id="remember-history"
+                checked={l.remember}
+                onCheckedChange={(v) =>
+                  dispatch({ type: "remember", value: v === true })
+                }
+              />
+              <FieldLabel htmlFor="remember-history">
+                Remember recently opened tools
+              </FieldLabel>
+            </Field>
+            <FieldDescription>
+              Turning this off clears tool history. Files and pasted text are
+              never saved.
+            </FieldDescription>
+          </FieldGroup>
           <div className="toolbar">
             <Button
               variant="outline"
@@ -218,18 +244,18 @@ export function LibraryPage({
           <Link className="underline" href="/privacy/">
             Privacy details
           </Link>
-          <Dialog open={confirm} onOpenChange={setConfirm}>
-            <DialogContent>
-              <DialogTitle>Erase local toolkit data?</DialogTitle>
-              <DialogDescription>
-                This clears favorites, tool history and preferences in this
-                browser. Your original files stay on your device.
-              </DialogDescription>
-              <div className="toolbar">
-                <Button variant="outline" onClick={() => setConfirm(false)}>
-                  Cancel
-                </Button>
-                <Button
+          <AlertDialog open={confirm} onOpenChange={setConfirm}>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Erase Local Toolkit data?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This clears favorites, tool history and preferences in this
+                  browser. Your original files stay on your device.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction
                   variant="destructive"
                   onClick={() => {
                     dispatch({ type: "erase" })
@@ -237,10 +263,10 @@ export function LibraryPage({
                   }}
                 >
                   Erase everything
-                </Button>
-              </div>
-            </DialogContent>
-          </Dialog>
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       ) : (
         <>
@@ -260,7 +286,7 @@ export function LibraryPage({
                     href={"/tools/" + id + "/"}
                     className="tile launch"
                   >
-                    <span className="chip">{t.owner}</span>
+                    <Badge variant="secondary">{t.owner}</Badge>
                     <h3>{t.name}</h3>
                     <p>{t.summary}</p>
                   </Link>
@@ -268,19 +294,25 @@ export function LibraryPage({
               })}
           </div>
           {!l[kind].length && (
-            <div className="empty">
-              <h2>
-                {kind === "favorites" ? "No favorites yet" : "No recent tools"}
-              </h2>
-              <p>
-                {kind === "favorites"
-                  ? "Star a tool from its workspace to keep it here."
-                  : "Open a tool to start your local history."}
-              </p>
-              <Link className="underline" href="/">
-                Browse tools
-              </Link>
-            </div>
+            <Empty className="border">
+              <EmptyHeader>
+                <EmptyTitle role="heading" aria-level={2}>
+                  {kind === "favorites"
+                    ? "No favorites yet"
+                    : "No recent tools"}
+                </EmptyTitle>
+                <EmptyDescription>
+                  {kind === "favorites"
+                    ? "Star a tool from its workspace to keep it here."
+                    : "Open a tool to start your local history."}
+                </EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent>
+                <Link className="underline" href="/">
+                  Browse tools
+                </Link>
+              </EmptyContent>
+            </Empty>
           )}
         </>
       )}

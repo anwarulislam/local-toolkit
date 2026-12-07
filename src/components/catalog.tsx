@@ -4,7 +4,17 @@ import Link from "next/link"
 import { ArrowUpRight, Search, Layers3 } from "lucide-react"
 import { collections, searchCatalog } from "@/catalog"
 import { liveIds } from "@/core/manifest"
-import { Input } from "@/components/ui/input"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "./ui/input-group"
+import { Badge } from "./ui/badge"
+import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group"
+import {
+  Empty,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+  EmptyDescription,
+  EmptyContent,
+} from "./ui/empty"
 import { Button } from "@/components/ui/button"
 export function Catalog({ category }: { category?: string }) {
   const [query, setQuery] = useState(""),
@@ -32,48 +42,55 @@ export function Catalog({ category }: { category?: string }) {
         </span>
       </header>
       <div className="filters">
-        <label className="searchbox">
-          <Search size={18} />
-          <Input
+        <InputGroup className="max-w-lg">
+          <InputGroupAddon>
+            <Search />
+          </InputGroupAddon>
+          <InputGroupInput
             type="search"
             aria-label="Search tools"
             placeholder="Search by name or task"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-        </label>
-        <div className="flex gap-1">
-          <Button
-            variant={scope === "live" ? "default" : "outline"}
-            aria-pressed={scope === "live"}
-            onClick={() => setScope("live")}
-          >
-            Available
-          </Button>
-          <Button
-            variant={scope === "all" ? "default" : "outline"}
-            aria-pressed={scope === "all"}
-            onClick={() => setScope("all")}
-          >
-            Full catalog
-          </Button>
-        </div>
+        </InputGroup>
+        <ToggleGroup
+          aria-label="Directory scope"
+          value={[scope]}
+          variant="outline"
+          onValueChange={(v) => {
+            if (v[0] === "live" || v[0] === "all") setScope(v[0])
+          }}
+        >
+          <ToggleGroupItem value="live">Available</ToggleGroupItem>
+          <ToggleGroupItem value="all">Full catalog</ToggleGroupItem>
+        </ToggleGroup>
       </div>
       {!result.length && (
-        <div className="empty">
-          <Layers3 />
-          <h3>{query ? "No matching tools" : "No tools available here yet"}</h3>
-          <p>Explore the full catalog or try another search.</p>
-          <Button
-            variant="outline"
-            onClick={() => {
-              setScope("all")
-              setQuery("")
-            }}
-          >
-            Show full catalog
-          </Button>
-        </div>
+        <Empty className="border">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <Layers3 />
+            </EmptyMedia>
+            <EmptyTitle role="heading" aria-level={3}>
+              {query ? "No matching tools" : "No tools available here yet"}
+            </EmptyTitle>
+            <EmptyDescription>
+              Explore the full catalog or try another search.
+            </EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setScope("all")
+                setQuery("")
+              }}
+            >
+              Show full catalog
+            </Button>
+          </EmptyContent>
+        </Empty>
       )}
       <div className="tile-grid">
         {result.map((t) => {
@@ -81,7 +98,7 @@ export function Catalog({ category }: { category?: string }) {
           const content = (
             <>
               <div className="tile-top">
-                <span className="chip">{t.owner}</span>
+                <Badge variant="secondary">{t.owner}</Badge>
                 {live ? <ArrowUpRight size={18} /> : <small>Planned</small>}
               </div>
               <h3>{t.name}</h3>
