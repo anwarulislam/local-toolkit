@@ -1,3 +1,4 @@
+import { calendarSpecs } from "./engines/calendar-specs"
 import { numberLabSpecs } from "./engines/number-lab-specs"
 import { drawSpecs } from "./engines/draw-specs"
 import { pdfLayoutSpecs } from "./engines/pdf-layout-specs"
@@ -31,6 +32,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  calendar: calendarSpecs,
   "number-lab": numberLabSpecs,
   draw: drawSpecs,
   "pdf-layout": pdfLayoutSpecs,

@@ -1,3 +1,4 @@
+import { checkCalendar } from "./check-calendar"
 import { checkNumberLab } from "./check-number-lab"
 import { checkDraw } from "./check-draw"
 import { checkPdfLayout } from "./check-pdf-layout"
@@ -513,6 +514,7 @@ try {
   await checkPdfLayout(browser, server.url)
   await checkDraw(browser, server.url)
   await checkNumberLab(browser, server.url)
+  await checkCalendar(browser, server.url)
   await checkMatte(browser, server.url)
   await checkQr(browser, server.url)
   await checkPdfAudit(browser, server.url)

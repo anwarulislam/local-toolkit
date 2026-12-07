@@ -2721,3 +2721,45 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
     flex-wrap: wrap;
   }
 }
+.calendar-fields {
+  display: grid;
+  gap: 1rem;
+}
+.working-fields {
+  grid-template-columns: 1fr 1fr;
+}
+.working-fields > [data-slot="field"]:nth-child(n + 3) {
+  grid-column: 1/-1;
+}
+.cal-term {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.calendar-workspace nav a {
+  flex: 1;
+  text-align: center;
+}
+.cal-countdown {
+  padding: 1rem;
+  margin-bottom: 0.7rem;
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.cal-countdown > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+}
+.cal-countdown span {
+  text-align: center;
+  display: grid;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+  border-radius: 0.3rem;
+  padding: 0.5rem;
+}
+.cal-countdown b {
+  font: 700 clamp(1.3rem, 3vw, 2.4rem) monospace;
+}

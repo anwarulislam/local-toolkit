@@ -47,6 +47,7 @@ export async function runTool(
   return (await engines[group]())(input, opts, id, context)
 }
 const engines: Record<Group, () => Promise<Engine>> = {
+  calendar: async () => (await import("./engines/calendar")).runCalendar,
   "number-lab": async () => (await import("./engines/number-lab")).runNumberLab,
   draw: async () => (await import("./engines/draw")).runDraw,
   "pdf-layout": async () => (await import("./engines/pdf-layout")).runPdfLayout,

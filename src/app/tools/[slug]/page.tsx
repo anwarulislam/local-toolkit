@@ -1,3 +1,4 @@
+import { CalendarPage } from "@/components/calculators/calendar-page"
 import { StatisticsPage } from "@/components/calculators/statistics-page"
 import { NumeralsPage } from "@/components/calculators/numerals-page"
 import { ArithmeticPage } from "@/components/calculators/arithmetic-page"
@@ -42,6 +43,7 @@ export default async function Tool({ params }: Props) {
     t = byId.get(slug)
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
+  if (group === "calendar") return <CalendarPage key={slug} id={slug} />
   if (group === "number-lab")
     return statIds.includes(slug) ? (
       <StatisticsPage key={slug} id={slug} />
