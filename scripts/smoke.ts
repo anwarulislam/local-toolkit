@@ -1,3 +1,4 @@
+import { checkPdfLayout } from "./check-pdf-layout"
 import { checkPdfStamp } from "./check-pdf-stamp"
 import { checkFrames } from "./check-frames"
 import { checkMatte } from "./check-matte"
@@ -507,6 +508,7 @@ try {
   await checkPdfRender(browser, server.url)
   await checkFrames(browser, server.url)
   await checkPdfStamp(browser, server.url)
+  await checkPdfLayout(browser, server.url)
   await checkMatte(browser, server.url)
   await checkQr(browser, server.url)
   await checkPdfAudit(browser, server.url)

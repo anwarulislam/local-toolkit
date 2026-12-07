@@ -2475,3 +2475,59 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+.pdf-layout-workspace {
+  width: min(100%, 1150px);
+  margin: auto;
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 2rem;
+}
+.layout-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.layout-full {
+  grid-column: 1/-1;
+}
+.layout-fields > div > button + div {
+  margin-top: 0.8rem;
+}
+.layout-preview {
+  padding: 1rem;
+  min-height: 15rem;
+}
+.layout-preview header {
+  display: flex;
+  justify-content: space-between;
+}
+.layout-preview > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.65rem;
+}
+.layout-preview figure {
+  margin: 0;
+  text-align: center;
+  min-width: 0;
+}
+.layout-preview figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+  border: 1px solid var(--border);
+  background: white;
+}
+.layout-preview figcaption {
+  font-size: 0.75rem;
+  padding: 0.3rem;
+}
+@media (max-width: 950px) {
+  .pdf-layout-workspace {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}
