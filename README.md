@@ -13,6 +13,10 @@ bun run dev
 
 Visit [localhost on port 3000](http://localhost:3000). No database, account, API key or environment file is needed. If the port is busy, run `bun run dev --port 3001`. Stop the process with Ctrl+C.
 
+## Search and favorites
+
+Press **⌘K** on macOS or **Ctrl+K** on Windows and Linux. Search a tool, category or recent filename. Use the arrow keys to move, Enter to open, and Escape to close. Star a tool beside its title to pin it to Favorites, the dashboard and the top of search. [View the palette](docs/screenshots/command-palette.png) or read the [library behavior notes](docs/search-and-library.md).
+
 ## Open a file
 
 Use **Open files** in the left navigation (the folder button in the top bar on a phone) or drop a file on the dashboard. Choose a suggested tool to open the same file there. Unknown formats can go to File Inspector. Recent keeps up to 30 file entries and 30 tool visits in this browser. File entries include names, sizes and small image previews. To reopen a file after refresh, choose it again or enable **Keep copies of recent files** in Settings before opening it. Copies are off by default and limited to 25 MiB per file.
