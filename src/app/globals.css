@@ -635,3 +635,38 @@ footer {
     padding-inline: 10px;
   }
 }
+.tool-layout {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.tool-layout.with-inspector {
+  grid-template-columns: minmax(0, 1fr) clamp(245px, 23vw, 340px);
+}
+.tool-stage {
+  grid-area: 1/1;
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+}
+.tool-inspector {
+  grid-area: 1/2;
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+.inspector-toggle {
+  grid-column: 1/-1;
+  justify-self: end;
+}
+.tool-layout:has(.inspector-toggle) .tool-stage {
+  grid-row: 2;
+}
+@media (max-width: 760px) {
+  .tool-layout.with-inspector {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

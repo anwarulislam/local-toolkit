@@ -154,7 +154,9 @@ try {
     true,
   )
   await page.goto(new URL("/tools/tone-generator/", server.url).href)
+  await page.getByRole("button", { name: "Show tool options" }).click()
   await page.getByLabel("Duration (seconds)").fill("1")
+  await page.getByRole("button", { name: "Close", exact: true }).click()
   await page.getByRole("button", { name: "Run tool" }).click()
   await page.waitForFunction(
     () => document.querySelector("audio")?.duration === 1,

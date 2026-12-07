@@ -24,6 +24,7 @@ export type Spec = {
   input: "text" | "file" | "files" | "none"
   accept: string
   fields: Field[]
+  sections?: { title: string; keys: string[] }[]
   browser?: boolean
   example?: string
   note?: string

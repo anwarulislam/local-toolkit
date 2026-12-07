@@ -1,6 +1,11 @@
 "use client"
 import { useEffect, useRef, useState } from "react"
 import { pageHandoff } from "@/core/handoff"
+import { byId } from "@/catalog"
+import { Inspector } from "./inspector"
+import { FilePicker } from "./file-picker"
+import { Badge } from "./ui/badge"
+import { Alert, AlertDescription } from "./ui/alert"
 import { Compare } from "./compare"
 import { describeTool } from "@/core/manifest"
 import type { Options, Result, Option } from "@/core/types"
@@ -22,7 +27,9 @@ function useUrl(blob?: Blob) {
 }
 export function Workspace({ id }: { id: string }) {
   const spec = describeTool(id)
-  const [text, setText] = useState(""),
+  const isFile = spec.input === "file" || spec.input === "files"
+  const [inspector, setInspector] = useState(!isFile),
+    [text, setText] = useState(""),
     [files, setFiles] = useState<File[]>([]),
     [file, setFile] = useState<File | null>(null),
     [options, setOptions] = useState<Options>(() =>
@@ -41,6 +48,9 @@ export function Workspace({ id }: { id: string }) {
     },
     [],
   )
+  useEffect(() => {
+    if (!isFile && matchMedia("(max-width:760px)").matches) setInspector(false)
+  }, [isFile])
   const sourceUrl = useUrl(spec.browser ? (file ?? undefined) : undefined)
   const outputUrl = useUrl(
     result?.value instanceof Blob ? result.value : undefined,
@@ -63,6 +73,7 @@ export function Workspace({ id }: { id: string }) {
     const ticket = ++fileRead.current
     if (spec.input === "file") {
       setFile(f)
+      setInspector(true)
       return
     }
     try {
@@ -79,6 +90,7 @@ export function Workspace({ id }: { id: string }) {
     if (spec.input === "files") {
       reset()
       setFiles((prev) => [...prev, ...Array.from(list)])
+      setInspector(true)
     } else void load(list[0])
   }
   useEffect(() => {
@@ -145,243 +157,269 @@ export function Workspace({ id }: { id: string }) {
     a.click()
     setTimeout(() => URL.revokeObjectURL(u), 1000)
   }
+  const hasFile = !!file || files.length > 0,
+    hasInspector = spec.fields.length > 0 && (!isFile || hasFile)
   return (
-    <div className="workgrid">
-      <section
-        className="panel"
-        onDragOver={(e) => e.preventDefault()}
-        onDrop={(e) => {
-          e.preventDefault()
-          loadFiles(e.dataTransfer.files)
-        }}
-        onPaste={(e) => {
-          const pasted = e.clipboardData.files[0]
-          if (pasted) {
+    <div
+      className={
+        "tool-layout" + (hasInspector && inspector ? " with-inspector" : "")
+      }
+    >
+      {hasInspector && (
+        <Inspector
+          spec={spec}
+          name={byId.get(id)?.name ?? id}
+          options={options}
+          change={change}
+          open={inspector}
+          setOpen={setInspector}
+        />
+      )}
+      <div className="tool-stage">
+        <section
+          className="panel"
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            if (spec.input === "none") return
             e.preventDefault()
-            loadFiles(e.clipboardData.files)
-          }
-        }}
-      >
-        <div className="panel-title">
-          <h2>Input</h2>
-          {spec.example && (
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => {
-                reset()
-                fileRead.current++
-                setText(spec.example!)
-              }}
-            >
-              Use example
-            </Button>
-          )}
-        </div>
-        {spec.input !== "none" && (
-          <label className="field">
-            Open a local file
-            <Input
-              type="file"
+            loadFiles(e.dataTransfer.files)
+          }}
+          onPaste={(e) => {
+            const pasted = e.clipboardData.files[0]
+            if (pasted && spec.input !== "none") {
+              e.preventDefault()
+              loadFiles(e.clipboardData.files)
+            }
+          }}
+        >
+          <div className="panel-title">
+            <h2>
+              {isFile
+                ? hasFile
+                  ? "Source files"
+                  : "Open a file"
+                : spec.input === "none"
+                  ? "Generate"
+                  : "Input"}
+            </h2>
+            {spec.example && (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  reset()
+                  fileRead.current++
+                  setText(spec.example!)
+                }}
+              >
+                Use example
+              </Button>
+            )}
+          </div>
+          {isFile && !hasFile && (
+            <FilePicker
+              label="Open a local file"
+              title={
+                spec.browser ? "Drop an image here" : "Drop your files here"
+              }
+              description={
+                spec.browser
+                  ? "Choose or paste an image to open the workspace."
+                  : "Choose local files to get started."
+              }
+              image={spec.browser}
               accept={spec.accept}
               multiple={spec.input === "files"}
-              onChange={(e) => {
-                loadFiles(e.target.files)
-                if (spec.input === "files") e.target.value = ""
-              }}
+              onFiles={loadFiles}
             />
-          </label>
-        )}
-        {spec.input === "files" && (
-          <ol className="file-list">
-            {files.map((f, i) => (
-              <li key={i}>
-                <span>
-                  {i + 1}. {f.name}
-                </span>
-                <button
-                  type="button"
-                  disabled={i === 0}
-                  onClick={() => moveFile(i, -1)}
-                  aria-label={"Move " + f.name + " up"}
-                >
-                  ↑
-                </button>
-                <button
-                  type="button"
-                  disabled={i === files.length - 1}
-                  onClick={() => moveFile(i, 1)}
-                  aria-label={"Move " + f.name + " down"}
-                >
-                  ↓
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    reset()
-                    setFiles(files.filter((_, n) => i !== n))
-                  }}
-                  aria-label={"Remove " + f.name}
-                >
-                  ×
-                </button>
-              </li>
-            ))}
-          </ol>
-        )}
-        {spec.input === "text" && (
-          <label className="field">
-            Source text
-            <Textarea
-              spellCheck={false}
-              rows={10}
-              value={text}
-              onChange={(e) => {
-                reset()
-                fileRead.current++
-                setText(e.target.value)
-              }}
-              placeholder="Paste or type your input"
-            />
-          </label>
-        )}
-        {spec.note && <p className="hint">{spec.note}</p>}
-        <div className="fields">
-          {spec.fields.map((f) => (
-            <label className="field" key={f.key}>
-              {f.label}
-              {f.type === "select" ? (
-                <select
-                  value={String(options[f.key])}
-                  onChange={(e) => change(f.key, e.target.value)}
-                >
-                  {f.choices.map((c) => (
-                    <option key={c}>{c}</option>
-                  ))}
-                </select>
-              ) : f.type === "boolean" ? (
-                <input
-                  type="checkbox"
-                  checked={Boolean(options[f.key])}
-                  onChange={(e) => change(f.key, e.target.checked)}
-                />
-              ) : (
-                <Input
-                  type={f.type === "number" ? "number" : "text"}
-                  value={String(options[f.key])}
-                  {...(f.type === "number"
-                    ? { min: f.min, max: f.max, step: f.step }
-                    : {})}
-                  onChange={(e) =>
-                    change(
-                      f.key,
-                      f.type === "number" && e.target.value !== ""
-                        ? e.target.valueAsNumber
-                        : e.target.value,
-                    )
-                  }
-                />
-              )}
-            </label>
-          ))}
-        </div>
-        <div className="toolbar">
-          <Button
-            disabled={
-              busy ||
-              (spec.input === "file" && !file) ||
-              (spec.input === "files" && !files.length)
-            }
-            onClick={run}
-          >
-            Run tool
-          </Button>
-          {busy && (
-            <Button
-              variant="outline"
-              onClick={() => {
-                reset()
-                setNotice("Canceled")
-              }}
-            >
-              Cancel
-            </Button>
           )}
-        </div>
-      </section>
-      <section className="panel output">
-        <div className="panel-title">
-          <h2>Result</h2>
-          <span className="chip" aria-live="polite">
-            {busy ? "Processing" : result ? "Ready" : "Waiting"}
-          </span>
-        </div>
-        {error && (
-          <p role="alert" className="error">
-            {error}
-          </p>
-        )}
-        {!result && !error && (
-          <p className="hint">Run the tool to see your result here.</p>
-        )}
-        {result && (
-          <>
-            {typeof result.value === "string" ? (
-              <pre data-testid="result">{result.value}</pre>
-            ) : outputUrl && result.mime.startsWith("audio/") ? (
-              <audio
-                controls
-                preload="metadata"
-                aria-label="Generated audio"
-                src={outputUrl}
+          {isFile && hasFile && (
+            <p className="truncate text-sm font-medium">
+              {file?.name ?? files.length + " files selected"}
+            </p>
+          )}
+          {(spec.input === "text" || (isFile && hasFile)) && (
+            <label className="field">
+              {hasFile
+                ? spec.input === "files"
+                  ? "Add files"
+                  : "Replace file"
+                : "Open a local file"}
+              <Input
+                type="file"
+                accept={spec.accept}
+                multiple={spec.input === "files"}
+                onChange={(e) => {
+                  loadFiles(e.target.files)
+                  if (spec.input === "files") e.target.value = ""
+                }}
               />
-            ) : outputUrl && result.mime.startsWith("image/") ? (
-              id === "image-compress" && sourceUrl ? (
-                <Compare source={sourceUrl} output={outputUrl} />
-              ) : (
-                <img
-                  className="result-image"
-                  alt="Processed result"
-                  src={outputUrl}
-                />
-              )
-            ) : null}
-            {result.metrics && (
-              <dl>
-                {Object.entries(result.metrics).map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            <div className="toolbar">
-              <Button variant="outline" onClick={download}>
-                Download
+            </label>
+          )}
+          {spec.input === "files" && (
+            <ol className="file-list">
+              {files.map((f, i) => (
+                <li key={i}>
+                  <span>
+                    {i + 1}. {f.name}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={i === 0}
+                    onClick={() => moveFile(i, -1)}
+                    aria-label={"Move " + f.name + " up"}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    disabled={i === files.length - 1}
+                    onClick={() => moveFile(i, 1)}
+                    aria-label={"Move " + f.name + " down"}
+                  >
+                    ↓
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      reset()
+                      setFiles(files.filter((_, n) => i !== n))
+                    }}
+                    aria-label={"Remove " + f.name}
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )}
+          {spec.input === "text" && (
+            <label className="field">
+              Source text
+              <Textarea
+                spellCheck={false}
+                rows={10}
+                value={text}
+                onChange={(e) => {
+                  reset()
+                  fileRead.current++
+                  setText(e.target.value)
+                }}
+                placeholder="Paste or type your input"
+              />
+            </label>
+          )}
+          {spec.note && <p className="hint">{spec.note}</p>}
+          <div className="toolbar">
+            <Button
+              disabled={
+                busy ||
+                (spec.input === "file" && !file) ||
+                (spec.input === "files" && !files.length)
+              }
+              onClick={run}
+            >
+              Run tool
+            </Button>
+            {busy && (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  reset()
+                  setNotice("Canceled")
+                }}
+              >
+                Cancel
               </Button>
-              {typeof result.value === "string" && (
-                <Button
-                  variant="outline"
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText(String(result.value))
-                      setNotice("Copied")
-                    } catch {
-                      setNotice(
-                        "Clipboard unavailable. Select and copy the result manually.",
-                      )
-                    }
-                  }}
-                >
-                  Copy
-                </Button>
-              )}
+            )}
+          </div>
+        </section>
+        {(!isFile || hasFile) && (
+          <section className="panel output">
+            <div className="panel-title">
+              <h2>Result</h2>
+              <Badge variant="secondary" aria-live="polite">
+                {busy ? "Processing" : result ? "Ready" : "Waiting"}
+              </Badge>
             </div>
-          </>
+            {error && (
+              <Alert variant="destructive">
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            )}
+            {!result &&
+              !error &&
+              (sourceUrl ? (
+                <img
+                  src={sourceUrl}
+                  className="result-image"
+                  alt="Original image"
+                />
+              ) : (
+                <p className="hint">Run the tool to see your result here.</p>
+              ))}
+            {result && (
+              <>
+                {typeof result.value === "string" ? (
+                  <pre data-testid="result">{result.value}</pre>
+                ) : outputUrl && result.mime.startsWith("audio/") ? (
+                  <audio
+                    controls
+                    preload="metadata"
+                    aria-label="Generated audio"
+                    src={outputUrl}
+                  />
+                ) : outputUrl && result.mime.startsWith("image/") ? (
+                  id === "image-compress" && sourceUrl ? (
+                    <Compare source={sourceUrl} output={outputUrl} />
+                  ) : (
+                    <img
+                      className="result-image"
+                      alt="Processed result"
+                      src={outputUrl}
+                    />
+                  )
+                ) : null}
+                {result.metrics && (
+                  <dl>
+                    {Object.entries(result.metrics).map(([k, v]) => (
+                      <div key={k}>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                <div className="toolbar">
+                  <Button variant="outline" onClick={download}>
+                    Download
+                  </Button>
+                  {typeof result.value === "string" && (
+                    <Button
+                      variant="outline"
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(
+                            String(result.value),
+                          )
+                          setNotice("Copied")
+                        } catch {
+                          setNotice(
+                            "Clipboard unavailable. Select and copy the result manually.",
+                          )
+                        }
+                      }}
+                    >
+                      Copy
+                    </Button>
+                  )}
+                </div>
+              </>
+            )}
+            <p role="status">{notice}</p>
+          </section>
         )}
-        <p role="status">{notice}</p>
-      </section>
+      </div>
     </div>
   )
 }
