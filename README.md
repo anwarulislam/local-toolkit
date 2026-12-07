@@ -131,3 +131,5 @@ Hover over a desktop sidebar category to search its available tools. You can als
 [The contact page](src/app/contact/page.tsx) provides separate email drafts for bugs, tool requests and feedback. When hosting your own copy, set `NEXT_PUBLIC_CONTACT_EMAIL` before building to use your inbox. Optionally set `NEXT_PUBLIC_SUPPORT_URL` for your support destination. The default support link opens Contact.
 
 PDF rendering uses Mozilla PDF.js. Both `bun run dev` and `bun run build` copy its worker, character maps, fonts and image decoders into the site. Include the resulting `vendor/pdfjs/` directory when hosting the static export. No CDN or remote document service is required.
+
+For a local production build on a disk with little free space, set the environment variable `TOOLKIT_NO_BUILD_CACHE=1`. This skips Webpack’s persistent cache. The exported application is unchanged.
