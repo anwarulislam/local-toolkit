@@ -37,3 +37,31 @@ export async function checkCodecs(browser: Browser, url: URL) {
     await p.close()
   }
 }
+export async function checkTextStyles(browser: Browser, url: URL) {
+  const p = await browser.newPage()
+  try {
+    await p.goto(new URL("/tools/cursive-text-generator/", url).href)
+    await p.getByRole("textbox", { name: "Your text" }).fill("Hello!")
+    const cards = p.locator("main [data-slot=card]")
+    assert.equal(await cards.count(), 28)
+    assert.equal(
+      await cards.first().locator("[data-slot=card-title]").innerText(),
+      "ℋℯ𝓁𝓁ℴ!",
+    )
+    await p.getByRole("button", { name: "Back to plain text" }).click()
+    await p
+      .getByRole("textbox", { name: "Fancy text to clean up" })
+      .fill("𝓣𝓮𝔁𝓽")
+    await p
+      .getByText("Text", { exact: true })
+      .filter({ visible: true })
+      .last()
+      .waitFor()
+    assert.equal(
+      await cards.first().locator("[data-slot=card-title]").innerText(),
+      "Text",
+    )
+  } finally {
+    await p.close()
+  }
+}

@@ -1,4 +1,4 @@
-import { checkCodecs } from "./check-codecs"
+import { checkCodecs, checkTextStyles } from "./check-codecs"
 import { checkEffects } from "./check-effects"
 import { checkNavigation } from "./check-navigation"
 import {
@@ -493,6 +493,7 @@ try {
   await checkNavigation(browser, server.url)
   await checkEffects(browser, server.url)
   await checkCodecs(browser, server.url)
+  await checkTextStyles(browser, server.url)
   assert.deepEqual(external, [])
   assert.deepEqual(failures, [])
   console.info(

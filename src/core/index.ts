@@ -42,6 +42,7 @@ export async function runTool(
 }
 const engines: Record<Group, () => Promise<Engine>> = {
   codecs: async () => (await import("./engines/codecs")).runCodecs,
+  styled: async () => (await import("./engines/styled")).runStyled,
   effects: async () => (await import("./engines/effects")).runEffects,
   batch: async () => (await import("./engines/batch")).runBatch,
   studio: async () => (await import("./engines/studio")).runStudio,

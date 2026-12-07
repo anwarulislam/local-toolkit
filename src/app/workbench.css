@@ -1717,3 +1717,19 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
     min-height: 100%;
   }
 }
+.styled-workspace {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 864px);
+  margin: auto;
+  padding: 32px 16px;
+}
+.styled-workspace [data-slot="toggle-group"] {
+  width: 100%;
+}
+.styled-workspace [data-slot="toggle-group-item"] {
+  flex: 1;
+}
+.styled-workspace textarea {
+  min-height: 80px;
+}
