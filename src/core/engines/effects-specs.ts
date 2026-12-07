@@ -1,0 +1,86 @@
+import { numeric, select, type Spec, type Field } from "../types"
+
+// Route, initial mode, and download suffix. Every route exposes the full effects palette.
+export const effectModes = [
+  ["grayscale-image", "Grayscale", "grayscale"],
+  ["sepia-filter", "Sepia", "sepia"],
+  ["invert-image", "Invert", "invert"],
+  ["duotone-generator", "Duotone", "duotone"],
+  ["posterize-image", "Posterize", "posterize"],
+  ["threshold-image", "Threshold (black & white)", "threshold"],
+  ["emboss-image", "Emboss", "emboss"],
+  ["edge-detection", "Edge detection", "edges"],
+  ["photo-to-sketch", "Pencil sketch", "sketch"],
+  ["halftone-generator", "Halftone dots", "halftone"],
+  ["pixel-art-maker", "Pixelate", "pixelate"],
+  ["colorize-image", "Colorize", "colorize"],
+  ["vignette-effect", "Vignette", "vignette"],
+  ["film-grain", "Film grain", "grain"],
+  ["gamma-correction", "Gamma", "gamma"],
+  ["sharpen-image", "Sharpen", "sharpen"],
+  ["blur-image", "Blur", "blur"],
+  ["solarize-image", "Solarize", "solarize"],
+  ["", "Brightness & contrast", "brightness-contrast"],
+  ["hue-shift", "Hue shift", "hue-saturation"],
+  ["", "Warm / cool", "temperature"],
+] as const
+export const effectKeys: Record<string, string[]> = {
+  Duotone: ["shadows", "highlights"],
+  Posterize: ["levels"],
+  "Threshold (black & white)": ["threshold"],
+  "Pencil sketch": ["line"],
+  "Halftone dots": ["dot"],
+  Pixelate: ["block"],
+  Colorize: ["tint"],
+  Vignette: ["size"],
+  "Film grain": ["grain"],
+  Gamma: ["gamma"],
+  Blur: ["radius"],
+  Solarize: ["threshold"],
+  "Brightness & contrast": ["contrast"],
+  "Hue shift": ["hue"],
+  "Warm / cool": ["temperature"],
+}
+const color = (key: string, label: string, initial: string): Field => ({
+  key,
+  label,
+  initial,
+  type: "text",
+})
+const controls = [
+  color("shadows", "Shadows", "#111111"),
+  color("highlights", "Highlights", "#FFD84D"),
+  color("tint", "Color", "#111111"),
+  numeric("levels", "Levels", 2, 16, 1, 4),
+  numeric("threshold", "Threshold", 1, 254, 1, 128),
+  numeric("line", "Line strength", 1, 10, 1, 5),
+  numeric("dot", "Dot size", 4, 40, 1, 10),
+  numeric("block", "Block size", 2, 80, 1, 12),
+  numeric("size", "Size", 10, 100, 1, 60),
+  numeric("grain", "Grain", 1, 100, 1, 25),
+  numeric("gamma", "Gamma ×100", 20, 300, 1, 100),
+  numeric("radius", "Radius", 1, 40, 1, 6),
+  numeric("contrast", "Contrast", -100, 100, 1, 20),
+  numeric("hue", "Hue", -180, 180, 1, 90),
+  numeric("temperature", "Temperature", -100, 100, 1, 30),
+  numeric("strength", "Strength", 0, 100, 1, 100),
+  select("format", "Export format", ["PNG", "JPG", "WebP"]),
+]
+export const effectsSpecs: Spec[] = [
+  ...effectModes.filter((m) => m[0]),
+  ["image-effects", "Duotone"],
+].map(([id, initial]) => ({
+  id,
+  input: "file",
+  accept: "image/*",
+  browser: true,
+  fields: [
+    select(
+      "effect",
+      "Effect",
+      effectModes.map((m) => m[1]),
+      initial,
+    ),
+    ...controls,
+  ],
+}))

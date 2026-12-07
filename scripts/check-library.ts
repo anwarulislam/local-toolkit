@@ -26,6 +26,12 @@ export async function checkLibrary(browser: Browser, url: URL) {
     )
     let dlg = await search()
     assert.match(await dlg.getByRole("option").first().innerText(), /Images/)
+    const selected = dlg.locator('[cmdk-item][aria-selected="true"]')
+    await p.keyboard.press("ArrowDown")
+    assert.equal(
+      await selected.evaluate((el) => getComputedStyle(el).transitionDuration),
+      "0s",
+    )
     const combo = dlg.getByRole("combobox")
     await combo.fill("xxyyzznoresults")
     await dlg.getByText(/No matches/).waitFor()

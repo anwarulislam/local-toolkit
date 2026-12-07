@@ -116,6 +116,7 @@ export async function checkNavigation(browser: Browser, base: URL) {
         document.querySelector(".app-sidebar")!.getBoundingClientRect()
           .width === 248,
     )
+    await p.emulateMedia({ reducedMotion: "no-preference" })
     const images = rail.getByRole("button", { name: "Images tools" })
     await images.hover()
     const input = p.getByPlaceholder("Search images tools…")

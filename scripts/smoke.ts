@@ -1,3 +1,4 @@
+import { checkEffects } from "./check-effects"
 import { checkNavigation } from "./check-navigation"
 import {
   checkBatch,
@@ -162,7 +163,9 @@ try {
   )
   await page.goto(new URL("/tools/tone-generator/", server.url).href)
   await page.getByRole("button", { name: "Show tool options" }).click()
-  await page.getByLabel("Duration (seconds)").fill("1")
+  await page
+    .getByRole("spinbutton", { name: "Duration (seconds)", exact: true })
+    .fill("1")
   await page.getByRole("button", { name: "Close", exact: true }).click()
   await page.getByRole("button", { name: "Run tool" }).click()
   await page.waitForFunction(
@@ -487,6 +490,7 @@ try {
   await checkBatchCompressor(page, server.url, fixture)
   await checkLibrary(browser, server.url)
   await checkNavigation(browser, server.url)
+  await checkEffects(browser, server.url)
   assert.deepEqual(external, [])
   assert.deepEqual(failures, [])
   console.info(

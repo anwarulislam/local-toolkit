@@ -171,6 +171,7 @@ export function Inspector({
   open,
   setOpen,
   wrapControls,
+  sectionStart,
   visual = false,
   label = "Tool options",
   summary,
@@ -182,6 +183,7 @@ export function Inspector({
   change: (k: string, v: Option) => void
   open: boolean
   setOpen: (v: boolean) => void
+  sectionStart?: (title: string) => React.ReactNode
   wrapControls?: (v: React.ReactNode) => React.ReactNode
   visual?: boolean
   label?: string
@@ -256,6 +258,7 @@ export function Inspector({
         .map((s) => (
           <FieldSet key={s.title} className="side-section">
             <FieldLegend>{s.title}</FieldLegend>
+            {sectionStart?.(s.title)}
             {s.keys.filter(visible).map((key) => {
               const f = spec.fields.find((f) => f.key === key)
               return (

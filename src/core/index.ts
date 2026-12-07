@@ -41,6 +41,7 @@ export async function runTool(
   return (await engines[group]())(input, opts, id, context)
 }
 const engines: Record<Group, () => Promise<Engine>> = {
+  effects: async () => (await import("./engines/effects")).runEffects,
   batch: async () => (await import("./engines/batch")).runBatch,
   studio: async () => (await import("./engines/studio")).runStudio,
   random: async () => (await import("./engines/random")).runRandom,

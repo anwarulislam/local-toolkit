@@ -10,7 +10,9 @@ import { pdfSpecs } from "./engines/pdf-specs"
 import { csvSpecs } from "./engines/csv-specs"
 import { imageSpecs } from "./engines/image-specs"
 import { jsonSpecs } from "./engines/json-specs"
+import { effectsSpecs } from "./engines/effects-specs"
 export const groups = {
+  effects: effectsSpecs,
   batch: batchSpecs,
   studio: studioSpecs,
   random: randomSpecs,
