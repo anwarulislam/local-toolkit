@@ -1,3 +1,4 @@
+import { zoneSpecs } from "./engines/time-zone-specs"
 import { estimates } from "./engines/estimate-specs"
 import { netSpecs } from "./engines/network-specs"
 import { keygenSpecs } from "./engines/keygen-specs"
@@ -60,6 +61,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  "time-zone": zoneSpecs,
   estimate: estimates,
   network: netSpecs,
   keygen: keygenSpecs,
