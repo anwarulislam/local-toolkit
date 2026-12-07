@@ -1,3 +1,4 @@
+import { diagnosticSpecs } from "./engines/diagnostics-specs"
 import { gridSpecs } from "./engines/data-grid-specs"
 import { jsonStudioSpecs } from "./engines/json-studio-specs"
 import { mockSpecs } from "./engines/mock-specs"
@@ -65,6 +66,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  diagnostics: diagnosticSpecs,
   "data-grid": gridSpecs,
   "json-studio": jsonStudioSpecs,
   mock: mockSpecs,
