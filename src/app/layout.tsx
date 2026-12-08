@@ -1,3 +1,4 @@
+import { site } from "@/core/site"
 import { themeBoot } from "@/core/themes"
 import { AppShell } from "@/components/app-shell"
 import "./globals.css"
@@ -5,6 +6,8 @@ import "./workbench.css"
 import "./preferences.css"
 import type { Metadata } from "next"
 export const metadata: Metadata = {
+  metadataBase: site,
+  applicationName: "Local Toolkit",
   icons: { icon: "/local-toolkit.svg" },
   title: { default: "Local Toolkit", template: "%s · Local Toolkit" },
   description: "Local tools for your everyday files and data.",

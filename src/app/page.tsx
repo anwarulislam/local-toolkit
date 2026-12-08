@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/core/site"
 import { ToolIcon } from "@/components/tool-icon"
 import { LibrarySections } from "@/components/library-views"
 import { Drop } from "@/components/drop"
@@ -17,6 +18,7 @@ const shortcuts = [
   "file-inspector",
   "tone-generator",
 ]
+export const metadata = pageMetadata("/")
 export default function Home() {
   return (
     <main id="main">

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/core/site"
 import { ToolIcon } from "@/components/tool-icon"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
@@ -13,7 +14,8 @@ export const generateStaticParams = () =>
 type Props = { params: Promise<{ category: string }> }
 export async function generateMetadata({ params }: Props) {
   const { category } = await params
-  return { title: collections.find((c) => c.id === category)?.name }
+  if (!collections.some((c) => c.id === category)) notFound()
+  return pageMetadata("/" + category + "/")
 }
 export default async function Page({ params }: Props) {
   const { category } = await params

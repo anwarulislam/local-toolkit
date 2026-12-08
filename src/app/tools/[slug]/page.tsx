@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/core/site"
 import { IconKitPage } from "@/components/icon-kit-page"
 import { MetaPage } from "@/components/metadata/page"
 import { RequestPage } from "@/components/requests/page"
@@ -84,7 +85,8 @@ export const generateStaticParams = () => liveIds.map((slug) => ({ slug }))
 type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props) {
   const t = byId.get((await params).slug)
-  return { title: t?.name, description: t?.summary }
+  if (!t || !liveIds.includes(t.id)) notFound()
+  return pageMetadata("/tools/" + t.id + "/")
 }
 export default async function Tool({ params }: Props) {
   const { slug } = await params,

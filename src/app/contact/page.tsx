@@ -1,5 +1,5 @@
+import { pageMetadata } from "@/core/site"
 import { ActionArrow } from "@/components/action-arrow"
-import type { Metadata } from "next"
 import Link from "next/link"
 import { Bug, Lightbulb, Mail, MessageCircle, UserRound } from "lucide-react"
 import {
@@ -16,11 +16,7 @@ import {
   CardFooter,
 } from "@/components/ui/card"
 import { buttonVariants } from "@/components/ui/button"
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Report a bug, request a tool or reach the maintainer of Local Toolkit.",
-}
+export const metadata = pageMetadata("/contact/")
 const icons = { bug: Bug, request: Lightbulb, hello: MessageCircle }
 export default function Contact() {
   return (

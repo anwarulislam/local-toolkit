@@ -1,5 +1,6 @@
+import { pageMetadata } from "@/core/site"
 import Link from "next/link"
-export const metadata = { title: "Privacy" }
+export const metadata = pageMetadata("/privacy/")
 export default function Privacy() {
   return (
     <main id="main">
