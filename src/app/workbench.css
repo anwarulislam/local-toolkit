@@ -3652,3 +3652,42 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
     border-top: 1px solid var(--border);
   }
 }
+
+.file-drop-feedback {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: color-mix(in srgb, var(--background) 94%, transparent);
+  color: var(--primary);
+  outline: 3px dashed currentColor;
+  outline-offset: -16px;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  opacity: 0;
+}
+.file-drop-feedback[data-active="true"] {
+  opacity: 1;
+}
+.file-drop-feedback svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .file-drop-feedback[data-active="true"] {
+    transition: opacity 180ms ease-out;
+  }
+  .file-drop-feedback[data-active="true"] svg {
+    animation: drop-in 300ms ease-out;
+  }
+}
+@keyframes drop-in {
+  from {
+    transform: translateY(-16px);
+  }
+}

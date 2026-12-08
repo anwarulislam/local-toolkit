@@ -2,7 +2,7 @@
 import { ToolIcon } from "@/components/tool-icon"
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowUpRight, ClipboardPaste, FolderOpen } from "lucide-react"
+import { ArrowUpRight, ClipboardPaste, FolderOpen, Import } from "lucide-react"
 import { byId } from "@/catalog"
 import { pageHandoff, suggestTools } from "@/core/handoff"
 import { recognizeFiles } from "@/core/recognize"
@@ -136,7 +136,7 @@ export function Drop({
         <FilePicker
           label="Choose local files"
           title="Start with a file"
-          description="Drop any file here to see tools that can open it. Everything stays on this device."
+          description="Drop files anywhere to see tools that can open it. Everything stays on this device."
           multiple
           onFiles={choose}
         >
@@ -219,7 +219,8 @@ export function Drop({
   )
 }
 export function GlobalUpload() {
-  const [open, setOpen] = useState(false),
+  const [dragging, setDragging] = useState(false),
+    [open, setOpen] = useState(false),
     [seed, setSeed] = useState<{ files: File[] }>({ files: [] }),
     [revision, setRevision] = useState(0)
   useEffect(() => {
@@ -227,6 +228,20 @@ export function GlobalUpload() {
       setSeed({ files })
       setRevision((r) => r + 1)
       setOpen(true)
+    }
+    // Nested targets fire enter before leave. Keep feedback visible across them.
+    let depth = 0
+    function reset() {
+      depth = 0
+      setDragging(false)
+    }
+    function enter(e: DragEvent) {
+      if (!e.dataTransfer?.types.includes("Files")) return
+      depth++
+      setDragging(true)
+    }
+    function leave() {
+      if (depth && --depth === 0) reset()
     }
     function drag(e: DragEvent) {
       if (e.dataTransfer?.types.includes("Files")) e.preventDefault()
@@ -245,43 +260,59 @@ export function GlobalUpload() {
     }
     const openBlank = () => show([])
     window.addEventListener("toolkit-global-upload", openBlank)
+    window.addEventListener("dragenter", enter, true)
+    window.addEventListener("dragleave", leave, true)
+    window.addEventListener("drop", reset, true)
+    window.addEventListener("dragend", reset, true)
+    window.addEventListener("blur", reset)
     window.addEventListener("dragover", drag)
     window.addEventListener("drop", drop)
     window.addEventListener("paste", paste)
     return () => {
       window.removeEventListener("toolkit-global-upload", openBlank)
+      window.removeEventListener("dragenter", enter, true)
+      window.removeEventListener("dragleave", leave, true)
+      window.removeEventListener("drop", reset, true)
+      window.removeEventListener("dragend", reset, true)
+      window.removeEventListener("blur", reset)
       window.removeEventListener("dragover", drag)
       window.removeEventListener("drop", drop)
       window.removeEventListener("paste", paste)
     }
   }, [])
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(v) => {
-        setOpen(v)
-        if (!v) setSeed({ files: [] })
-      }}
-    >
-      <DialogContent className="max-h-[90dvh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>Open files</DialogTitle>
-          <DialogDescription>
-            Choose local files to find a compatible tool.
-          </DialogDescription>
-        </DialogHeader>
-        {open && (
-          <Drop
-            key={revision}
-            initial={seed.files}
-            onLaunch={() => {
-              setOpen(false)
-              setSeed({ files: [] })
-            }}
-          />
-        )}
-      </DialogContent>
-    </Dialog>
+    <>
+      <div className="file-drop-feedback" role="status" data-active={dragging}>
+        <Import aria-hidden="true" />
+        {dragging && "Drop here"}
+      </div>
+      <Dialog
+        open={open}
+        onOpenChange={(v) => {
+          setOpen(v)
+          if (!v) setSeed({ files: [] })
+        }}
+      >
+        <DialogContent className="max-h-[90dvh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Open files</DialogTitle>
+            <DialogDescription>
+              Choose local files to find a compatible tool.
+            </DialogDescription>
+          </DialogHeader>
+          {open && (
+            <Drop
+              key={revision}
+              initial={seed.files}
+              onLaunch={() => {
+                setOpen(false)
+                setSeed({ files: [] })
+              }}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }
 
