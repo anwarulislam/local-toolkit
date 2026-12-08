@@ -1,4 +1,5 @@
 "use client"
+import { HeaderLinks } from "./header-links"
 import { OpenFilesButton } from "./drop"
 import { ToolIcon } from "@/components/tool-icon"
 import Link from "next/link"
@@ -66,6 +67,7 @@ export function BenchFrame({
           </span>
           {commands}
         </div>
+        <HeaderLinks />
         <Link className="local-pill" href="/privacy/">
           {connects ? "↗ Direct request" : "● Local"}
         </Link>

@@ -3740,3 +3740,46 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
     }
   }
 }
+
+.header-links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-transform: none;
+}
+.share-status:not(:empty) {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 10;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.bench-header .header-links a span {
+  display: none;
+}
+@media (max-width: 760px) {
+  .bench-header .header-links {
+    display: none;
+  }
+  .page-bar .header-links {
+    margin-left: auto;
+  }
+  .page-bar .local-pill {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  .page-bar .header-links a span {
+    display: none;
+  }
+  .page-bar {
+    gap: 4px;
+    padding-right: 6px;
+  }
+}

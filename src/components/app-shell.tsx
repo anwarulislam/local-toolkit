@@ -1,4 +1,5 @@
 "use client"
+import { HeaderLinks } from "./header-links"
 import { CategoryMenu } from "./category-menu"
 import { useSidebarSpring } from "./use-sidebar-spring"
 import { GlobalUpload, OpenFilesButton } from "./drop"
@@ -166,6 +167,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 Local Toolkit
               </SheetTitle>
               <SheetDescription>Browse tools and collections</SheetDescription>
+              {tool && <HeaderLinks />}
             </SheetHeader>
             <Button
               variant="outline"
@@ -196,6 +198,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className="desktop-upload">
               <OpenFilesButton />
             </span>
+            {path !== "/404/" && <HeaderLinks />}
             <Link href="/privacy/" className="local-pill">
               ● Local
             </Link>
