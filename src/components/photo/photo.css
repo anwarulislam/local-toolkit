@@ -1,0 +1,214 @@
+.photo-stage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--background);
+  min-height: 0;
+}
+.photo-space {
+  width: 100%;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.photo-space[data-pan="true"] * {
+  cursor: grab !important;
+}
+.photo-image {
+  position: absolute;
+  background: repeating-conic-gradient(var(--muted) 0 25%, var(--card) 0 50%)
+    0/16px 16px;
+  box-shadow: 0 2px 10px #0001;
+}
+.photo-image canvas,
+.photo-mask {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.photo-mask {
+  background: rgb(0 0 0 / 60%);
+  pointer-events: none;
+}
+.photo-selection {
+  position: absolute;
+  outline: 1px solid white;
+  cursor: move;
+  box-shadow: 0 0 0 1.5px #0006;
+  background:
+    linear-gradient(to right, transparent calc(100% - 1px), #fff7 0) 0
+      0/33.33333% 100%,
+    linear-gradient(to bottom, transparent calc(100% - 1px), #fff7 0) 0 0/100%
+      33.33333%;
+}
+.photo-selection:focus-visible,
+.photo-selection button:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+.photo-selection button {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+.photo-selection button:after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 1px solid #0006;
+  background: white;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px #0004;
+}
+.photo-selection button:is([data-handle="n"], [data-handle="s"]):after {
+  width: 20px;
+  height: 6px;
+}
+.photo-selection button:is([data-handle="w"], [data-handle="e"]):after {
+  height: 20px;
+  width: 6px;
+}
+.photo-selection output,
+.photo-selected {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 7px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: white;
+  background: #161b20de;
+  border-radius: 5px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.photo-zoom {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  margin: 4px 0 14px;
+  box-shadow: 0 3px 12px #0001;
+  overflow: auto;
+}
+.photo-zoom output {
+  font-size: 12px;
+  min-width: 38px;
+  text-align: center;
+}
+.photo-zoom [aria-pressed="true"],
+.photo-panel [aria-pressed="true"] {
+  background: var(--accent-wash);
+  color: var(--primary);
+}
+.photo-panel {
+  font-size: 14px;
+}
+.photo-panel section {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 12px;
+}
+.photo-panel h2 {
+  font-weight: 650;
+  font-size: 14px;
+}
+.photo-panel .choice-field [data-slot="toggle-group"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  gap: 4px;
+}
+.photo-panel .choice-field [data-slot="toggle-group-item"] {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-width: 0;
+  padding: 2px;
+  font-size: 12px;
+}
+.photo-panel .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.photo-panel small,
+.photo-hint {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.photo-hint {
+  width: 100%;
+  background: var(--accent-wash);
+  padding: 8px 14px;
+  color: var(--foreground);
+}
+.photo-panel .photo-apply {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+}
+.photo-apply button {
+  flex: 1;
+}
+.photo-panel .photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+@media (max-width: 760px) {
+  .photo-zoom {
+    gap: 0;
+    padding: 3px;
+    margin-bottom: 6px;
+  }
+  .photo-zoom button {
+    padding-inline: 5px;
+  }
+  .photo-zoom output {
+    min-width: 31px;
+  }
+  .photo-hint {
+    font-size: 11px;
+  }
+  .bench-header:has(.photo-commands) .bench-name {
+    flex: 1;
+  }
+  .bench-header:has(.photo-commands) .bench-commands {
+    gap: 0;
+  }
+  .bench-header .photo-commands button {
+    width: 28px;
+  }
+}
+.photo-commands {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.photo-stage > .photo-stage {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}

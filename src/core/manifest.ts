@@ -1,3 +1,4 @@
+import { photoSpecs } from "./engines/photo-specs"
 import { iconSpecs } from "./engines/icon-kit-specs"
 import { metaSpecs } from "./engines/image-meta-specs"
 import { requestSpecs } from "./engines/requests-specs"
@@ -70,6 +71,7 @@ import { worksheetSpecs } from "./engines/worksheet-specs"
 import { pdfRenderSpecs } from "./engines/pdf-render-specs"
 import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
+  photo: photoSpecs,
   "icon-kit": iconSpecs,
   "image-meta": metaSpecs,
   requests: requestSpecs,

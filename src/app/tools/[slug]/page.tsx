@@ -1,3 +1,4 @@
+import { PhotoPage } from "@/components/photo/page"
 import { pageMetadata } from "@/core/site"
 import { IconKitPage } from "@/components/icon-kit-page"
 import { MetaPage } from "@/components/metadata/page"
@@ -111,6 +112,8 @@ export default async function Tool({ params }: Props) {
   if (group === "diagnostics") return <DiagnosticsPage id={slug} key={slug} />
   if (group === "playground") return <PlaygroundPage id={slug} key={slug} />
   if (group === "requests") return <RequestPage id={slug} key={slug} />
+  if (group === "photo" || slug === "image-rotate" || slug === "image-flip")
+    return <PhotoPage key={slug} id={slug} />
   if (group === "icon-kit") return <IconKitPage key={slug} id={slug} />
   if (group === "image-meta") return <MetaPage id={slug} key={slug} />
   if (group === "regex")

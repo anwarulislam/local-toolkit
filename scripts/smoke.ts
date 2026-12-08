@@ -1,3 +1,4 @@
+import { checkPhoto } from "./check-photo"
 import { checkIconKit } from "./check-icon-kit"
 import { checkImageMeta } from "./check-image-meta"
 import { checkRequests } from "./check-requests"
@@ -554,6 +555,7 @@ try {
   await checkNumberLab(browser, server.url)
   await checkCalendar(browser, server.url)
   await checkClocks(browser, server.url)
+  await checkPhoto(browser, server.url)
   await checkTransform(browser, server.url)
   await checkCompose(browser, server.url)
   await checkUrlTools(browser, server.url)

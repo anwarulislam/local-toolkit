@@ -84,6 +84,7 @@ const engines: Record<Group, () => Promise<Engine>> = {
     (await import("./engines/diagnostics")).runDiagnostic,
   playground: async () => (await import("./engines/playground")).runPlay,
   requests: async () => (await import("./engines/requests")).runRequest,
+  photo: async () => (await import("./engines/photo")).runPhoto,
   "icon-kit": async () => (await import("./engines/icon-kit")).runIconKit,
   "image-meta": async () => (await import("./engines/image-meta")).runMeta,
   regex: async () => (await import("./engines/regex")).runRegex,

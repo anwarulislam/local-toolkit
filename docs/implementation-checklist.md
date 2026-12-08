@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**494 of 548 tools implemented · 54 remaining.**
+**498 of 548 tools implemented · 50 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -23,14 +23,14 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### Images
 
-70 of 86 implemented.
+74 of 86 implemented.
 
-- [ ] Photo Editor (`photo-editor`)
+- [x] Photo Editor (`photo-editor`)
 - [x] Screenshot Studio (`screenshot-studio`)
 - [x] Image Compressor (`image-compress`)
 - [x] Image Converter (`image-convert`)
 - [x] Image Resizer (`image-resize`)
-- [ ] Image Cropper (`image-crop`)
+- [x] Image Cropper (`image-crop`)
 - [x] Image Rotator (`image-rotate`)
 - [x] Image Metadata (`image-metadata`)
 - [x] Remove Metadata (`remove-metadata`)
@@ -48,7 +48,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] Image Dimensions (`image-dimensions`)
 - [ ] Image Compare (`image-compare`)
 - [ ] Image Watermark (`image-watermark`)
-- [ ] Image Filters (`image-filters`)
+- [x] Image Filters (`image-filters`)
 - [x] Image Effects (`image-effects`)
 - [x] Grayscale Image (`grayscale-image`)
 - [x] Sepia Filter (`sepia-filter`)
@@ -106,7 +106,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] Green Screen Remover (`green-screen-remover`)
 - [ ] Meme Generator (`meme-generator`)
 - [ ] Add Caption to Image (`add-caption`)
-- [ ] Add Text to Image (`add-text-to-image`)
+- [x] Add Text to Image (`add-text-to-image`)
 - [ ] Image to ASCII Art (`image-to-ascii`)
 - [x] Sprite Sheet Generator (`sprite-sheet-generator`)
 - [ ] Placeholder Image Generator (`placeholder-image`)
