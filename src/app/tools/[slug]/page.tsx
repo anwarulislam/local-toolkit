@@ -1,3 +1,4 @@
+import { IconKitPage } from "@/components/icon-kit-page"
 import { MetaPage } from "@/components/metadata/page"
 import { RequestPage } from "@/components/requests/page"
 import { PlaygroundPage } from "@/components/playground/page"
@@ -108,6 +109,7 @@ export default async function Tool({ params }: Props) {
   if (group === "diagnostics") return <DiagnosticsPage id={slug} key={slug} />
   if (group === "playground") return <PlaygroundPage id={slug} key={slug} />
   if (group === "requests") return <RequestPage id={slug} key={slug} />
+  if (group === "icon-kit") return <IconKitPage key={slug} id={slug} />
   if (group === "image-meta") return <MetaPage id={slug} key={slug} />
   if (group === "regex")
     return ["regex-splitter", "regex-match-extractor"].includes(slug) ? (

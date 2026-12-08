@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**490 of 548 tools implemented · 58 remaining.**
+**494 of 548 tools implemented · 54 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -23,7 +23,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### Images
 
-66 of 86 implemented.
+70 of 86 implemented.
 
 - [ ] Photo Editor (`photo-editor`)
 - [x] Screenshot Studio (`screenshot-studio`)
@@ -96,10 +96,10 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] BMP to PNG (`bmp-to-png`)
 - [x] GIF to PNG (`gif-to-png`)
 - [x] GIF Maker (`gif-maker`)
-- [ ] Favicon Generator (`favicon-generator`)
-- [ ] Letter / Emoji Favicon (`text-favicon`)
-- [ ] Image to ICO (`image-to-ico`)
-- [ ] App Icon Generator (`app-icon-generator`)
+- [x] Favicon Generator (`favicon-generator`)
+- [x] Letter / Emoji Favicon (`text-favicon`)
+- [x] Image to ICO (`image-to-ico`)
+- [x] App Icon Generator (`app-icon-generator`)
 - [x] Remove Solid Background (`remove-background`)
 - [x] Remove White Background (`remove-white-background`)
 - [x] Signature Extractor (`signature-extractor`)

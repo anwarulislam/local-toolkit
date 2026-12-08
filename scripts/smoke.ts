@@ -1,3 +1,4 @@
+import { checkIconKit } from "./check-icon-kit"
 import { checkImageMeta } from "./check-image-meta"
 import { checkRequests } from "./check-requests"
 import { checkPlayground } from "./check-playground"
@@ -574,6 +575,7 @@ try {
   await checkDiagnostics(browser, server.url)
   await checkPlayground(browser, server.url)
   await checkRequests(browser, server.url)
+  await checkIconKit(browser, server.url)
   await checkImageMeta(browser, server.url)
   await checkRegex(browser, server.url)
   await checkClean(browser, server.url)
