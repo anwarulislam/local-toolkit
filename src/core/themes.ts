@@ -1,4 +1,9 @@
 export const palettes = [
+  {
+    id: "field",
+    name: "Field Notes",
+    swatches: ["#faf9f4", "#195740", "#bcfc79"],
+  },
   { id: "iris", name: "Iris", swatches: ["#d4c5ff", "#522aba", "#ffab57"] },
   { id: "lagoon", name: "Lagoon", swatches: ["#a4e7dc", "#006c67", "#f1c35a"] },
   { id: "ember", name: "Ember", swatches: ["#ffd0ab", "#a03c12", "#ffd272"] },

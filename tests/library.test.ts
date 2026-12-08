@@ -73,7 +73,14 @@ test("file preferences, history bounds, eviction and stale thumbnail updates", (
 })
 
 test("palette and sidebar settings round-trip and migrate from older libraries", () => {
-  for (const palette of ["iris", "lagoon", "ember", "tide", "berry"] as const) {
+  for (const palette of [
+    "field",
+    "iris",
+    "lagoon",
+    "ember",
+    "tide",
+    "berry",
+  ] as const) {
     const l = updateLibrary(
       updateLibrary(emptyLibrary(), { type: "palette", palette }),
       { type: "collapsed", value: true },
@@ -82,5 +89,5 @@ test("palette and sidebar settings round-trip and migrate from older libraries",
   }
   expect(
     decodeLibrary('{"version":1,"theme":"dark","palette":"unknown"}'),
-  ).toMatchObject({ theme: "dark", palette: "iris", collapsed: false })
+  ).toMatchObject({ theme: "dark", palette: "field", collapsed: false })
 })

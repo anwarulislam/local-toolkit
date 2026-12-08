@@ -133,7 +133,7 @@
   --h: 349;
   --highlight: #ffb595;
 }
-:root[data-palette]:not([data-palette="iris"]) {
+:root[data-palette]:not([data-palette="iris"], [data-palette="field"]) {
   --foreground: light-dark(
     oklch(0.23 0.045 var(--h)),
     oklch(0.95 0.02 var(--h))
@@ -187,4 +187,28 @@
   box-shadow:
     0 0 0 4px var(--card),
     0 0 0 6px var(--ring);
+}
+
+:root:not([data-palette]),
+:root[data-palette="field"] {
+  --background: light-dark(#faf9f4, #131619);
+  --foreground: light-dark(#172f28, #eef3f6);
+  --card: light-dark(#fff, #21262b);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --card-foreground: var(--foreground);
+  --primary: light-dark(#195740, #bcfc79);
+  --primary-foreground: light-dark(#fff, #131619);
+  --muted: light-dark(#eff2ea, #292f35);
+  --muted-foreground: light-dark(#50645b, #b9c4ca);
+  --secondary: light-dark(#e4edda, #313b32);
+  --accent: var(--secondary);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --border: light-dark(#d5ded4, #394249);
+  --input: light-dark(#78887e, #79888f);
+  --ring: var(--primary);
+  --brand-sun: light-dark(#e4edda, #bcfc79);
+  --sky-start: var(--background);
+  --sky-end: var(--background);
 }

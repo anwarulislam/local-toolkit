@@ -26,7 +26,7 @@ export const emptyLibrary = (): Library => ({
   visits: {},
   files: [],
   theme: "system",
-  palette: "iris",
+  palette: "field",
   collapsed: false,
   remember: true,
   rememberFiles: true,
@@ -83,7 +83,7 @@ export function decodeLibrary(raw: string | null): Library {
                     : undefined,
               }))
           : [],
-      palette: isPalette(d.palette) ? d.palette : "iris",
+      palette: isPalette(d.palette) ? d.palette : "field",
       collapsed: d.collapsed === true,
       theme: ["light", "dark", "system"].includes(d.theme) ? d.theme : "system",
       remember: d.remember !== false,
