@@ -2,7 +2,7 @@
 import { ToolIcon } from "@/components/tool-icon"
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { ArrowUpRight, Search, Layers3 } from "lucide-react"
+import { Search, Layers3 } from "lucide-react"
 import { collections, searchCatalog } from "@/catalog"
 import { liveIds } from "@/core/manifest"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "./ui/input-group"
@@ -99,11 +99,11 @@ export function Catalog({ category }: { category?: string }) {
           const content = (
             <>
               <div className="tile-top">
+                <ToolIcon id={t.id} />
                 <span className="tool-inline">
-                  <ToolIcon id={t.id} />
+                  {!live && <small>Planned</small>}
                   <Badge variant="secondary">{t.owner}</Badge>
                 </span>
-                {live ? <ArrowUpRight size={18} /> : <small>Planned</small>}
               </div>
               <h3>{t.name}</h3>
               <p>{t.summary}</p>

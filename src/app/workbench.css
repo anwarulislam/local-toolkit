@@ -1431,6 +1431,7 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
 }
 .category-flyout [cmdk-list],
 .mobile-tool-list [cmdk-list] {
+  margin-top: 8px;
   max-height: min(38dvh, 300px);
   overflow: auto;
   overscroll-behavior: contain;
@@ -3689,5 +3690,53 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
 @keyframes drop-in {
   from {
     transform: translateY(-16px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.tile.launch, .quick-directory a, .nav-category, [cmdk-item])
+    .tool-glyph
+    svg {
+    transform-origin: center bottom;
+    transition: transform 300ms ease-out;
+  }
+  :is(.tile.launch, .quick-directory a, .nav-category, [cmdk-item]):is(
+      :hover,
+      :focus-visible,
+      [aria-selected="true"]
+    )
+    .tool-glyph
+    svg {
+    transform: rotate(-12deg) scale(1.12);
+  }
+  :is(.tile.launch, .quick-directory a, .nav-category, [cmdk-item]):is(
+      :hover,
+      :focus-visible,
+      [aria-selected="true"]
+    )
+    .tool-glyph
+    .lucide-rotate-cw {
+    transform-origin: center;
+    transform: rotate(70deg);
+  }
+  .tool-glyph .lucide-arrow-right-left path {
+    transition: translate 300ms ease-out;
+  }
+  :is(.tile.launch, .quick-directory a, [cmdk-item]):is(
+      :hover,
+      :focus-visible,
+      [aria-selected="true"]
+    )
+    .tool-glyph {
+    & .lucide-arrow-right-left path:nth-child(-n + 2) {
+      translate: -2px;
+    }
+    & .lucide-arrow-right-left path:nth-child(n + 3) {
+      translate: 2px;
+    }
+    & .lucide-minimize-2 {
+      transform-origin: center;
+      transform: scale(0.85);
+    }
   }
 }
