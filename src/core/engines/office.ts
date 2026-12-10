@@ -15,7 +15,7 @@ async function workbook(file: File, o: Options) {
     .filter(Boolean)
   if (names.some((name) => !book.getWorksheet(name)))
     throw new Error("A selected sheet does not exist.")
-  for (const sheet of [...book.worksheets]) {
+  for (const sheet of book.worksheets) {
     if (names.length && !names.includes(sheet.name)) {
       book.removeWorksheet(sheet.id)
       continue

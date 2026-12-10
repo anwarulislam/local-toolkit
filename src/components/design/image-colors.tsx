@@ -198,9 +198,10 @@ export function ImageColorsPage({ id }: { id: string }) {
                 )
                 const hex =
                   "#" +
-                  [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)]
-                    .map((v) => v.toString(16).padStart(2, "0"))
-                    .join("")
+                  Array.from(
+                    ctx.getImageData(0, 0, 1, 1).data.subarray(0, 3),
+                    (v) => v.toString(16).padStart(2, "0"),
+                  ).join("")
                 try {
                   await navigator.clipboard.writeText(hex)
                   tell("Copied " + hex)

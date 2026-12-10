@@ -61,7 +61,8 @@ export function inspectSvg(input: string, o: Options) {
     counts: Record<string, number> = Object.create(null)
   for (const el of elements) {
     counts[el.localName] = (counts[el.localName] || 0) + 1
-    for (const attr of [...el.attributes]) {
+    for (const name of el.getAttributeNames()) {
+      const attr = el.getAttributeNode(name)!
       if (
         attr.localName === "href" &&
         !/^#[\w:.-]+$/.test(attr.value) &&

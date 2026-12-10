@@ -5,7 +5,7 @@ import { drawPdfPage, capturePage } from "./pdf-reader"
 import { processPdf } from "./pdf-protection"
 import { difference } from "./image-review"
 import { checkSize } from "./photo-geometry"
-import type { Engine } from "../types"
+import type { Engine, Result } from "../types"
 export async function comparePage(
   a: PdfDoc,
   b: PdfDoc,
@@ -142,7 +142,12 @@ async function extractImages(doc: PdfDoc, signal?: AbortSignal) {
     metrics: { Images: count },
   }
 }
-export const runPdfReview: Engine = async (input, o, id, context) => {
+export const runPdfReview: Engine = async (
+  input,
+  o,
+  id,
+  context,
+): Promise<Result> => {
   if (id === "pdf-compare") {
     const files = input as Blob[]
     if (files.length !== 2) throw new Error("Choose exactly two PDFs.")
