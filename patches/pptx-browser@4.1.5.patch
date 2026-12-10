@@ -1,0 +1,53 @@
+diff --git a/src/svg.js b/src/svg.js
+index 6ca77251b57fb4a4d4d9af58ec0fcdb8c8441aa4..b6f43cf35f7540eeefc8d518d358c108cfa79d7b 100644
+--- a/src/svg.js
++++ b/src/svg.js
+@@ -17,7 +17,7 @@
+ import { g1, gtn, attr, attrInt, parseXml, EMU_PER_PT } from './utils.js';
+ import { resolveColorElement, findFirstColorChild, colorToCss } from './colors.js';
+ import { buildFontInherited } from './fonts.js';
+-import { getRels } from './render.js';
++import { getRels, renderGraphicFrame } from './render.js';
+ 
+ // ── ID generator ──────────────────────────────────────────────────────────────
+ let _idSeq = 0;
+@@ -468,7 +468,7 @@ async function shapesToSvg(spTreeEl, rels, files, themeColors, themeData, defs)
+     else if (ln === 'pic')     out += await pictureToSvg(child, rels, files, themeColors, defs);
+     else if (ln === 'cxnSp')  out += await connectorToSvg(child, themeColors, defs);
+     else if (ln === 'grpSp')  out += await groupToSvg(child, rels, files, themeColors, themeData, defs);
+-    else if (ln === 'graphicFrame') out += await graphicFrameToSvg(child, themeColors, defs);
++    else if (ln === 'graphicFrame') out += await graphicFrameToSvg(child, themeColors, themeData, files, rels);
+   }
+   return out;
+ }
+@@ -597,13 +597,23 @@ async function groupToSvg(grpSpEl, rels, files, themeColors, themeData, defs) {
+   return `<g${transform}>${children}</g>`;
+ }
+ 
+-async function graphicFrameToSvg(graphicFrame, themeColors, defs) {
+-  const xfrm = g1(graphicFrame, 'xfrm');
+-  const b    = xfrmBounds(xfrm);
+-  if (!b) return '';
+-  // Placeholder (charts/SmartArt SVG rendering is complex; show clean box)
+-  return `<rect x="${px(b.x)}" y="${px(b.y)}" width="${px(b.w)}" height="${px(b.h)}" fill="#f4f4f8" stroke="#ccc" stroke-width="1"/>` +
+-         `<text x="${px(b.x+b.w/2)}" y="${px(b.y+b.h/2)}" text-anchor="middle" font-size="14" fill="#999">Chart</text>`;
++async function graphicFrameToSvg(frame, colors, theme, files, rels) {
++  const bounds = xfrmBounds(g1(frame, 'xfrm'));
++  if (!bounds || bounds.w <= 0 || bounds.h <= 0) return '';
++  const { x, y, w, h } = bounds;
++  const scale = Math.min(2, 4096 / Math.max(w, h));
++  const canvas = document.createElement('canvas');
++  canvas.width = Math.max(1, Math.ceil(w * scale));
++  canvas.height = Math.max(1, Math.ceil(h * scale));
++  try {
++    const ctx = canvas.getContext('2d');
++    ctx.scale(scale, scale);
++    ctx.translate(-x, -y);
++    await renderGraphicFrame(ctx, frame, colors, theme, 96 / 914400, files, rels);
++    return `<image x="${px(x)}" y="${px(y)}" width="${px(w)}" height="${px(h)}" href="${canvas.toDataURL('image/png')}"/>`;
++  } finally {
++    canvas.width = canvas.height = 0;
++  }
+ }
+ 
+ // ── Background → SVG ──────────────────────────────────────────────────────────

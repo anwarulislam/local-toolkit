@@ -145,5 +145,8 @@
     "playwright-core": "1.65.2",
     "prettier": "3.10.2",
     "typescript": "5.9.3"
+  },
+  "patchedDependencies": {
+    "pptx-browser@4.1.5": "patches/pptx-browser@4.1.5.patch"
   }
 }
