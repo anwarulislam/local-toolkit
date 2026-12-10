@@ -53,6 +53,7 @@
         "gifenc": "^1.0.3",
         "gifuct-js": "^2.1.2",
         "github-slugger": "^2.0.0",
+        "highlight.js": "^11.12.0",
         "html-to-pdfmake": "^2.6.2",
         "htmlparser2": "^12.0.0",
         "idb-keyval": "^6.3.0",
@@ -1021,6 +1022,8 @@
     "hast-util-whitespace": ["hast-util-whitespace@3.0.0", "", { "dependencies": { "@types/hast": "^3.0.0" } }, "sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw=="],
 
     "hastscript": ["hastscript@9.0.3", "", { "dependencies": { "@types/hast": "^3.0.0", "comma-separated-tokens": "^2.0.0", "hast-util-parse-selector": "^4.0.0", "property-information": "^7.0.0", "space-separated-tokens": "^2.0.0" } }, "sha512-1ALZXSmCGmW3h8AMz4R4+QKSKFi7sNgXLVwmwB8FYVtl1CwQ3WDkSAEY/d5tp1g/vbQgq2s1WlHgfO3jbw1TsA=="],
+
+    "highlight.js": ["highlight.js@11.12.0", "", {}, "sha512-nbfWpyRMcMrPMmDwJB+dhX/eiaPKtc2RB+0QZskqJ3WjRA/FDS0e9hZrx8EC/lbEv8gXy98FcDbNa/dspAaJMg=="],
 
     "html-to-pdfmake": ["html-to-pdfmake@2.6.2", "", {}, "sha512-/+fC8j1IGutYRDhJg0mc9uMItuIkKNpsEZrf5F68wBpZuX5ZbQYUuy4hNco2XSfQh364dCwQ5YB4ZBGPoONYSA=="],
 
