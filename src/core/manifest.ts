@@ -1,5 +1,6 @@
 import { folderSpecs } from "./engines/folder-specs"
 import { archiveSpecs } from "./engines/archive-specs"
+import { renameSpecs } from "./engines/rename-specs"
 import { photoSpecs } from "./engines/photo-specs"
 import { iconSpecs } from "./engines/icon-kit-specs"
 import { metaSpecs } from "./engines/image-meta-specs"
@@ -75,6 +76,7 @@ import { pdfReaderSpecs } from "./engines/pdf-reader-specs"
 export const groups = {
   folder: folderSpecs,
   archive: archiveSpecs,
+  rename: renameSpecs,
   photo: photoSpecs,
   "icon-kit": iconSpecs,
   "image-meta": metaSpecs,

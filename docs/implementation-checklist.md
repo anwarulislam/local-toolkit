@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**502 of 548 tools implemented · 46 remaining.**
+**503 of 548 tools implemented · 45 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -414,7 +414,7 @@ This collection has no tools of its own.
 
 ### Files
 
-11 of 12 implemented.
+12 of 12 implemented.
 
 - [x] Batch Image Processor (`batch-images`)
 - [x] File Inspector (`file-inspector`)
@@ -422,7 +422,7 @@ This collection has no tools of its own.
 - [x] ZIP Creator (`zip-create`)
 - [x] File Type Detector (`file-type-detector`)
 - [x] File Size Analyzer (`file-size-analyzer`)
-- [ ] Batch Rename (`batch-rename`)
+- [x] Batch Rename (`batch-rename`)
 - [x] Duplicate File Finder (`duplicate-files`)
 - [x] File Compare (`file-compare`)
 - [x] Folder Overview (`folder-inspector`)
