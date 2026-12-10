@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**532 of 549 tools implemented · 17 remaining.**
+**533 of 549 tools implemented · 16 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -307,11 +307,11 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### Text
 
-60 of 61 implemented.
+61 of 61 implemented.
 
 - [x] Markdown Editor (`markdown-editor`)
 - [x] Markdown Preview (`markdown-preview`)
-- [ ] LaTeX Editor (`latex-editor`)
+- [x] LaTeX Editor (`latex-editor`)
 - [x] Text Cleaner (`text-cleaner`)
 - [x] Text Analyzer (`text-analyzer`)
 - [x] Word Counter (`word-counter`)

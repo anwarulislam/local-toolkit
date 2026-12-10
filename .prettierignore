@@ -9,3 +9,4 @@ src/catalog/generated.json
 public/vendor/pdfjs/
 public/vendor/qpdf/
 public/vendor/office/
+public/vendor/tex/

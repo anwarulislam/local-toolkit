@@ -5,8 +5,8 @@
   "type": "module",
   "packageManager": "bun@1.3.14",
   "scripts": {
-    "dev": "bun scripts/pdf-assets.ts && bun scripts/audio-assets.ts && bun --bun next dev",
-    "build": "bun scripts/pdf-assets.ts && bun scripts/audio-assets.ts && bun --bun next build --webpack && bun build src/core/index.ts --target browser --conditions=worker --splitting --outdir out/sdk",
+    "dev": "bun scripts/tex-assets.ts && bun scripts/pdf-assets.ts && bun scripts/audio-assets.ts && bun --bun next dev",
+    "build": "bun scripts/tex-assets.ts && bun scripts/pdf-assets.ts && bun scripts/audio-assets.ts && bun --bun next build --webpack && bun build src/core/index.ts --target browser --conditions=worker --splitting --outdir out/sdk",
     "preview": "bun scripts/preview.ts",
     "test": "bun test",
     "lint": "bun --bun oxlint --deny-warnings src scripts tests",
@@ -32,6 +32,7 @@
     "@oxidocs/wasm": "^0.10.1",
     "@scure/base": "^2.4.0",
     "@scure/bip39": "^2.4.0",
+    "@siglum/engine": "^0.2.2",
     "@tailwindcss/postcss": "4.3.5",
     "@tanstack/react-virtual": "^3.14.32",
     "@zip.js/zip.js": "^2.25.1",

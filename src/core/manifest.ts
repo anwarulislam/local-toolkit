@@ -9,6 +9,7 @@ import { imageColorSpecs } from "./engines/image-colors-specs"
 import { svgSpecs } from "./engines/svg-specs"
 import { imageArtSpecs } from "./engines/image-art-specs"
 import { imageReviewSpecs } from "./engines/image-review-specs"
+import { latexSpecs } from "./engines/latex-specs"
 import { photoSpecs } from "./engines/photo-specs"
 import { iconSpecs } from "./engines/icon-kit-specs"
 import { metaSpecs } from "./engines/image-meta-specs"
@@ -93,6 +94,7 @@ export const groups = {
   svg: svgSpecs,
   "image-art": imageArtSpecs,
   "image-review": imageReviewSpecs,
+  latex: latexSpecs,
   photo: photoSpecs,
   "icon-kit": iconSpecs,
   "image-meta": metaSpecs,
