@@ -4,7 +4,7 @@ import { openPdf, type PdfDoc } from "@/core/engines/pdf-render"
 import { useRenderedPage } from "./use-rendered-page"
 import { Button } from "../ui/button"
 import { Card } from "../ui/card"
-function Tile({ doc, i }: { doc: PdfDoc; i: number }) {
+export function PageThumbnail({ doc, i }: { doc: PdfDoc; i: number }) {
   const [scale, setScale] = useState<number | null>(null)
   useEffect(() => {
     let active = true
@@ -70,7 +70,7 @@ export function LayoutPreview({ blob }: { blob: Blob | undefined }) {
         <>
           <div>
             {Array.from({ length: Math.min(doc.numPages, limit) }, (_, i) => (
-              <Tile key={i} doc={doc} i={i + 1} />
+              <PageThumbnail key={i} doc={doc} i={i + 1} />
             ))}
           </div>
           {limit < doc.numPages && (

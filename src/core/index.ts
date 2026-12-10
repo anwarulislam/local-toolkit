@@ -100,6 +100,7 @@ const engines: Record<Group, () => Promise<Engine>> = {
     (await import("./engines/image-review")).runImageReview,
   latex: async () => (await import("./engines/latex")).runLatex,
   "pdf-review": async () => (await import("./engines/pdf-review")).runPdfReview,
+  "pdf-edit": async () => (await import("./engines/pdf-edit")).runPdfEdit,
   photo: async () => (await import("./engines/photo")).runPhoto,
   "icon-kit": async () => (await import("./engines/icon-kit")).runIconKit,
   "image-meta": async () => (await import("./engines/image-meta")).runMeta,

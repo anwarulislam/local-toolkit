@@ -11,6 +11,7 @@ import { imageArtSpecs } from "./engines/image-art-specs"
 import { imageReviewSpecs } from "./engines/image-review-specs"
 import { latexSpecs } from "./engines/latex-specs"
 import { pdfReviewSpecs } from "./engines/pdf-review-specs"
+import { editSpecs } from "./engines/pdf-edit-specs"
 import { photoSpecs } from "./engines/photo-specs"
 import { iconSpecs } from "./engines/icon-kit-specs"
 import { metaSpecs } from "./engines/image-meta-specs"
@@ -97,6 +98,7 @@ export const groups = {
   "image-review": imageReviewSpecs,
   latex: latexSpecs,
   "pdf-review": pdfReviewSpecs,
+  "pdf-edit": editSpecs,
   photo: photoSpecs,
   "icon-kit": iconSpecs,
   "image-meta": metaSpecs,

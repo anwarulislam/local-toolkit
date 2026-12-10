@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**536 of 549 tools implemented · 13 remaining.**
+**543 of 549 tools implemented · 6 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -114,11 +114,11 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### PDF
 
-55 of 62 implemented.
+62 of 62 implemented.
 
 - [x] Images to PDF (`images-to-pdf`)
-- [ ] PDF Editor (`pdf-editor`)
-- [ ] PDF Studio (`pdf-studio`)
+- [x] PDF Editor (`pdf-editor`)
+- [x] PDF Studio (`pdf-studio`)
 - [x] PDF Viewer (`pdf-viewer`)
 - [x] Compress PDF (`pdf-compress`)
 - [x] Merge PDF (`pdf-merge`)
@@ -129,9 +129,9 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] Rotate Pages (`pdf-rotate`)
 - [x] Duplicate Pages (`pdf-duplicate`)
 - [x] Reverse Pages (`pdf-reverse`)
-- [ ] Page Organizer (`pdf-organizer`)
-- [ ] PDF Annotator (`pdf-annotate`)
-- [ ] Sign PDF (`pdf-sign`)
+- [x] Page Organizer (`pdf-organizer`)
+- [x] PDF Annotator (`pdf-annotate`)
+- [x] Sign PDF (`pdf-sign`)
 - [x] PDF to Images (`pdf-to-images`)
 - [x] PDF to Text (`pdf-to-text`)
 - [x] PDF Metadata (`pdf-inspector`)
@@ -141,9 +141,9 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] Add Page Numbers (`pdf-page-numbers`)
 - [x] Extract PDF Images (`pdf-images`)
 - [x] PDF Screenshot (`pdf-screenshot`)
-- [ ] Remove Pages by Range (`pdf-delete-blank`)
+- [x] Remove Pages by Range (`pdf-delete-blank`)
 - [x] Compare PDFs (`pdf-compare`)
-- [ ] Redact PDF (secure) (`pdf-redact`)
+- [x] Redact PDF (secure) (`pdf-redact`)
 - [x] PDF Header & Footer (`pdf-header-footer`)
 - [x] Add Date to PDF (`pdf-add-date`)
 - [x] Bates Numbering (`pdf-bates`)
