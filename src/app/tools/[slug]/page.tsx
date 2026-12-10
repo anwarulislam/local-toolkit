@@ -94,6 +94,7 @@ import { LatexPage } from "@/components/editors/latex-page"
 import { PdfReviewPage } from "@/components/pdf/review-page"
 import { PdfEditPage } from "@/components/pdf/edit-page"
 import { FontPage } from "@/components/design/fonts-page"
+import { GradientPage } from "@/components/design/gradient-page"
 import { Workspace } from "@/components/workspace"
 import { notFound } from "next/navigation"
 export const dynamicParams = false
@@ -124,6 +125,7 @@ export default async function Tool({ params }: Props) {
   if (group === "pdf-review") return <PdfReviewPage key={slug} id={slug} />
   if (group === "pdf-edit") return <PdfEditPage key={slug} id={slug} />
   if (group === "font") return <FontPage key={slug} id={slug} />
+  if (group === "gradient") return <GradientPage key={slug} id={slug} />
   if (group === "sql-build") return <SqlBuildPage id={slug} key={slug} />
   if (group === "git-tools") return <GitToolsPage id={slug} key={slug} />
   if (group === "reference") return <ReferenceRoutes id={slug} key={slug} />

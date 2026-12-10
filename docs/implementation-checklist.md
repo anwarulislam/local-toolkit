@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**545 of 549 tools implemented · 4 remaining.**
+**546 of 549 tools implemented · 3 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -373,11 +373,11 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### Design
 
-30 of 33 implemented.
+31 of 33 implemented.
 
 - [x] Color Picker (`color-tools`)
 - [x] Palette Generator (`palette-generator`)
-- [ ] Gradient Generator (`gradient-generator`)
+- [x] Gradient Generator (`gradient-generator`)
 - [ ] Shadow Generator (`css-shadow`)
 - [ ] Border Radius (`border-radius`)
 - [x] Contrast Checker (`contrast-checker`)
