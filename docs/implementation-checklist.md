@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**515 of 549 tools implemented · 34 remaining.**
+**519 of 549 tools implemented · 30 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -23,7 +23,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### Images
 
-74 of 86 implemented.
+77 of 86 implemented.
 
 - [x] Photo Editor (`photo-editor`)
 - [x] Screenshot Studio (`screenshot-studio`)
@@ -43,8 +43,8 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] Image Splitter (`image-split`)
 - [x] Image Combiner (`image-combine`)
 - [x] Contact Sheet (`contact-sheet`)
-- [ ] Color Extractor (`color-extractor`)
-- [ ] Palette from Image (`image-palette`)
+- [x] Color Extractor (`color-extractor`)
+- [x] Palette from Image (`image-palette`)
 - [x] Image Dimensions (`image-dimensions`)
 - [ ] Image Compare (`image-compare`)
 - [ ] Image Watermark (`image-watermark`)
@@ -69,7 +69,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] Gamma Correction (`gamma-correction`)
 - [x] Hue Shift (`hue-shift`)
 - [x] Solarize (`solarize-image`)
-- [ ] Color Blindness Check (Image) (`image-color-blindness`)
+- [x] Color Blindness Check (Image) (`image-color-blindness`)
 - [ ] Image Viewer (`image-viewer`)
 - [x] Rotate, Flip & Crop (Batch) (`image-transform`)
 - [x] Image Flipper (`image-flip`)
@@ -373,7 +373,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### Design
 
-23 of 33 implemented.
+24 of 33 implemented.
 
 - [x] Color Picker (`color-tools`)
 - [x] Palette Generator (`palette-generator`)
@@ -398,7 +398,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] CSS Noise Generator (`css-noise-generator`)
 - [x] CSS clamp() Generator (`clamp-generator`)
 - [x] Responsive Font Calculator (`responsive-font-calculator`)
-- [ ] Color Blindness Simulator (`color-blindness-simulator`)
+- [x] Color Blindness Simulator (`color-blindness-simulator`)
 - [x] Background Generator (`background-generator`)
 - [x] Mesh Gradient Generator (`mesh-gradient-generator`)
 - [x] Pattern Generator (`pattern-generator`)

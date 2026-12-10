@@ -92,6 +92,8 @@ const engines: Record<Group, () => Promise<Engine>> = {
   office: async () => (await import("./engines/office")).runOffice,
   print: async () => (await import("./engines/print")).runPrint,
   colors: async () => (await import("./engines/colors")).runColors,
+  "image-colors": async () =>
+    (await import("./engines/image-colors")).runImageColors,
   photo: async () => (await import("./engines/photo")).runPhoto,
   "icon-kit": async () => (await import("./engines/icon-kit")).runIconKit,
   "image-meta": async () => (await import("./engines/image-meta")).runMeta,
