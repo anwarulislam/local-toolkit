@@ -87,6 +87,8 @@ const engines: Record<Group, () => Promise<Engine>> = {
   folder: async () => (await import("./engines/folder")).runFolder,
   archive: async () => (await import("./engines/archive")).runArchive,
   rename: async () => (await import("./engines/rename")).runRename,
+  "pdf-protection": async () =>
+    (await import("./engines/pdf-protection")).runProtection,
   photo: async () => (await import("./engines/photo")).runPhoto,
   "icon-kit": async () => (await import("./engines/icon-kit")).runIconKit,
   "image-meta": async () => (await import("./engines/image-meta")).runMeta,

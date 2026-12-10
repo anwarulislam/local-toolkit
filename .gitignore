@@ -14,3 +14,4 @@ next-env.d.ts
 public/vendor/pdfjs/
 
 public/vendor/soundtouch/
+public/vendor/qpdf/

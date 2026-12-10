@@ -30,6 +30,29 @@ export async function runInChromium(
     await page.context().route("**/*", async (route) => {
       const u = route.request().url()
       const requested = new URL(u)
+      const pdfAssets: Record<string, string> = {
+        "/workers/pdf-protection.js": new URL(
+          "../public/workers/pdf-protection.js",
+          import.meta.url,
+        ).href,
+        "/vendor/qpdf/qpdf.js": import.meta.resolve("@neslinesli93/qpdf-wasm"),
+        "/vendor/qpdf/qpdf.wasm": new URL(
+          "qpdf.wasm",
+          import.meta.resolve("@neslinesli93/qpdf-wasm"),
+        ).href,
+      }
+      if (
+        requested.origin === "http://localhost" &&
+        Object.hasOwn(pdfAssets, requested.pathname)
+      ) {
+        const file = Bun.file(fileURLToPath(pdfAssets[requested.pathname]))
+        return route.fulfill({
+          contentType: requested.pathname.endsWith(".wasm")
+            ? "application/wasm"
+            : "text/javascript",
+          body: Buffer.from(await file.arrayBuffer()),
+        })
+      }
       if (
         requested.origin === "http://localhost" &&
         requested.pathname.startsWith("/vendor/pdfjs/")

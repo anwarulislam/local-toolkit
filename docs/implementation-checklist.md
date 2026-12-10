@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**503 of 548 tools implemented · 45 remaining.**
+**507 of 548 tools implemented · 41 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -114,7 +114,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### PDF
 
-42 of 61 implemented.
+46 of 61 implemented.
 
 - [x] Images to PDF (`images-to-pdf`)
 - [ ] PDF Editor (`pdf-editor`)
@@ -167,10 +167,10 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] PDF to JPG (`pdf-to-jpg`)
 - [x] PDF to PNG (`pdf-to-png`)
 - [x] Extract Odd or Even Pages (`pdf-extract-odd-even`)
-- [ ] Unlock PDF (`pdf-unlock`)
-- [ ] Protect PDF (`pdf-protect`)
-- [ ] Change PDF Password (`pdf-change-password`)
-- [ ] Restrict PDF Permissions (`pdf-restrict`)
+- [x] Unlock PDF (`pdf-unlock`)
+- [x] Protect PDF (`pdf-protect`)
+- [x] Change PDF Password (`pdf-change-password`)
+- [x] Restrict PDF Permissions (`pdf-restrict`)
 - [x] N-up PDF (Pages per Sheet) (`pdf-n-up`)
 - [x] PDF Booklet Maker (`pdf-booklet`)
 - [x] Crop PDF (`pdf-crop`)
