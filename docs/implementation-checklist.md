@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**523 of 549 tools implemented · 26 remaining.**
+**528 of 549 tools implemented · 21 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -23,7 +23,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### Images
 
-77 of 86 implemented.
+82 of 86 implemented.
 
 - [x] Photo Editor (`photo-editor`)
 - [x] Screenshot Studio (`screenshot-studio`)
@@ -47,7 +47,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] Palette from Image (`image-palette`)
 - [x] Image Dimensions (`image-dimensions`)
 - [ ] Image Compare (`image-compare`)
-- [ ] Image Watermark (`image-watermark`)
+- [x] Image Watermark (`image-watermark`)
 - [x] Image Filters (`image-filters`)
 - [x] Image Effects (`image-effects`)
 - [x] Grayscale Image (`grayscale-image`)
@@ -104,12 +104,12 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] Remove White Background (`remove-white-background`)
 - [x] Signature Extractor (`signature-extractor`)
 - [x] Green Screen Remover (`green-screen-remover`)
-- [ ] Meme Generator (`meme-generator`)
-- [ ] Add Caption to Image (`add-caption`)
+- [x] Meme Generator (`meme-generator`)
+- [x] Add Caption to Image (`add-caption`)
 - [x] Add Text to Image (`add-text-to-image`)
-- [ ] Image to ASCII Art (`image-to-ascii`)
+- [x] Image to ASCII Art (`image-to-ascii`)
 - [x] Sprite Sheet Generator (`sprite-sheet-generator`)
-- [ ] Placeholder Image Generator (`placeholder-image`)
+- [x] Placeholder Image Generator (`placeholder-image`)
 - [x] Image to Base64 (`image-to-base64`)
 
 ### PDF
