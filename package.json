@@ -32,6 +32,7 @@
     "@scure/bip39": "^2.4.0",
     "@tailwindcss/postcss": "4.3.5",
     "@tanstack/react-virtual": "^3.14.32",
+    "@zip.js/zip.js": "^2.25.1",
     "bowser": "^2.15.1",
     "change-case": "5.4.4",
     "class-variance-authority": "0.7.1",

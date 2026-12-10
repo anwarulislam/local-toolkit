@@ -80,6 +80,7 @@ import { EffectsWorkspace } from "@/components/effects-workspace"
 import { liveIds, lookupTool } from "@/core/manifest"
 import { byId } from "@/catalog"
 import { FolderOverview } from "@/components/files/overview"
+import { ArchivePage } from "@/components/files/archive"
 import { Workspace } from "@/components/workspace"
 import { notFound } from "next/navigation"
 export const dynamicParams = false
@@ -96,6 +97,7 @@ export default async function Tool({ params }: Props) {
   if (!t || !liveIds.includes(slug)) notFound()
   const { group } = lookupTool(slug)
   if (group === "folder") return <FolderOverview key={slug} id={slug} />
+  if (group === "archive") return <ArchivePage key={slug} id={slug} />
   if (group === "sql-build") return <SqlBuildPage id={slug} key={slug} />
   if (group === "git-tools") return <GitToolsPage id={slug} key={slug} />
   if (group === "reference") return <ReferenceRoutes id={slug} key={slug} />
