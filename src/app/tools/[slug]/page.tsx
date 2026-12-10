@@ -87,6 +87,7 @@ import { OfficePage } from "@/components/pdf/office-page"
 import { PrintPage } from "@/components/pdf/print-page"
 import { ColorsPage } from "@/components/design/colors-page"
 import { ImageColorsPage } from "@/components/design/image-colors"
+import { SvgPage } from "@/components/design/svg-page"
 import { Workspace } from "@/components/workspace"
 import { notFound } from "next/navigation"
 export const dynamicParams = false
@@ -110,6 +111,7 @@ export default async function Tool({ params }: Props) {
   if (group === "print") return <PrintPage key={slug} id={slug} />
   if (group === "colors") return <ColorsPage key={slug} id={slug} />
   if (group === "image-colors") return <ImageColorsPage key={slug} id={slug} />
+  if (group === "svg") return <SvgPage key={slug} id={slug} />
   if (group === "sql-build") return <SqlBuildPage id={slug} key={slug} />
   if (group === "git-tools") return <GitToolsPage id={slug} key={slug} />
   if (group === "reference") return <ReferenceRoutes id={slug} key={slug} />

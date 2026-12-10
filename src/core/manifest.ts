@@ -6,6 +6,7 @@ import { officeSpecs } from "./engines/office-specs"
 import { printSpecs } from "./engines/print-specs"
 import { colorSpecs } from "./engines/colors-specs"
 import { imageColorSpecs } from "./engines/image-colors-specs"
+import { svgSpecs } from "./engines/svg-specs"
 import { photoSpecs } from "./engines/photo-specs"
 import { iconSpecs } from "./engines/icon-kit-specs"
 import { metaSpecs } from "./engines/image-meta-specs"
@@ -87,6 +88,7 @@ export const groups = {
   print: printSpecs,
   colors: colorSpecs,
   "image-colors": imageColorSpecs,
+  svg: svgSpecs,
   photo: photoSpecs,
   "icon-kit": iconSpecs,
   "image-meta": metaSpecs,

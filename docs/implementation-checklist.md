@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**519 of 549 tools implemented · 30 remaining.**
+**523 of 549 tools implemented · 26 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -373,7 +373,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### Design
 
-24 of 33 implemented.
+28 of 33 implemented.
 
 - [x] Color Picker (`color-tools`)
 - [x] Palette Generator (`palette-generator`)
@@ -384,10 +384,10 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] Type Scale (`type-scale`)
 - [ ] Font Pairing (`font-pairing`)
 - [ ] Font Preview (`font-inspector`)
-- [ ] SVG Viewer (`svg-tools`)
-- [ ] SVG Optimizer (`svg-optimizer`)
-- [ ] SVG to PNG (`svg-to-png`)
-- [ ] SVG Inspector (`svg-inspector`)
+- [x] SVG Viewer (`svg-tools`)
+- [x] SVG Optimizer (`svg-optimizer`)
+- [x] SVG to PNG (`svg-to-png`)
+- [x] SVG Inspector (`svg-inspector`)
 - [x] Spacing Calculator (`spacing-calculator`)
 - [x] Text Shadow Generator (`text-shadow-generator`)
 - [x] Glassmorphism Generator (`glassmorphism-generator`)
