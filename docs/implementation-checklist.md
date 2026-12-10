@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**547 of 549 tools implemented · 2 remaining.**
+**549 of 549 tools implemented · 0 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -14,7 +14,7 @@ A checked tool has a registered processing engine and a workspace in the static 
 - [x] Remove the duplicate submenu heading and keep command-palette selection immediate.
 - [x] Use shadcn form controls and pair sliders with number fields in adjustable tool inspectors.
 - [x] Cover the reference tool catalog in the local browser research notes.
-- [ ] Finish the unchecked tool workspaces below.
+- [x] Implement every catalog tool workspace.
 - [ ] Complete a final visual, interaction and accessibility review across all tools.
 
 ## Tool inventory
@@ -373,13 +373,13 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### Design
 
-31 of 33 implemented.
+33 of 33 implemented.
 
 - [x] Color Picker (`color-tools`)
 - [x] Palette Generator (`palette-generator`)
 - [x] Gradient Generator (`gradient-generator`)
-- [ ] Shadow Generator (`css-shadow`)
-- [ ] Border Radius (`border-radius`)
+- [x] Shadow Generator (`css-shadow`)
+- [x] Border Radius (`border-radius`)
 - [x] Contrast Checker (`contrast-checker`)
 - [x] Type Scale (`type-scale`)
 - [x] Font Pairing (`font-pairing`)

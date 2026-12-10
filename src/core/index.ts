@@ -104,6 +104,7 @@ const engines: Record<Group, () => Promise<Engine>> = {
   font: async () => (await import("./engines/font")).runFont,
   gradient: async () => (await import("./engines/gradient")).runGradient,
   "code-image": async () => (await import("./engines/code-image")).runCodeImage,
+  "box-style": async () => (await import("./engines/box-style")).runBoxStyle,
   photo: async () => (await import("./engines/photo")).runPhoto,
   "icon-kit": async () => (await import("./engines/icon-kit")).runIconKit,
   "image-meta": async () => (await import("./engines/image-meta")).runMeta,

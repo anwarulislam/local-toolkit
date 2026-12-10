@@ -20,7 +20,7 @@ export function implementationChecklist() {
     "- [x] Remove the duplicate submenu heading and keep command-palette selection immediate.",
     "- [x] Use shadcn form controls and pair sliders with number fields in adjustable tool inspectors.",
     "- [x] Cover the reference tool catalog in the local browser research notes.",
-    "- [ ] Finish the unchecked tool workspaces below.",
+    `- [${ready.size === tools.length ? "x" : " "}] Implement every catalog tool workspace.`,
     "- [ ] Complete a final visual, interaction and accessibility review across all tools.",
     "",
     "## Tool inventory",
