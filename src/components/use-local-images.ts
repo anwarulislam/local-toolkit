@@ -7,7 +7,12 @@ import { rememberFile } from "./use-library"
 export function useLocalImages(id: string, single = false) {
   return useLocalFiles(id, single, "image/")
 }
-export function useLocalFiles(id: string, single: boolean, prefix: string) {
+export function useLocalFiles(
+  id: string,
+  single: boolean,
+  prefix: string,
+  metadataOnly = false,
+) {
   const [state, set] = useState<{
       files: File[]
       index: number
@@ -20,7 +25,8 @@ export function useLocalFiles(id: string, single: boolean, prefix: string) {
       H("")
       set((s) => {
         try {
-          checkBatchSize(single ? added.slice(0, 1) : [...s.files, ...added])
+          if (!metadataOnly)
+            checkBatchSize(single ? added.slice(0, 1) : [...s.files, ...added])
           return {
             files: single ? added.slice(0, 1) : [...s.files, ...added],
             index: single ? 0 : s.files.length ? s.index : 0,
@@ -33,9 +39,9 @@ export function useLocalFiles(id: string, single: boolean, prefix: string) {
           }
         }
       })
-      void rememberFile(added[0], id)
+      if (!metadataOnly) void rememberFile(added[0], id)
     },
-    [id, single],
+    [id, single, metadataOnly],
   )
   useEffect(() => {
     const take = () => {
