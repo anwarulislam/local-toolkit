@@ -3,6 +3,7 @@ import { archiveSpecs } from "./engines/archive-specs"
 import { renameSpecs } from "./engines/rename-specs"
 import { protectionSpecs } from "./engines/pdf-protection-specs"
 import { officeSpecs } from "./engines/office-specs"
+import { printSpecs } from "./engines/print-specs"
 import { photoSpecs } from "./engines/photo-specs"
 import { iconSpecs } from "./engines/icon-kit-specs"
 import { metaSpecs } from "./engines/image-meta-specs"
@@ -81,6 +82,7 @@ export const groups = {
   rename: renameSpecs,
   "pdf-protection": protectionSpecs,
   office: officeSpecs,
+  print: printSpecs,
   photo: photoSpecs,
   "icon-kit": iconSpecs,
   "image-meta": metaSpecs,

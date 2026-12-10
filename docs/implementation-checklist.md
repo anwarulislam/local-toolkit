@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**510 of 549 tools implemented · 39 remaining.**
+**513 of 549 tools implemented · 36 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -114,7 +114,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### PDF
 
-49 of 62 implemented.
+52 of 62 implemented.
 
 - [x] Images to PDF (`images-to-pdf`)
 - [ ] PDF Editor (`pdf-editor`)
@@ -155,12 +155,12 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] PDF Font Inspector (`pdf-fonts`)
 - [x] PDF Attachment Extractor (`pdf-attachments`)
 - [x] PDF Color Space Inspector (`pdf-color-space`)
-- [ ] Text to PDF (`text-to-pdf`)
-- [ ] Markdown to PDF (`markdown-to-pdf`)
+- [x] Text to PDF (`text-to-pdf`)
+- [x] Markdown to PDF (`markdown-to-pdf`)
 - [x] Word to PDF (`docx-to-pdf`)
 - [x] PowerPoint to PDF (`pptx-to-pdf`)
 - [x] Excel to PDF (`xlsx-to-pdf`)
-- [ ] HTML to PDF (`html-to-pdf`)
+- [x] HTML to PDF (`html-to-pdf`)
 - [x] PDF Word Counter (`pdf-word-counter`)
 - [x] PDF to HTML (`pdf-to-html`)
 - [x] PDF Presentation Mode (`pdf-presentation`)
