@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**528 of 549 tools implemented · 21 remaining.**
+**532 of 549 tools implemented · 17 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -23,7 +23,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### Images
 
-82 of 86 implemented.
+86 of 86 implemented.
 
 - [x] Photo Editor (`photo-editor`)
 - [x] Screenshot Studio (`screenshot-studio`)
@@ -38,15 +38,15 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] Batch Resize (`batch-resize`)
 - [x] Batch Converter (`batch-convert`)
 - [x] Batch Compressor (`batch-compress`)
-- [ ] Blur & Redact (`image-redact`)
-- [ ] Pixelate (`image-pixelate`)
+- [x] Blur & Redact (`image-redact`)
+- [x] Pixelate (`image-pixelate`)
 - [x] Image Splitter (`image-split`)
 - [x] Image Combiner (`image-combine`)
 - [x] Contact Sheet (`contact-sheet`)
 - [x] Color Extractor (`color-extractor`)
 - [x] Palette from Image (`image-palette`)
 - [x] Image Dimensions (`image-dimensions`)
-- [ ] Image Compare (`image-compare`)
+- [x] Image Compare (`image-compare`)
 - [x] Image Watermark (`image-watermark`)
 - [x] Image Filters (`image-filters`)
 - [x] Image Effects (`image-effects`)
@@ -70,7 +70,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] Hue Shift (`hue-shift`)
 - [x] Solarize (`solarize-image`)
 - [x] Color Blindness Check (Image) (`image-color-blindness`)
-- [ ] Image Viewer (`image-viewer`)
+- [x] Image Viewer (`image-viewer`)
 - [x] Rotate, Flip & Crop (Batch) (`image-transform`)
 - [x] Image Flipper (`image-flip`)
 - [x] Batch Rotate (`batch-rotate`)

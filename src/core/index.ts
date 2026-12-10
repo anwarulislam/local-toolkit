@@ -96,6 +96,8 @@ const engines: Record<Group, () => Promise<Engine>> = {
     (await import("./engines/image-colors")).runImageColors,
   svg: async () => (await import("./engines/svg")).runSvg,
   "image-art": async () => (await import("./engines/image-art")).runImageArt,
+  "image-review": async () =>
+    (await import("./engines/image-review")).runImageReview,
   photo: async () => (await import("./engines/photo")).runPhoto,
   "icon-kit": async () => (await import("./engines/icon-kit")).runIconKit,
   "image-meta": async () => (await import("./engines/image-meta")).runMeta,
