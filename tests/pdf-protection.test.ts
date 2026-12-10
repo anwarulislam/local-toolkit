@@ -15,7 +15,11 @@ test("encrypted PDF password and permissions survive a qpdf round trip", async (
   const o = Object.fromEntries(
     describeTool("pdf-restrict").fields.map((f) => [f.key, f.initial]),
   )
-  q.FS.writeFile("/input.pdf", await doc.save())
+  const fs = q.FS as typeof q.FS & {
+    writeFile(path: string, bytes: Uint8Array): void
+    unlink(path: string): void
+  }
+  fs.writeFile("/input.pdf", await doc.save())
   expect(
     q.callMain(
       protectionArgs("pdf-restrict", {
@@ -29,8 +33,8 @@ test("encrypted PDF password and permissions survive a qpdf round trip", async (
   expect(
     (await PDFDocument.load(cipher, { ignoreEncryption: true })).isEncrypted,
   ).toBe(true)
-  q.FS.unlink("/output.pdf")
-  q.FS.writeFile("/input.pdf", cipher)
+  fs.unlink("/output.pdf")
+  fs.writeFile("/input.pdf", cipher)
   expect(q.callMain(protectionArgs("pdf-unlock", { current: "reader" }))).toBe(
     0,
   )

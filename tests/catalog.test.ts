@@ -6,7 +6,7 @@ import { liveIds } from "../src/core/manifest"
 
 test("catalog has unique tools, valid owners and resolvable memberships", () => {
   const ids = new Set(catalog.tools.map((t) => t.id))
-  expect(ids.size).toBe(548)
+  expect(ids.size).toBe(549)
   expect(catalog.tools.length).toBe(ids.size)
   expect(catalog.collections.map((c) => c.id)).toEqual(categories)
   for (const collection of catalog.collections)

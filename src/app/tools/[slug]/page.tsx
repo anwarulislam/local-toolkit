@@ -83,6 +83,7 @@ import { FolderOverview } from "@/components/files/overview"
 import { ArchivePage } from "@/components/files/archive"
 import { RenamePage } from "@/components/files/rename"
 import { ProtectionPage } from "@/components/pdf/protection-page"
+import { OfficePage } from "@/components/pdf/office-page"
 import { Workspace } from "@/components/workspace"
 import { notFound } from "next/navigation"
 export const dynamicParams = false
@@ -102,6 +103,7 @@ export default async function Tool({ params }: Props) {
   if (group === "archive") return <ArchivePage key={slug} id={slug} />
   if (group === "rename") return <RenamePage key={slug} id={slug} />
   if (group === "pdf-protection") return <ProtectionPage key={slug} id={slug} />
+  if (group === "office") return <OfficePage key={slug} id={slug} />
   if (group === "sql-build") return <SqlBuildPage id={slug} key={slug} />
   if (group === "git-tools") return <GitToolsPage id={slug} key={slug} />
   if (group === "reference") return <ReferenceRoutes id={slug} key={slug} />

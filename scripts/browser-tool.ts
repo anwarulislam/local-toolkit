@@ -30,6 +30,27 @@ export async function runInChromium(
     await page.context().route("**/*", async (route) => {
       const u = route.request().url()
       const requested = new URL(u)
+      if (
+        requested.origin === "http://localhost" &&
+        [
+          "/workers/office.js",
+          "/vendor/office/oxidocs_wasm.js",
+          "/vendor/office/engine.bin",
+        ].includes(requested.pathname)
+      ) {
+        const file = Bun.file(
+          fileURLToPath(
+            new URL("../public" + requested.pathname, import.meta.url),
+          ),
+        )
+        if (!(await file.exists())) return route.abort()
+        return route.fulfill({
+          contentType: requested.pathname.endsWith(".js")
+            ? "text/javascript"
+            : "application/octet-stream",
+          body: Buffer.from(await file.arrayBuffer()),
+        })
+      }
       const pdfAssets: Record<string, string> = {
         "/workers/pdf-protection.js": new URL(
           "../public/workers/pdf-protection.js",
