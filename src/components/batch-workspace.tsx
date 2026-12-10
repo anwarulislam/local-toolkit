@@ -175,6 +175,7 @@ export function BatchWorkspace({ id }: { id: string }) {
     a.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
+  const showSavings = id === "batch-compress" || id === "batch-images"
   const status = busy
     ? `Processed ${items.length} of ${entries.length}`
     : result
@@ -329,7 +330,11 @@ export function BatchWorkspace({ id }: { id: string }) {
           <FilePicker
             image
             multiple
-            title="Drop images here"
+            title={
+              id === "batch-images"
+                ? "Drop images to process in bulk"
+                : "Drop images here"
+            }
             label="Choose batch images"
             description="Select PNG, JPEG, WebP, AVIF, GIF or BMP files. Your images stay on this device."
             accept={spec.accept}
@@ -355,7 +360,7 @@ export function BatchWorkspace({ id }: { id: string }) {
                       <small className="block break-words">
                         {item?.error ??
                           (item?.output
-                            ? `${item.output} · ${item.dimensions} · ${item.bytes} bytes${id === "batch-compress" ? " · " + byteChange(file.size, item.bytes!) : ""}`
+                            ? `${item.output} · ${item.dimensions} · ${item.bytes} bytes${showSavings ? " · " + byteChange(file.size, item.bytes!) : ""}`
                             : `${file.size} bytes · Queued`)}
                       </small>
                     </div>
@@ -387,7 +392,7 @@ export function BatchWorkspace({ id }: { id: string }) {
                 )
               })}
             </ol>
-            {result && id === "batch-compress" && (
+            {result && showSavings && (
               <p role="status">
                 The exported images are{" "}
                 {byteChange(
