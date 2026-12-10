@@ -16,7 +16,7 @@ export function useObjectUrl(blob?: Blob | null) {
     setPair({ blob, url })
     return () => URL.revokeObjectURL(url)
   }, [blob])
-  return pair?.blob === blob ? pair?.url : ""
+  return pair && pair.blob === blob ? pair.url : ""
 }
 export function useImageJob(id: string, options: Options, allowBlank = false) {
   const [file, setFile] = useState<File | null>(null),

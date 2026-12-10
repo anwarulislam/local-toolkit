@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**533 of 549 tools implemented · 16 remaining.**
+**536 of 549 tools implemented · 13 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -114,13 +114,13 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### PDF
 
-52 of 62 implemented.
+55 of 62 implemented.
 
 - [x] Images to PDF (`images-to-pdf`)
 - [ ] PDF Editor (`pdf-editor`)
 - [ ] PDF Studio (`pdf-studio`)
 - [x] PDF Viewer (`pdf-viewer`)
-- [ ] Compress PDF (`pdf-compress`)
+- [x] Compress PDF (`pdf-compress`)
 - [x] Merge PDF (`pdf-merge`)
 - [x] Split PDF (`pdf-split`)
 - [x] Extract Pages (`pdf-extract`)
@@ -139,10 +139,10 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] PDF Size Analyzer (`pdf-size-analyzer`)
 - [x] Add Watermark (`pdf-watermark`)
 - [x] Add Page Numbers (`pdf-page-numbers`)
-- [ ] Extract PDF Images (`pdf-images`)
+- [x] Extract PDF Images (`pdf-images`)
 - [x] PDF Screenshot (`pdf-screenshot`)
 - [ ] Remove Pages by Range (`pdf-delete-blank`)
-- [ ] Compare PDFs (`pdf-compare`)
+- [x] Compare PDFs (`pdf-compare`)
 - [ ] Redact PDF (secure) (`pdf-redact`)
 - [x] PDF Header & Footer (`pdf-header-footer`)
 - [x] Add Date to PDF (`pdf-add-date`)

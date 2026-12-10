@@ -91,6 +91,7 @@ import { SvgPage } from "@/components/design/svg-page"
 import { ImageArtPage } from "@/components/image-art/page"
 import { ImageReviewPage } from "@/components/image-art/review"
 import { LatexPage } from "@/components/editors/latex-page"
+import { PdfReviewPage } from "@/components/pdf/review-page"
 import { Workspace } from "@/components/workspace"
 import { notFound } from "next/navigation"
 export const dynamicParams = false
@@ -118,6 +119,7 @@ export default async function Tool({ params }: Props) {
   if (group === "image-art") return <ImageArtPage key={slug} id={slug} />
   if (group === "image-review") return <ImageReviewPage key={slug} id={slug} />
   if (group === "latex") return <LatexPage key={slug} id={slug} />
+  if (group === "pdf-review") return <PdfReviewPage key={slug} id={slug} />
   if (group === "sql-build") return <SqlBuildPage id={slug} key={slug} />
   if (group === "git-tools") return <GitToolsPage id={slug} key={slug} />
   if (group === "reference") return <ReferenceRoutes id={slug} key={slug} />
