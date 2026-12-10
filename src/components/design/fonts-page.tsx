@@ -1,5 +1,5 @@
 "use client"
-import "@fontsource-variable/inter/latin.css"
+import "@fontsource-variable/inter/wght.css"
 import { useRef, useState, useEffect } from "react"
 import { describeTool, type Options } from "@/core"
 import { family, pairCss, fontInfo } from "@/core/engines/font"

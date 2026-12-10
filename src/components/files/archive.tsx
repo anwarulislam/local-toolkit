@@ -93,10 +93,30 @@ function ArchiveContents({
             const parts = archivePath(entries[i].name)
             for (const part of parts.slice(0, -1))
               parent = await parent.getDirectoryHandle(part, { create: true })
-            const handle = await parent.getFileHandle(parts.at(-1)!, {
-                create: true,
-              }),
-              stream = await handle.createWritable()
+            const filename = parts.at(-1)!
+            const dot = filename.lastIndexOf(".")
+            const stem = dot > 0 ? filename.slice(0, dot) : filename
+            const ext = dot > 0 ? filename.slice(dot) : ""
+            let target = filename
+            for (let suffix = 2; ; suffix++) {
+              try {
+                await parent.getFileHandle(target)
+              } catch (error) {
+                if (
+                  error instanceof DOMException &&
+                  error.name === "NotFoundError"
+                )
+                  break
+                if (!(
+                  error instanceof DOMException &&
+                  error.name === "TypeMismatchError"
+                ))
+                  throw error
+              }
+              target = stem + " (" + suffix + ")" + ext
+            }
+            const handle = await parent.getFileHandle(target, { create: true })
+            const stream = await handle.createWritable()
             await stream.write(r.value)
             await stream.close()
           } else downloadResult(r.value, r.mime, r.filename)

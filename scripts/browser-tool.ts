@@ -31,8 +31,20 @@ export async function runInChromium(
       const u = route.request().url()
       const requested = new URL(u)
       if (
+        id === "latex-editor" &&
+        route.request().method() === "GET" &&
+        requested.origin === "https://packages.siglum.org" &&
+        /^\/releases\/tl2026-0cc2592f50103429\/(?:wasm\/busytex\.(?:js|wasm)|bundles\/[a-z0-9-]+\.(?:meta\.json|raw|data\.gz)|bundles\/(?:bundles|file-manifest|package-deps)\.json)$/.test(
+          requested.pathname,
+        ) &&
+        !requested.search
+      )
+        return route.continue()
+      if (
         requested.origin === "http://localhost" &&
         [
+          "/vendor/tex/index.js",
+          "/vendor/tex/worker.js",
           "/workers/office.js",
           "/vendor/office/oxidocs_wasm.js",
           "/vendor/office/engine.bin",

@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import chroma from "chroma-js"
 import { BenchFrame } from "../bench-frame"
 import { Button } from "../ui/button"
@@ -32,14 +32,15 @@ export function ColorsPage({ id }: { id: string }) {
       tell("Clipboard unavailable.")
     }
   }
-  const eye =
-    typeof window !== "undefined"
-      ? (
-          window as Window & {
-            EyeDropper?: new () => { open: () => Promise<{ sRGBHex: string }> }
-          }
-        ).EyeDropper
-      : undefined
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  const eye = mounted
+    ? (
+        window as Window & {
+          EyeDropper?: new () => { open: () => Promise<{ sRGBHex: string }> }
+        }
+      ).EyeDropper
+    : undefined
   function swatches(colors: string[], apply = false) {
     return (
       <div className="flex flex-wrap gap-2">

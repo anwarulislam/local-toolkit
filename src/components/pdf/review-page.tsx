@@ -142,7 +142,9 @@ export function PdfReviewPage({ id }: { id: string }) {
         local.error ||
         local.hint ||
         (compare
-          ? diff[page]?.percent.toFixed(2) + "% of pixels differ"
+          ? diff[page]
+            ? diff[page].percent.toFixed(2) + "% of pixels differ"
+            : "Choose two PDFs to compare."
           : extract && r
             ? images.length + " images extracted"
             : busy

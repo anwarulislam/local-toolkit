@@ -54,7 +54,7 @@ export async function compileTex(
     wasmUrl: release + "/wasm/busytex.wasm",
     jsUrl: release + "/wasm/busytex.js",
     bundlesUrl: release + "/bundles",
-    ctanProxyUrl: release,
+    enableCtan: false,
     workerUrl: "/vendor/tex/worker.js",
     xzwasmUrl: release + "/xzwasm.js",
     onProgress: (stage, detail) => progress?.(stage + " " + detail),
