@@ -85,6 +85,7 @@ import { RenamePage } from "@/components/files/rename"
 import { ProtectionPage } from "@/components/pdf/protection-page"
 import { OfficePage } from "@/components/pdf/office-page"
 import { PrintPage } from "@/components/pdf/print-page"
+import { ColorsPage } from "@/components/design/colors-page"
 import { Workspace } from "@/components/workspace"
 import { notFound } from "next/navigation"
 export const dynamicParams = false
@@ -106,6 +107,7 @@ export default async function Tool({ params }: Props) {
   if (group === "pdf-protection") return <ProtectionPage key={slug} id={slug} />
   if (group === "office") return <OfficePage key={slug} id={slug} />
   if (group === "print") return <PrintPage key={slug} id={slug} />
+  if (group === "colors") return <ColorsPage key={slug} id={slug} />
   if (group === "sql-build") return <SqlBuildPage id={slug} key={slug} />
   if (group === "git-tools") return <GitToolsPage id={slug} key={slug} />
   if (group === "reference") return <ReferenceRoutes id={slug} key={slug} />
