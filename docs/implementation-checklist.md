@@ -15,6 +15,12 @@ A checked tool has a registered processing engine and a workspace in the static 
 - [x] Use shadcn form controls and pair sliders with number fields in adjustable tool inspectors.
 - [x] Cover the reference tool catalog in the local browser research notes.
 - [x] Implement every catalog tool workspace.
+
+## Verification remaining
+
+- [ ] Resolve the File Inspector timeout in the Open files dialog and rerun the full browser suite.
+- [ ] Verify that exported PDF redactions remove the marked text from extraction.
+- [ ] Check PowerPoint chart and table rendering in the exported PDF.
 - [ ] Complete a final visual, interaction and accessibility review across all tools.
 
 ## Tool inventory
