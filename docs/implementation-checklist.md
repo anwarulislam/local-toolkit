@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**546 of 549 tools implemented · 3 remaining.**
+**547 of 549 tools implemented · 2 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Full visual, option-by-option and accessibility parity across the catalog still needs a separate review.
 
@@ -211,7 +211,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 
 ### Developer
 
-90 of 91 implemented.
+91 of 91 implemented.
 
 - [x] Regex Tester (`regex-tester`)
 - [x] Regex Patterns (`regex-library`)
@@ -303,7 +303,7 @@ Run `bun run status:update` after registering a tool to refresh this file. The c
 - [x] IPv6 Calculator (`ipv6-calculator`)
 - [x] IP Address Converter (`ip-converter`)
 - [x] chmod Calculator (`chmod-calculator`)
-- [ ] Code to Image (`code-to-image`)
+- [x] Code to Image (`code-to-image`)
 
 ### Text
 

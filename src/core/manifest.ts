@@ -14,6 +14,7 @@ import { pdfReviewSpecs } from "./engines/pdf-review-specs"
 import { editSpecs } from "./engines/pdf-edit-specs"
 import { fontSpecs } from "./engines/font-specs"
 import { gradientSpecs } from "./engines/gradient-specs"
+import { codeImageSpecs } from "./engines/code-image-specs"
 import { photoSpecs } from "./engines/photo-specs"
 import { iconSpecs } from "./engines/icon-kit-specs"
 import { metaSpecs } from "./engines/image-meta-specs"
@@ -103,6 +104,7 @@ export const groups = {
   "pdf-edit": editSpecs,
   font: fontSpecs,
   gradient: gradientSpecs,
+  "code-image": codeImageSpecs,
   photo: photoSpecs,
   "icon-kit": iconSpecs,
   "image-meta": metaSpecs,
