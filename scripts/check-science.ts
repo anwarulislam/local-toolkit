@@ -21,6 +21,13 @@ export async function checkScience(browser: Browser, url: URL) {
       .locator(".bench-stage strong")
       .filter({ hasText: "6.56167979" })
       .waitFor()
+    // A prefix should beat a substring even when the latter appears first.
+    const to = p.getByRole("combobox", { name: "To", exact: true })
+    await to.click()
+    const filter = p.getByLabel("Search To", { exact: true })
+    await filter.fill("meter")
+    await filter.press("Enter")
+    await to.getByText("Meter (m)", { exact: true }).waitFor()
     await p.getByRole("combobox", { name: "Category", exact: true }).click()
     await p.getByLabel("Search Category").fill("temp")
     await p.keyboard.press("Enter")

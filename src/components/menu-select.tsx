@@ -16,7 +16,7 @@ import {
 } from "./ui/combobox"
 
 type Option = { value: string; label: string }
-type Item = Option & { search: string }
+type Item = Option & { name: string; code: string }
 type Scroller = { scrollToIndex: (index: number) => void }
 
 function normalize(text: string) {
@@ -82,17 +82,36 @@ export function MenuSelect({
       options.map((option) => {
         const o =
           typeof option === "string" ? { value: option, label: option } : option
-        return { ...o, search: normalize(o.label + " " + o.value) }
+        const name = normalize(o.label)
+        return {
+          ...o,
+          name,
+          code: o.label === o.value ? name : normalize(o.value),
+        }
       }),
     [options],
   )
   const selected = items.find((o) => o.value === value) ?? null
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
-  const words = normalize(query).trim().split(/\s+/)
-  const matches = query.trim()
-    ? items.filter((item) => words.every((word) => item.search.includes(word)))
-    : items
+  const matches = useMemo(() => {
+    const q = normalize(query).trim()
+    if (!q) return items
+    const words = q.split(/\s+/)
+    const exact: Item[] = [],
+      prefixes: Item[] = [],
+      partial: Item[] = []
+    for (const item of items) {
+      const { name, code } = item
+      if (name === q || code === q) exact.push(item)
+      else if (name.startsWith(q) || code.startsWith(q)) prefixes.push(item)
+      else if (
+        words.every((word) => name.includes(word) || code.includes(word))
+      )
+        partial.push(item)
+    }
+    return [...exact, ...prefixes, ...partial]
+  }, [items, query])
   const scroller = useRef<Scroller>(null)
   const long = items.length > 80
   return (
@@ -122,6 +141,7 @@ export function MenuSelect({
       <ComboboxTrigger
         id={id}
         aria-label={label}
+        aria-description={selected?.label || value || undefined}
         title={selected?.label || value || label}
         onKeyDown={(e) => {
           if (
