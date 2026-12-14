@@ -1,4 +1,5 @@
 import type { Browser } from "playwright-core"
+import assert from "node:assert/strict"
 export async function checkZones(browser: Browser, url: URL) {
   const p = await browser.newPage()
   try {
@@ -27,6 +28,29 @@ export async function checkZones(browser: Browser, url: URL) {
       await p
         .getByRole("heading", { name: "Australia/Sydney", exact: true })
         .waitFor()
+      const trigger = p.getByRole("combobox", {
+        name: "Add a time zone",
+        exact: true,
+      })
+      await trigger.press("Enter")
+      const search = p.getByLabel("Search Add a time zone")
+      await search.fill("zzzzzz")
+      await p.getByText("No matching options").waitFor()
+      await search.press("Escape")
+      await search.waitFor({ state: "hidden" })
+      assert.equal(await trigger.innerText(), "Australia/Sydney")
+      await trigger.press("n")
+      await search.waitFor()
+      assert.equal(await search.inputValue(), "n")
+      await search.fill("new york")
+      await search.press("Enter")
+      await search.waitFor({ state: "hidden" })
+      assert.equal(await trigger.innerText(), "America/New_York")
+      await trigger.click()
+      await search.waitFor()
+      assert.equal(await search.inputValue(), "")
+      assert.ok((await p.getByRole("option").count()) < 50)
+      await search.press("Escape")
     }
     await go("cron-helper")
     await p.getByLabel("Cron expression", { exact: true }).fill("*/5 * * * *")

@@ -21,7 +21,9 @@ export async function checkScience(browser: Browser, url: URL) {
       .locator(".bench-stage strong")
       .filter({ hasText: "6.56167979" })
       .waitFor()
-    await p.getByRole("button", { name: "Temperature", exact: true }).click()
+    await p.getByRole("combobox", { name: "Category", exact: true }).click()
+    await p.getByLabel("Search Category").fill("temp")
+    await p.keyboard.press("Enter")
     await p.getByLabel("Value", { exact: true }).fill("100")
     await p.locator(".bench-stage strong").filter({ hasText: "212" }).waitFor()
   } finally {

@@ -1,7 +1,6 @@
 "use client"
 import { useEditorModel } from "../editors/use-editor-model"
 import { BenchFrame } from "../bench-frame"
-import { Segments } from "../editors/codec-workspace"
 import { ToolInput } from "../editors/tool-form"
 import { Field, FieldLabel } from "../ui/field"
 import { MenuSelect } from "../menu-select"
@@ -18,10 +17,12 @@ export function UnitsPage({ id }: { id: string }) {
   return (
     <BenchFrame id={id} status={status}>
       <div className="grid content-start gap-4 p-4">
-        <div className="overflow-auto">
-          <Segments
+        <Field className="max-w-xs">
+          <FieldLabel htmlFor="unit-category">Category</FieldLabel>
+          <MenuSelect
+            id="unit-category"
             label="Category"
-            choices={Object.keys(unitData)}
+            options={Object.keys(unitData)}
             value={String(o.category)}
             change={(v) =>
               set((p) => ({
@@ -32,7 +33,7 @@ export function UnitsPage({ id }: { id: string }) {
               }))
             }
           />
-        </div>
+        </Field>
         <Card className="p-4">
           <div className="grid items-end gap-3 md:grid-cols-3">
             {["from", "to"].map((k, i) => (

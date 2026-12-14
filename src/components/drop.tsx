@@ -120,6 +120,12 @@ export function Drop({
         if (e.dataTransfer.files.length) choose([...e.dataTransfer.files])
       }}
       onPaste={(e) => {
+        // React bubbles events from the portaled option search as well.
+        if (
+          e.target instanceof Element &&
+          e.target.closest("input,textarea,[contenteditable]")
+        )
+          return
         const list = [...e.clipboardData.files],
           text = e.clipboardData.getData("text/plain")
         if (list.length || text) {
@@ -136,7 +142,7 @@ export function Drop({
         <FilePicker
           label="Choose local files"
           title="Start with a file"
-          description="Drop files anywhere to see tools that can open it. Everything stays on this device."
+          description="Drop files here to find compatible tools. Files stay on this device."
           multiple
           onFiles={choose}
         >
