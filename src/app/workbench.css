@@ -559,9 +559,7 @@
   .bench-icon,
   .bench-name a,
   .bench-header .local-pill,
-  .bench-status,
-  .bench-commands button span,
-  .bench-header button[title="Related tools"] {
+  .bench-status {
     display: none;
   }
   .bench-name h1 {
@@ -3805,4 +3803,59 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
 [data-slot="combobox-item"][data-highlighted] {
   background: var(--accent);
   color: var(--accent-foreground);
+}
+
+.bench-commands {
+  min-width: 0;
+  flex-shrink: 1;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 4px;
+}
+.bench-name {
+  min-width: min(7rem, 20%);
+}
+@media (max-width: 760px) {
+  .bench-header {
+    flex-wrap: wrap;
+    min-height: 56px;
+    height: auto;
+    padding: 0 8px;
+    gap: 0 4px;
+  }
+  .bench-header .bench-icon {
+    display: none;
+  }
+  .bench-header .bench-name {
+    display: flex;
+    align-items: center;
+    margin-left: 68px;
+    flex: 1;
+    height: 56px;
+  }
+  .bench-header .bench-commands {
+    flex-basis: 100%;
+    margin: 0;
+    gap: 6px;
+    padding: 4px 0 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .bench-commands:not(:has(> :not(.desktop-upload))) {
+    display: none;
+  }
+  .bench-header .bench-commands button {
+    min-height: 32px;
+  }
+  .bench-header > button,
+  .mobile-navigation button {
+    min-height: 36px;
+    min-width: 34px;
+  }
+  .bench-header .bench-commands > .editor-segments {
+    max-width: 100%;
+  }
+  .bench-mobile-controls button {
+    min-height: 36px;
+  }
 }

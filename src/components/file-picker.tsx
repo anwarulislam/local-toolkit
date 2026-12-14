@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useState, useRef } from "react"
+import { useEffect, useState, useRef, useId } from "react"
 import { FileUp, ImagePlus } from "lucide-react"
 import {
   Empty,
@@ -31,12 +31,13 @@ export function FilePicker({
   onFiles: (files: File[]) => void
   children?: React.ReactNode
 }) {
+  const descriptionId = useId()
   const ref = useRef<HTMLInputElement>(null),
     Icon = image ? ImagePlus : FileUp
   return (
     <Empty
       className="border bg-muted/30"
-      tabIndex={0}
+      role="group"
       aria-label={title}
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
@@ -50,7 +51,7 @@ export function FilePicker({
           <Icon />
         </EmptyMedia>
         <EmptyTitle>{title}</EmptyTitle>
-        <EmptyDescription>{description}</EmptyDescription>
+        <EmptyDescription id={descriptionId}>{description}</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <div className="flex flex-wrap justify-center gap-2">
@@ -68,6 +69,7 @@ export function FilePicker({
             }}
           />
           <Button
+            aria-describedby={descriptionId}
             type="button"
             variant="outline"
             onClick={() => ref.current?.click()}

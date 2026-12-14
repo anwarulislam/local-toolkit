@@ -16,6 +16,7 @@
     "check": "bun test && bun run lint && bun run format:check && bun run typecheck",
     "tool": "bun scripts/tool.ts",
     "test:browser": "bun scripts/smoke.ts",
+    "test:workspaces": "bun scripts/check-workspaces.ts",
     "status:update": "bun scripts/integrations.ts"
   },
   "dependencies": {

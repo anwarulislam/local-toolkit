@@ -45,7 +45,7 @@ function Pane({
         {value && <small>{value.split("\n").length} lines</small>}
         <div className="ml-auto flex gap-1">
           <Input
-            className="sr-only"
+            hidden
             ref={file}
             type="file"
             aria-label={"Open " + title.toLowerCase() + " file"}

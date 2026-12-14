@@ -1,6 +1,6 @@
 "use client"
 import { Slider } from "./ui/slider"
-import { useEffect, useId, useState } from "react"
+import { useEffect, useEffectEvent, useId, useState } from "react"
 import { PanelRightClose, Settings2 } from "lucide-react"
 import { ToggleGroup, ToggleGroupItem } from "./ui/toggle-group"
 import { palettes, isStudio } from "@/core/engines/studio-specs"
@@ -191,10 +191,14 @@ export function Inspector({
   extra?: React.ReactNode
 }) {
   const [mobile, setMobile] = useState(false)
+  const resize = useEffectEvent((matches: boolean) => {
+    setMobile(matches)
+    setOpen(!matches)
+  })
   useEffect(() => {
     const mq = matchMedia("(max-width:760px)")
-    const update = () => setMobile(mq.matches)
-    update()
+    const update = () => resize(mq.matches)
+    if (mq.matches) update()
     mq.addEventListener("change", update)
     return () => mq.removeEventListener("change", update)
   }, [])

@@ -143,7 +143,7 @@ export function SocialArtPage({ id }: { id: string }) {
       <FieldSet>
         <FieldLegend>Photo</FieldLegend>
         <Input
-          className="sr-only"
+          hidden
           tabIndex={-1}
           ref={picker}
           type="file"
