@@ -1,5 +1,6 @@
 // Check both layouts of every exported tool, including routes without a dedicated flow test.
 import assert from "node:assert/strict"
+import { libraryKey } from "../src/core/themes"
 import { liveIds } from "../src/core/manifest"
 import { startPreview } from "./preview"
 import { launchTestBrowser } from "./test-browser"
@@ -23,6 +24,19 @@ async function inspect() {
     await page.setViewportSize(desktop)
     await page.goto(new URL("/tools/" + id + "/", server.url).href)
     await page.locator("#main").waitFor()
+    // Wait for the visit effect so we exercise the hydrated workspace.
+    await page.waitForFunction(
+      ({ slug, key }) =>
+        JSON.parse(localStorage.getItem(key) ?? "{}").recent?.[0] === slug,
+      { slug: id, key: libraryKey },
+      { timeout: 5000 },
+    )
+    if (id === "curl-converter") {
+      const dialog = page.getByRole("dialog", { name: "Import a cURL command" })
+      await dialog.waitFor()
+      await page.keyboard.press("Escape")
+      await dialog.waitFor({ state: "hidden" })
+    }
     for (const viewport of [desktop, phone]) {
       if (viewport === phone) await page.setViewportSize(phone)
       const errors = await page.evaluate(async () => {
@@ -64,6 +78,29 @@ async function inspect() {
         return Array.from(new Set(errors))
       })
       for (const e of errors) report(viewport.width + " " + e, id)
+      if (viewport === desktop) {
+        const related = page.getByRole("button", {
+          name: "Related tools",
+          exact: true,
+        })
+        await related.press("Enter", { timeout: 3000 })
+        await page.waitForFunction(
+          () =>
+            document.activeElement?.matches(
+              '[role="dialog"] [role="combobox"]',
+            ) && document.querySelector('[role="dialog"] [role="option"]'),
+          undefined,
+          { timeout: 3000 },
+        )
+        await page.keyboard.press("Escape")
+        await page.waitForFunction(
+          () =>
+            document.activeElement?.matches("[data-related]") &&
+            !document.querySelector('[role="dialog"]'),
+          undefined,
+          { timeout: 3000 },
+        )
+      }
     }
   }
   await page.close()
@@ -74,7 +111,9 @@ try {
     console.error(issue, ids.length, ids.slice(0, 15).join(", "))
   assert.equal(issues.size, 0)
   console.info(
-    "Checked desktop and mobile layouts of " + liveIds.length + " tools.",
+    "Checked keyboard navigation and desktop and mobile layouts of " +
+      liveIds.length +
+      " tools.",
   )
 } finally {
   await close()
