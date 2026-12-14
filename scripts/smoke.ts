@@ -1,3 +1,4 @@
+import { checkShortcuts } from "./check-shortcuts"
 import { checkPdfExports } from "./check-pdf-exports"
 import { checkPhoto } from "./check-photo"
 import { checkIconKit } from "./check-icon-kit"
@@ -547,6 +548,7 @@ try {
   await checkBatchCompressor(page, server.url, fixture)
   await checkLibrary(browser, server.url)
   await checkNavigation(browser, server.url)
+  await checkShortcuts(browser, server.url)
   await checkEffects(browser, server.url)
   await checkPdfRender(browser, server.url)
   await checkPdfExports(browser, server.url)

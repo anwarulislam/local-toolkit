@@ -2,29 +2,47 @@
 import { Shortcut } from "./file-picker"
 import { useEffect, useRef, useState } from "react"
 import { SearchPalette } from "./command-palette"
+import { shortcutFor, perform, type Panel } from "./shortcuts"
+import { usePathname } from "next/navigation"
 import Link from "next/link"
 import { dispatch, useLibrary } from "./use-library"
 import { Button } from "./ui/button"
 import { LibrarySections } from "./library-views"
-import { Search, Star, Settings } from "lucide-react"
+import { Search, Star, Settings, Keyboard } from "lucide-react"
 export function ShellActions() {
-  const [open, setOpen] = useState(false),
+  const [panel, setPanel] = useState<Panel | null>(null),
+    path = usePathname(),
     l = useLibrary()
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault()
-        setOpen((v) => !v)
+      if (!l.quickKeys && (e.key === "/" || e.key === "?")) return
+      const action = shortcutFor(e)
+      if (!action) return
+      if (panel) {
+        if ("panel" in action && action.panel === "search") {
+          e.preventDefault()
+          setPanel(panel === "search" ? null : "search")
+        }
+        return
       }
+      if (
+        document.querySelector(
+          '[role="dialog"],[role="alertdialog"],[role="listbox"]',
+        )
+      )
+        return
+      perform(action, e)
     }
-    const show = () => setOpen(true)
+    const show = (e: Event) =>
+      setPanel((e as CustomEvent<Panel>).detail || "search")
     window.addEventListener("toolkit-search", show)
     window.addEventListener("keydown", key)
     return () => {
       window.removeEventListener("keydown", key)
       window.removeEventListener("toolkit-search", show)
     }
-  }, [])
+  }, [panel, l.quickKeys])
+  useEffect(() => setPanel(null), [path])
   useEffect(() => {
     const dark = matchMedia("(prefers-color-scheme: dark)")
     const apply = () => {
@@ -43,10 +61,13 @@ export function ShellActions() {
       <Button
         variant="outline"
         size={l.collapsed ? "icon" : "default"}
-        title="Search tools"
+        title="Search tools (Ctrl or ⌘ K)"
+        aria-keyshortcuts={
+          l.quickKeys ? "Control+k Meta+k /" : "Control+k Meta+k"
+        }
         aria-label="Search tools"
         onClick={() => {
-          setOpen(true)
+          setPanel("search")
         }}
       >
         <Search data-icon="inline-start" />
@@ -57,6 +78,16 @@ export function ShellActions() {
           </>
         )}
       </Button>
+      <Button
+        size="icon"
+        variant="ghost"
+        title={l.quickKeys ? "Keyboard shortcuts (?)" : "Keyboard shortcuts"}
+        aria-label="Keyboard shortcuts"
+        aria-keyshortcuts={l.quickKeys ? "Shift+/" : undefined}
+        onClick={() => setPanel("shortcuts")}
+      >
+        <Keyboard />
+      </Button>
       <Link href="/settings/" aria-label="Settings">
         <Settings size={19} />
       </Link>
@@ -64,7 +95,14 @@ export function ShellActions() {
         <i />
         Local
       </Link>
-      {open && <SearchPalette library={l} close={() => setOpen(false)} />}
+      {panel && (
+        <SearchPalette
+          key={panel}
+          mode={panel}
+          library={l}
+          close={() => setPanel(null)}
+        />
+      )}
     </div>
   )
 }
@@ -88,6 +126,9 @@ export function LibraryActions({
       variant="outline"
       size={compact ? "icon-sm" : "default"}
       aria-label={fav ? "Remove from favorites" : "Add to favorites"}
+      data-favorite
+      title={(fav ? "Remove from favorites" : "Add to favorites") + " (Alt+S)"}
+      aria-keyshortcuts="Alt+s"
       aria-pressed={fav}
       onClick={() => dispatch({ type: "star", id })}
     >

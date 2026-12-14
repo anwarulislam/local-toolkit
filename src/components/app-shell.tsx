@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation"
 import Link from "next/link"
 import {
   Home,
+  Search,
   Clock,
   Star,
   PanelLeftClose,
@@ -20,7 +21,7 @@ import {
 import { collections, byId } from "@/catalog"
 import { liveIds } from "@/core/manifest"
 import { dispatch, useLibrary } from "./use-library"
-import { Search } from "lucide-react"
+import { openPanel } from "./shortcuts"
 import { ShellActions } from "./library"
 import { Button } from "./ui/button"
 import {
@@ -124,6 +125,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Button
             size="icon-sm"
             variant="ghost"
+            data-sidebar-toggle
+            aria-keyshortcuts="Alt+b"
+            title={
+              small
+                ? "Expand navigation (Alt+B)"
+                : "Collapse navigation (Alt+B)"
+            }
             aria-label={small ? "Expand navigation" : "Collapse navigation"}
             onClick={() => dispatch({ type: "collapsed", value: !small })}
           >
@@ -173,7 +181,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               variant="outline"
               onClick={() => {
                 setMenu(false)
-                window.dispatchEvent(new Event("toolkit-search"))
+                openPanel("search")
               }}
             >
               <Search />
@@ -188,6 +196,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
           </SheetContent>
         </Sheet>
+        <Button
+          size="icon-sm"
+          aria-label="Search tools"
+          variant="ghost"
+          onClick={() => openPanel("search")}
+        >
+          <Search />
+        </Button>
         <OpenFilesButton />
       </div>
       <GlobalUpload />

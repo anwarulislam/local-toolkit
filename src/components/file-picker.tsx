@@ -69,6 +69,7 @@ export function FilePicker({
             }}
           />
           <Button
+            data-choose-files
             aria-describedby={descriptionId}
             type="button"
             variant="outline"

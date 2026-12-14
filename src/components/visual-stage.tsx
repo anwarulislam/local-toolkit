@@ -340,6 +340,8 @@ export function VisualStage(props: {
       </Button>
       <Button
         size="sm"
+        data-tool-save
+        aria-keyshortcuts="Control+s Meta+s"
         aria-label={studio ? "Export screenshot" : "Download"}
         disabled={!ready}
         onClick={() => (studio ? setExporting(true) : p.download())}

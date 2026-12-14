@@ -76,6 +76,8 @@ export function SqlPage({ id }: { id: string }) {
             disabled={!f.text}
             size="sm"
             variant="outline"
+            data-tool-save
+            aria-keyshortcuts="Control+s Meta+s"
             onClick={f.save}
           >
             Export
@@ -258,6 +260,8 @@ export function FormatPage({ id }: { id: string }) {
               size="icon-sm"
               aria-label="Download"
               disabled={!f.r}
+              data-tool-save
+              aria-keyshortcuts="Control+s Meta+s"
               onClick={f.save}
             >
               <Download />

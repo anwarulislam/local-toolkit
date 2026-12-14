@@ -38,6 +38,11 @@ export function TextPanes({
     receiveHandoff,
   )
   useEffect(() => setCopied(false), [result])
+  useEffect(() => {
+    if (!copied) return
+    const timer = setTimeout(() => setCopied(false), 1800)
+    return () => clearTimeout(timer)
+  }, [copied])
   return (
     <>
       {notice && <p role="status">{notice}</p>}
@@ -103,6 +108,9 @@ export function TextPanes({
             <Button
               size="icon-sm"
               variant="ghost"
+              data-copy-result
+              aria-keyshortcuts="Control+Shift+Enter Meta+Shift+Enter"
+              title={copied ? "Copied" : "Copy " + resultLabel.toLowerCase()}
               aria-label={"Copy " + resultLabel.toLowerCase()}
               disabled={!result}
               onClick={async () => {
@@ -119,6 +127,9 @@ export function TextPanes({
             >
               {copied ? <Check /> : <Copy />}
             </Button>
+            <span role="status" className="sr-only">
+              {copied ? "Copied" : ""}
+            </span>
           </div>
           {!hideResultText && (
             <Textarea

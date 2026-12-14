@@ -1,4 +1,5 @@
 "use client"
+import { openPanel } from "./shortcuts"
 import { ActionArrow } from "@/components/action-arrow"
 import { useEffect, useState, type ReactNode } from "react"
 import Link from "next/link"
@@ -170,6 +171,23 @@ export function SettingsPage() {
           value={l.keepCopies}
           onChange={(value) => dispatch({ type: "keepCopies", value })}
         />
+      </Row>
+      <Row
+        title="Single-key shortcuts"
+        detail="Press / to search or ? for help outside text fields. Shortcuts with modifier keys stay available."
+      >
+        <SettingSwitch
+          name="Single-key shortcuts"
+          value={l.quickKeys}
+          onChange={(value) => dispatch({ type: "quickKeys", value })}
+        />
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => openPanel("shortcuts")}
+        >
+          View shortcuts
+        </Button>
       </Row>
       <Row
         title="Sidebar"

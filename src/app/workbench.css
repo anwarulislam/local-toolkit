@@ -3829,7 +3829,7 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   .bench-header .bench-name {
     display: flex;
     align-items: center;
-    margin-left: 68px;
+    margin-left: 104px;
     flex: 1;
     height: 56px;
   }
@@ -3857,5 +3857,62 @@ body:has(.search-panel) [data-slot="dialog-overlay"] {
   }
   .bench-mobile-controls button {
     min-height: 36px;
+  }
+}
+
+.app-shell:not(.rail-small) .app-sidebar .mast-actions {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.app-sidebar .mast-actions > button[aria-label="Keyboard shortcuts"] {
+  justify-content: center;
+  width: 32px;
+}
+.bench-inspector:focus-visible {
+  outline-offset: -4px;
+}
+[data-tool-run] .shortcut {
+  margin-left: 4px;
+}
+[data-tool-run] kbd {
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  color: inherit;
+}
+.search-panel .result-copy strong {
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search-panel .result-copy {
+  flex: 1;
+}
+.search-panel [data-slot="command-item"] > svg:first-child {
+  margin-inline: 8px;
+}
+.search-panel .search-foot small {
+  font-size: 11px;
+}
+@media (max-width: 760px) {
+  .page-bar {
+    padding-left: 112px;
+    min-width: 0;
+  }
+  .page-bar > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .search-panel .search-foot > span {
+    display: none;
+  }
+  .search-panel .search-foot {
+    min-height: 40px;
+  }
+  .search-panel .result-copy {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+  .search-panel [data-slot="command-item"] {
+    min-height: 50px;
   }
 }

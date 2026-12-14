@@ -326,7 +326,9 @@ export function OpenFilesButton() {
   return (
     <Button
       aria-label="Open files"
-      title="Open files"
+      data-open-files
+      aria-keyshortcuts="Alt+o"
+      title="Open files (Alt+O)"
       size="icon-sm"
       variant="ghost"
       onClick={() => window.dispatchEvent(new Event("toolkit-global-upload"))}

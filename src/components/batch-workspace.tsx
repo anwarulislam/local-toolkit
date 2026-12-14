@@ -213,6 +213,8 @@ export function BatchWorkspace({ id }: { id: string }) {
             ) : (
               <Button
                 size="sm"
+                data-tool-run
+                aria-keyshortcuts="Control+Enter Meta+Enter"
                 onClick={run}
                 aria-label={`Process ${entries.length} images`}
               >
@@ -225,6 +227,8 @@ export function BatchWorkspace({ id }: { id: string }) {
                 size="sm"
                 variant="outline"
                 aria-label="Download ZIP"
+                data-tool-save
+                aria-keyshortcuts="Control+s Meta+s"
                 onClick={download}
               >
                 <Download />

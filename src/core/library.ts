@@ -15,6 +15,7 @@ export type Library = {
   files: RecentFile[]
   palette: Palette
   collapsed: boolean
+  quickKeys: boolean
   theme: "light" | "dark" | "system"
   remember: boolean
   rememberFiles: boolean
@@ -28,6 +29,7 @@ export const emptyLibrary = (): Library => ({
   theme: "system",
   palette: "field",
   collapsed: false,
+  quickKeys: true,
   remember: true,
   rememberFiles: true,
   keepCopies: false,
@@ -85,6 +87,7 @@ export function decodeLibrary(raw: string | null): Library {
           : [],
       palette: isPalette(d.palette) ? d.palette : "field",
       collapsed: d.collapsed === true,
+      quickKeys: d.quickKeys !== false,
       theme: ["light", "dark", "system"].includes(d.theme) ? d.theme : "system",
       remember: d.remember !== false,
       rememberFiles: !!rememberFiles,
@@ -101,6 +104,7 @@ export type LibraryAction =
   | { type: "visit"; id: string; at?: number }
   | { type: "palette"; palette: Palette }
   | { type: "collapsed"; value: boolean }
+  | { type: "quickKeys"; value: boolean }
   | { type: "theme"; theme: Library["theme"] }
   | { type: "remember" | "rememberFiles" | "keepCopies"; value: boolean }
   | { type: "file"; file: RecentFile }
@@ -125,6 +129,8 @@ export function updateLibrary(l: Library, a: LibraryAction): Library {
       return { ...l, recent: [], visits: {}, files: [] }
     case "palette":
       return { ...l, palette: a.palette }
+    case "quickKeys":
+      return { ...l, quickKeys: a.value }
     case "collapsed":
       return { ...l, collapsed: a.value }
     case "theme":

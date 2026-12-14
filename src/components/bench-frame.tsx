@@ -3,18 +3,11 @@ import { HeaderLinks } from "./header-links"
 import { OpenFilesButton } from "./drop"
 import { ToolIcon } from "@/components/tool-icon"
 import Link from "next/link"
-import { useState } from "react"
+import { openPanel } from "./shortcuts"
 import { Workflow } from "lucide-react"
 import { byId, collections } from "@/catalog"
-import { liveIds } from "@/core/manifest"
 import { LibraryActions } from "./library"
 import { Button } from "./ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "./ui/dialog"
 export function BenchFrame({
   id,
   commands,
@@ -35,7 +28,6 @@ export function BenchFrame({
   visual?: boolean
 }) {
   const tool = byId.get(id)!,
-    [related, setRelated] = useState(false),
     c = collections.find((v) => v.id === tool.owner)!
   return (
     <div className="bench" data-visual={visual}>
@@ -55,9 +47,11 @@ export function BenchFrame({
         <Button
           size="icon-sm"
           variant="ghost"
-          title="Related tools"
+          data-related
+          aria-keyshortcuts="Alt+r"
+          title="Related tools (Alt+R)"
           aria-label="Related tools"
-          onClick={() => setRelated(true)}
+          onClick={() => openPanel("related")}
         >
           <Workflow />
         </Button>
@@ -92,32 +86,6 @@ export function BenchFrame({
             : "Processed on this device"}
         </small>
       </div>
-      <Dialog open={related} onOpenChange={setRelated}>
-        <DialogContent>
-          <DialogTitle>Related tools</DialogTitle>
-          <DialogDescription>
-            More available tools in {c.name}.
-          </DialogDescription>
-          <div className="grid gap-2">
-            {c.ids
-              .filter((v) => v !== id && liveIds.includes(v))
-              .slice(0, 8)
-              .map((v) => (
-                <Link
-                  key={v}
-                  className="underline"
-                  onClick={() => setRelated(false)}
-                  href={"/tools/" + v + "/"}
-                >
-                  <span className="tool-inline">
-                    <ToolIcon id={v} />
-                    {byId.get(v)?.name}
-                  </span>
-                </Link>
-              ))}
-          </div>
-        </DialogContent>
-      </Dialog>
     </div>
   )
 }

@@ -74,7 +74,13 @@ export function PlaygroundPage({ id }: { id: string }) {
           >
             Reset
           </Button>
-          <Button onClick={() => run(project)}>Run</Button>
+          <Button
+            data-tool-run
+            aria-keyshortcuts="Control+Enter Meta+Enter"
+            onClick={() => run(project)}
+          >
+            Run
+          </Button>
         </>
       }
     >

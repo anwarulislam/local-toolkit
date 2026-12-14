@@ -308,6 +308,8 @@ export function Inspector({
               <Button
                 size="sm"
                 variant="outline"
+                data-show-options
+                aria-keyshortcuts="Alt+p"
                 aria-label="Show tool options"
               />
             }
@@ -337,6 +339,8 @@ export function Inspector({
         size="sm"
         variant="outline"
         onClick={() => setOpen(true)}
+        data-show-options
+        aria-keyshortcuts="Alt+p"
         aria-label="Show tool options"
       >
         <Settings2 />
@@ -344,7 +348,12 @@ export function Inspector({
       </Button>
     )
   return (
-    <aside className="bench-inspector" aria-label={name + " options"}>
+    <aside
+      tabIndex={-1}
+      aria-keyshortcuts="Alt+p"
+      className="bench-inspector"
+      aria-label={name + " options"}
+    >
       {!visual && (
         <div className="side-heading">
           <strong>{name} options</strong>

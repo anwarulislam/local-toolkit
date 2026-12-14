@@ -5,7 +5,7 @@ import { consumeReopenHint } from "@/core/reopen"
 import { pageHandoff } from "@/core/handoff"
 import { byId } from "@/catalog"
 import { Inspector } from "./inspector"
-import { FilePicker } from "./file-picker"
+import { FilePicker, Shortcut } from "./file-picker"
 import { Badge } from "./ui/badge"
 import { Alert, AlertDescription } from "./ui/alert"
 import { VisualStage } from "./visual-stage"
@@ -443,9 +443,12 @@ export function Workspace({ id }: { id: string }) {
                   (spec.input === "file" && !file) ||
                   (spec.input === "files" && !files.length)
                 }
+                data-tool-run
+                aria-label="Run tool"
+                aria-keyshortcuts="Control+Enter Meta+Enter"
                 onClick={run}
               >
-                Run tool
+                Run tool <Shortcut letter="Enter" />
               </Button>
             }
             {busy && (
@@ -518,6 +521,8 @@ export function Workspace({ id }: { id: string }) {
                     <Button
                       variant="outline"
                       disabled={busy || !!error}
+                      data-tool-save
+                      aria-keyshortcuts="Control+s Meta+s"
                       onClick={download}
                     >
                       Download
@@ -526,6 +531,8 @@ export function Workspace({ id }: { id: string }) {
                   {typeof result.value === "string" && (
                     <Button
                       variant="outline"
+                      data-copy-result
+                      aria-keyshortcuts="Control+Shift+Enter Meta+Shift+Enter"
                       onClick={async () => {
                         try {
                           await navigator.clipboard.writeText(
