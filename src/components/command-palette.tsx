@@ -1,5 +1,6 @@
 "use client"
-import { useState } from "react"
+import { useLayoutEffect, useState } from "react"
+import { useCommandState } from "cmdk"
 import { availableActions, openPanel, perform, type Panel } from "./shortcuts"
 import { usePathname, useRouter } from "next/navigation"
 import { CornerDownLeft, Navigation, Star, Keyboard } from "lucide-react"
@@ -48,6 +49,18 @@ const pages = [
   "Contact",
   "Career",
 ]
+const batchSize = 24
+
+// Keyboard navigation can advance several rows before the next scroll event.
+// Subscribe just to the edge of the list, so arrows don't re-render the dialog.
+function LoadNextBatch({ edge, load }: { edge: string[]; load: () => void }) {
+  const nearEnd = useCommandState((state) => edge.includes(state.value))
+  useLayoutEffect(() => {
+    if (nearEnd) load()
+  }, [nearEnd, load])
+  return null
+}
+
 export function SearchPalette({
   library: l,
   mode,
@@ -60,7 +73,7 @@ export function SearchPalette({
   const router = useRouter(),
     [q, setQ] = useState(""),
     query = q.toLowerCase().trim()
-  const [limit, setLimit] = useState(24)
+  const [limit, setLimit] = useState(batchSize)
   const [actions] = useState(availableActions)
   const id = usePathname().split("/")[2]
   const category = mode === "related" ? byId.get(id)?.owner : undefined
@@ -185,25 +198,21 @@ export function SearchPalette({
               ? "Search more tools in " + related.name
               : "Search tools, categories, recent files and workspace pages."}
         </DialogDescription>
-        <Command
-          label={title}
-          shouldFilter={false}
-          loop
-          onValueChange={(key) => {
-            // A held arrow key can outrun scroll events and wrap a short list.
-            if (
-              regular.length > limit &&
-              key === "tool-" + regular[limit - 6]?.id
-            )
-              setLimit(limit + 24)
-          }}
-        >
+        <Command label={title} shouldFilter={false} loop>
+          {regular.length > limit && (
+            <LoadNextBatch
+              edge={regular
+                .slice(limit - 6, limit)
+                .map((tool) => "tool-" + tool.id)}
+              load={() => setLimit(limit + batchSize)}
+            />
+          )}
           <div className="search-entry">
             <CommandInput
               value={q}
               onValueChange={(v) => {
                 setQ(v)
-                setLimit(24)
+                setLimit(batchSize)
               }}
               placeholder={
                 help
@@ -232,7 +241,7 @@ export function SearchPalette({
                 group.getBoundingClientRect().bottom <
                   list.getBoundingClientRect().bottom + 160
               )
-                setLimit((count) => count + 24)
+                setLimit(limit + batchSize)
             }}
           >
             <CommandEmpty>
