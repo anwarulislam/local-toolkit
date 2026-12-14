@@ -2,7 +2,15 @@
 import { useEffect, useState } from "react"
 import { Copy, Check } from "lucide-react"
 import { Button } from "./ui/button"
-export function CopyButton({ text, label }: { text: string; label: string }) {
+export function CopyButton({
+  text,
+  label,
+  result = false,
+}: {
+  text: string
+  label: string
+  result?: boolean
+}) {
   const [state, setState] = useState<"idle" | "done" | "error">("idle")
   useEffect(() => setState("idle"), [text])
   useEffect(() => {
@@ -13,9 +21,13 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
   return (
     <>
       <Button
-        size="icon-sm"
+        size={result ? "sm" : "icon-sm"}
         variant="ghost"
         data-copy
+        data-copy-result={result || undefined}
+        aria-keyshortcuts={
+          result ? "Control+Shift+Enter Meta+Shift+Enter" : undefined
+        }
         aria-label={label}
         disabled={!text}
         title={state === "done" ? "Copied" : label}
@@ -29,6 +41,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
         }}
       >
         {state === "done" ? <Check /> : <Copy />}
+        {result && (state === "done" ? "Copied" : label)}
       </Button>
       <span role="status" className={state === "error" ? "text-xs" : "sr-only"}>
         {state === "done"

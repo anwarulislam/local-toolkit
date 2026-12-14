@@ -1,5 +1,14 @@
 "use client"
 import { useEffect, useRef, useState } from "react"
+import {
+  ArrowLeftRight,
+  Download,
+  FolderOpen,
+  Play,
+  Undo2,
+  X,
+} from "lucide-react"
+import { CopyButton } from "./copy-button"
 import { rememberFile } from "./use-library"
 import { consumeReopenHint } from "@/core/reopen"
 import { pageHandoff } from "@/core/handoff"
@@ -49,6 +58,17 @@ export function Workspace({ id }: { id: string }) {
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [notice, setNotice] = useState("")
+  const editor = useRef<HTMLTextAreaElement>(null)
+  const picker = useRef<HTMLInputElement>(null)
+  const [sourceName, setSourceName] = useState("")
+  const [prior, setPrior] = useState<{ text: string; name: string } | null>(
+    null,
+  )
+  const openLabel = !isFile
+    ? "Open file"
+    : spec.input === "files"
+      ? "Add files"
+      : "Replace file"
   const worker = useRef<Worker | null>(null),
     fileRead = useRef(0)
   useEffect(
@@ -95,6 +115,15 @@ export function Workspace({ id }: { id: string }) {
     setError("")
     setNotice("")
   }
+  function replaceSource(value: string, name = "", restoring = false) {
+    fileRead.current++
+    reset()
+    setReopen("")
+    setPrior(restoring || !text ? null : { text, name: sourceName })
+    setText(value)
+    setSourceName(name)
+    editor.current?.focus()
+  }
   function change(k: string, v: Option) {
     reset(visual)
     setOptions({ ...options, [k]: v })
@@ -128,7 +157,7 @@ export function Workspace({ id }: { id: string }) {
     try {
       if (f.size > 8_000_000) throw new Error("Text file exceeds 8 MB")
       const s = await f.text()
-      if (ticket === fileRead.current) setText(s)
+      if (ticket === fileRead.current) replaceSource(s, f.name)
     } catch (e) {
       if (ticket === fileRead.current) setError(String(e))
     }
@@ -156,6 +185,8 @@ export function Workspace({ id }: { id: string }) {
         setFile(null)
         setFiles([])
         setText("")
+        setPrior(null)
+        setSourceName("")
         setSourceSize(null)
         setInspector(!isFile && !matchMedia("(max-width:760px)").matches)
         setReopen(hint)
@@ -286,8 +317,7 @@ export function Workspace({ id }: { id: string }) {
         ) : undefined
       }
     >
-      {" "}
-      <div className="tool-stage">
+      <div className="tool-stage work-panels" data-text={spec.input === "text"}>
         {reopen && (
           <p className="reopen-note" role="status">
             Choose {reopen} again to continue.
@@ -297,7 +327,7 @@ export function Workspace({ id }: { id: string }) {
           className="panel"
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
-            if (spec.input === "none") return
+            if (spec.input === "none" || !e.dataTransfer.files.length) return
             e.preventDefault()
             loadFiles(e.dataTransfer.files)
           }}
@@ -309,44 +339,77 @@ export function Workspace({ id }: { id: string }) {
             }
           }}
         >
-          {
-            <div className="panel-title">
-              <h2>
-                {isFile
-                  ? hasFile
-                    ? "Source files"
-                    : "Open a file"
-                  : spec.input === "none"
-                    ? "Generate"
-                    : "Input"}
-              </h2>
+          <div className="panel-title">
+            <h2>
+              {isFile
+                ? hasFile
+                  ? "Source files"
+                  : "Open a file"
+                : spec.input === "none"
+                  ? "Generate"
+                  : "Input"}
+            </h2>
+            <div className="work-actions">
               {spec.example && (
                 <Button
                   size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    reset()
-                    fileRead.current++
-                    setText(spec.example!)
-                  }}
+                  variant="ghost"
+                  onClick={() => replaceSource(spec.example!)}
                 >
                   Use example
                 </Button>
               )}
+              {(spec.input === "text" || (isFile && hasFile)) && (
+                <>
+                  <Input
+                    ref={picker}
+                    hidden
+                    type="file"
+                    aria-label={hasFile ? openLabel : "Open a local file"}
+                    accept={spec.accept || undefined}
+                    multiple={spec.input === "files"}
+                    onChange={(e) => {
+                      loadFiles(e.target.files)
+                      e.target.value = ""
+                    }}
+                  />
+                  <Button
+                    data-choose-files={isFile || undefined}
+                    size="sm"
+                    variant="outline"
+                    onClick={() => picker.current?.click()}
+                  >
+                    <FolderOpen data-icon="inline-start" />
+                    {openLabel}
+                  </Button>
+                </>
+              )}
+              {file && (
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label="Remove file"
+                  title="Remove file"
+                  onClick={() => {
+                    reset()
+                    setFile(null)
+                    setInspector(false)
+                  }}
+                >
+                  <X />
+                </Button>
+              )}
             </div>
-          }
+          </div>
           {isFile && !hasFile && (
             <FilePicker
               label="Open a local file"
               title={
-                spec.browser ? "Drop an image here" : "Drop your files here"
+                spec.input === "files"
+                  ? "Drop your files here"
+                  : "Drop a file here"
               }
-              description={
-                spec.browser
-                  ? "Choose or paste an image to open the workspace."
-                  : "Choose local files to get started."
-              }
-              image={spec.browser}
+              description="Choose a local file to get started."
               accept={spec.accept}
               multiple={spec.input === "files"}
               onFiles={loadFiles}
@@ -356,24 +419,6 @@ export function Workspace({ id }: { id: string }) {
             <p className="truncate text-sm font-medium">
               {file?.name ?? files.length + " files selected"}
             </p>
-          )}
-          {(spec.input === "text" || (isFile && hasFile)) && (
-            <label className="field">
-              {hasFile
-                ? spec.input === "files"
-                  ? "Add files"
-                  : "Replace file"
-                : "Open a local file"}
-              <Input
-                type="file"
-                accept={spec.accept}
-                multiple={spec.input === "files"}
-                onChange={(e) => {
-                  loadFiles(e.target.files)
-                  if (spec.input === "files") e.target.value = ""
-                }}
-              />
-            </label>
           )}
           {spec.input === "files" && (
             <ol className="file-list">
@@ -419,38 +464,72 @@ export function Workspace({ id }: { id: string }) {
             </ol>
           )}
           {spec.input === "text" && (
-            <label className="field">
-              Source text
+            <>
               <Textarea
+                ref={editor}
+                aria-label="Source text"
+                aria-invalid={!!error}
+                aria-describedby={error ? "result-error" : undefined}
+                className="work-source"
                 spellCheck={false}
                 rows={10}
                 value={text}
                 onChange={(e) => {
                   reset()
                   fileRead.current++
+                  setPrior(null)
+                  setReopen("")
                   setText(e.target.value)
                 }}
-                placeholder="Paste or type your input"
+                placeholder="Type, paste or drop a text file here"
               />
-            </label>
+              <div className="work-info">
+                <span className="truncate" title={sourceName}>
+                  {sourceName}
+                </span>
+                <span className="shrink-0">
+                  {text.length.toLocaleString("en-US")}{" "}
+                  {text.length === 1 ? "character" : "characters"}
+                </span>
+              </div>
+            </>
           )}
           {spec.note && <p className="hint">{spec.note}</p>}
           <div className="toolbar">
-            {
-              <Button
-                disabled={
-                  busy ||
-                  (spec.input === "file" && !file) ||
-                  (spec.input === "files" && !files.length)
-                }
-                data-tool-run
-                aria-label="Run tool"
-                aria-keyshortcuts="Control+Enter Meta+Enter"
-                onClick={run}
-              >
-                Run tool <Shortcut letter="Enter" />
-              </Button>
-            }
+            <Button
+              disabled={busy || (isFile && !hasFile)}
+              data-tool-run
+              aria-label="Run tool"
+              aria-keyshortcuts="Control+Enter Meta+Enter"
+              onClick={run}
+            >
+              <Play data-icon="inline-start" />
+              Run tool <Shortcut letter="Enter" />
+            </Button>
+            {spec.input === "text" && !busy && (
+              <div className="work-actions ml-auto">
+                {prior && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => replaceSource(prior.text, prior.name, true)}
+                  >
+                    <Undo2 data-icon="inline-start" />
+                    Undo
+                  </Button>
+                )}
+                {!!text && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => replaceSource("")}
+                  >
+                    <X data-icon="inline-start" />
+                    Clear
+                  </Button>
+                )}
+              </div>
+            )}
             {busy && (
               <Button
                 variant="outline"
@@ -465,33 +544,74 @@ export function Workspace({ id }: { id: string }) {
           </div>
         </section>
         {(!isFile || hasFile) && (
-          <section className="panel output">
+          <section
+            className="panel output"
+            aria-label="Result"
+            aria-busy={busy}
+          >
             <div className="panel-title">
               <h2>Result</h2>
-              <Badge variant="secondary" aria-live="polite">
-                {busy ? "Processing" : result ? "Ready" : "Waiting"}
-              </Badge>
+              {result ? (
+                <div className="work-actions">
+                  {typeof result.value === "string" && (
+                    <CopyButton text={result.value} label="Copy" result />
+                  )}
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={busy || !!error}
+                    data-tool-save
+                    aria-keyshortcuts="Control+s Meta+s"
+                    title="Download (Ctrl or ⌘ S)"
+                    onClick={download}
+                  >
+                    <Download data-icon="inline-start" />
+                    Download
+                  </Button>
+                </div>
+              ) : (
+                <Badge
+                  variant={error ? "destructive" : "secondary"}
+                  aria-live="polite"
+                >
+                  {busy ? "Processing" : error ? "Check input" : "Waiting"}
+                </Badge>
+              )}
             </div>
             {error && (
-              <Alert variant="destructive">
+              <Alert variant="destructive" id="result-error">
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
-            {!result &&
-              !error &&
-              (sourceUrl ? (
-                <img
-                  src={sourceUrl}
-                  className="result-image"
-                  alt="Original image"
-                />
-              ) : (
-                <p className="hint">Run the tool to see your result here.</p>
-              ))}
+            {!result && !error && (
+              <p className="hint work-empty">
+                {busy ? "Processing…" : "Run the tool to see your result here."}
+              </p>
+            )}
             {result && (
               <>
+                <span role="status" className="sr-only">
+                  Result ready
+                </span>
                 {typeof result.value === "string" ? (
-                  <pre data-testid="result">{result.value}</pre>
+                  <pre
+                    data-testid="result"
+                    tabIndex={0}
+                    aria-label="Output text"
+                    onKeyDown={(e) => {
+                      if (
+                        (e.ctrlKey || e.metaKey) &&
+                        e.key.toLowerCase() === "a"
+                      ) {
+                        e.preventDefault()
+                        window
+                          .getSelection()
+                          ?.selectAllChildren(e.currentTarget)
+                      }
+                    }}
+                  >
+                    {result.value}
+                  </pre>
                 ) : outputUrl && result.mime.startsWith("audio/") ? (
                   <audio
                     controls
@@ -516,40 +636,19 @@ export function Workspace({ id }: { id: string }) {
                     ))}
                   </dl>
                 )}
-                <div className="toolbar">
-                  {
+                {spec.input === "text" &&
+                  typeof result.value === "string" &&
+                  result.value !== text && (
                     <Button
-                      variant="outline"
-                      disabled={busy || !!error}
-                      data-tool-save
-                      aria-keyshortcuts="Control+s Meta+s"
-                      onClick={download}
+                      size="sm"
+                      variant="ghost"
+                      className="mt-2"
+                      onClick={() => replaceSource(String(result.value))}
                     >
-                      Download
-                    </Button>
-                  }
-                  {typeof result.value === "string" && (
-                    <Button
-                      variant="outline"
-                      data-copy-result
-                      aria-keyshortcuts="Control+Shift+Enter Meta+Shift+Enter"
-                      onClick={async () => {
-                        try {
-                          await navigator.clipboard.writeText(
-                            String(result.value),
-                          )
-                          setNotice("Copied")
-                        } catch {
-                          setNotice(
-                            "Clipboard unavailable. Select and copy the result manually.",
-                          )
-                        }
-                      }}
-                    >
-                      Copy
+                      <ArrowLeftRight data-icon="inline-start" />
+                      Use result as input
                     </Button>
                   )}
-                </div>
               </>
             )}
             <p role="status">{notice}</p>

@@ -41,6 +41,45 @@ export async function checkShortcuts(browser: Browser, base: URL) {
     const saved = p.waitForEvent("download")
     await type("Control+s")
     assert.match((await saved).suggestedFilename(), /\.json$/)
+    const output = await p.getByTestId("result").innerText()
+    await p.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        value: {
+          writeText: async (text: string) => {
+            document.body.dataset.copied = text
+          },
+        },
+      })
+    })
+    await type("Control+Shift+Enter")
+    await p.getByText("Copied", { exact: true }).first().waitFor()
+    assert.equal(await p.locator("body").getAttribute("data-copied"), output)
+    await button("Use result as input").click()
+    assert.equal(await input.inputValue(), output)
+    await button("Undo").click()
+    assert.equal(await input.inputValue(), '{"ok":true}')
+    await button("Clear").click()
+    assert.equal(await input.inputValue(), "")
+    await button("Undo").click()
+    assert.equal(await input.inputValue(), '{"ok":true}')
+    await button("Use example").click()
+    assert.notEqual(await input.inputValue(), '{"ok":true}')
+    await button("Undo").click()
+    const local = p.getByLabel("Open a local file")
+    const data = {
+      name: "source.json",
+      mimeType: "application/json",
+      buffer: Buffer.from('{"local":1}'),
+    }
+    for (let i = 0; i < 2; i++) {
+      await local.setInputFiles(data)
+      await p.getByText(data.name, { exact: true }).waitFor()
+      assert.equal(await input.inputValue(), '{"local":1}')
+      await button("Undo").click()
+      assert.equal(await input.inputValue(), '{"ok":true}')
+    }
+    await type("Control+Enter")
+    await p.getByTestId("result").waitFor()
     await input.blur()
     await type("Alt+s")
     await button("Remove from favorites").waitFor()
