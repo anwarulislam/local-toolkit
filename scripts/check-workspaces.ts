@@ -16,11 +16,20 @@ function report(issue: string, id: string) {
 let next = 0
 async function inspect() {
   const page = await browser.newPage({ reducedMotion: "reduce" })
+  page.setDefaultTimeout(10000)
   page.on("pageerror", (error) => report(error.message, page.url()))
   const desktop = { width: 1360, height: 900 }
   const phone = { width: 375, height: 812 }
   while (next < liveIds.length) {
     const id = liveIds[next++]
+    try {
+      await inspectRoute(id)
+    } catch (error) {
+      throw new Error("Workspace checks failed for " + id, { cause: error })
+    }
+  }
+  await page.close()
+  async function inspectRoute(id: string) {
     await page.setViewportSize(desktop)
     await page.goto(new URL("/tools/" + id + "/", server.url).href)
     await page.locator("#main").waitFor()
@@ -29,10 +38,11 @@ async function inspect() {
       ({ slug, key }) =>
         JSON.parse(localStorage.getItem(key) ?? "{}").recent?.[0] === slug,
       { slug: id, key: libraryKey },
-      { timeout: 5000 },
     )
     if (id === "curl-converter") {
-      const dialog = page.getByRole("dialog", { name: "Import a cURL command" })
+      const dialog = page.getByRole("dialog", {
+        name: "Import a cURL command",
+      })
       await dialog.waitFor()
       await page.keyboard.press("Escape")
       await dialog.waitFor({ state: "hidden" })
@@ -83,27 +93,22 @@ async function inspect() {
           name: "Related tools",
           exact: true,
         })
-        await related.press("Enter", { timeout: 3000 })
+        await related.press("Enter")
         await page.waitForFunction(
           () =>
             document.activeElement?.matches(
               '[role="dialog"] [role="combobox"]',
             ) && document.querySelector('[role="dialog"] [role="option"]'),
-          undefined,
-          { timeout: 3000 },
         )
         await page.keyboard.press("Escape")
         await page.waitForFunction(
           () =>
             document.activeElement?.matches("[data-related]") &&
             !document.querySelector('[role="dialog"]'),
-          undefined,
-          { timeout: 3000 },
         )
       }
     }
   }
-  await page.close()
 }
 try {
   await Promise.all([inspect(), inspect(), inspect()])

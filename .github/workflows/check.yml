@@ -24,3 +24,5 @@ jobs:
       - if: runner.os != 'Linux'
         run: bunx --bun playwright-core install chromium
       - run: bun run test:browser
+      - if: runner.os == 'Linux'
+        run: bun run test:workspaces
