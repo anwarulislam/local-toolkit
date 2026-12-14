@@ -56,3 +56,17 @@ test("published checklist marks every unique tool against the current manifest",
       .sort(),
   ).toEqual([...liveIds].sort())
 })
+
+test("catalog search ranks the task, accepts typos and respects all category memberships", async () => {
+  const { searchCatalog } = await import("../src/catalog")
+  expect(searchCatalog("image resiz")[0].id).toBe("image-resize")
+  expect(searchCatalog("word counter")[0].id).toBe("word-counter")
+  expect(searchCatalog("pdf-merge")[0].id).toBe("pdf-merge")
+  expect(searchCatalog("reszie image")[0].id).toBe("image-resize")
+  expect(searchCatalog("json formater")[0].id).toBe("json-formatter")
+  expect(searchCatalog("  JSON formatter ", "images")).toHaveLength(0)
+  expect(searchCatalog(" ", "developer")).toHaveLength(
+    catalog.collections.find((c) => c.id === "developer")!.ids.length,
+  )
+  expect(searchCatalog("zzxyqqpx")).toHaveLength(0)
+})
