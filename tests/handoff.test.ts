@@ -7,9 +7,11 @@ test("suggests specific tools first, handles unknown files and respects ordered 
   expect(suggestTools([pdf, pdf])[0]).toBe("pdf-merge")
   expect(suggestTools([j, pdf])).toContain("zip-create")
   expect(suggestTools([j, pdf])).not.toContain("pdf-merge")
-  expect(suggestTools([{ name: "raw.unknown", type: "" }])).toContain(
-    "file-inspector",
-  )
+  const opaque = suggestTools([{ name: "raw.unknown", type: "" }])
+  expect(opaque[0]).toBe("file-inspector")
+  expect(opaque).toContain("mime-lookup")
+  expect(opaque).not.toContain("keyboard-tester")
+  expect(opaque).not.toContain("javascript-playground")
   const channel = createHandoff(),
     files = [new File(["a"], "one")]
   channel.put("a", files)

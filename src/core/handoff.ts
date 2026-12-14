@@ -68,10 +68,13 @@ export function suggestTools(files: readonly Descriptor[]) {
     const i = pref.indexOf(s)
     return i < 0 ? 99 : i
   }
+  // A wildcard is a fallback, just like an unrestricted file input.
+  const generic = (accept: string) => Number(!accept || accept === "*/*")
   return specs
     .filter(
       (s) =>
         s.input !== "none" &&
+        (s.input !== "text" || !!s.accept) &&
         (s.id !== "file-compare" || files.length === 2) &&
         (s.id !== "duplicate-files" || files.length > 1) &&
         (files.length === 1 ||
@@ -81,7 +84,7 @@ export function suggestTools(files: readonly Descriptor[]) {
     )
     .sort(
       (a, b) =>
-        Number(!a.accept) - Number(!b.accept) ||
+        generic(a.accept) - generic(b.accept) ||
         rank(a.id) - rank(b.id) ||
         a.id.localeCompare(b.id),
     )
