@@ -45,7 +45,7 @@ export async function checkNavigation(browser: Browser, base: URL) {
         )
       }
     }
-    assert.equal(paints.size, 10)
+    assert.equal(paints.size, palettes.length * 2)
     await main.getByRole("radio", { name: "System", exact: true }).click()
     await p.emulateMedia({ colorScheme: "light" })
     await p.waitForFunction(

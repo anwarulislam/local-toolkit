@@ -1,3 +1,4 @@
+import { checkPdfExports } from "./check-pdf-exports"
 import { checkPhoto } from "./check-photo"
 import { checkIconKit } from "./check-icon-kit"
 import { checkImageMeta } from "./check-image-meta"
@@ -548,6 +549,7 @@ try {
   await checkNavigation(browser, server.url)
   await checkEffects(browser, server.url)
   await checkPdfRender(browser, server.url)
+  await checkPdfExports(browser, server.url)
   await checkFrames(browser, server.url)
   await checkPdfStamp(browser, server.url)
   await checkPdfLayout(browser, server.url)

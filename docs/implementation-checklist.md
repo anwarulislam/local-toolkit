@@ -9,18 +9,18 @@ A checked tool has a registered processing engine and a workspace in the static 
 - [x] Set up Bun installation, build, test, lint and formatting commands.
 - [x] Export a browser SDK that runs the same engines as the app.
 - [x] Add a global uploader with file-based tool suggestions.
-- [x] Add local recents, favorites, five light and dark palettes, settings and contact.
+- [x] Add local recents, favorites, six light and dark palettes, settings and contact.
 - [x] Give sidebar categories a searchable submenu with autofocus and keyboard navigation.
 - [x] Remove the duplicate submenu heading and keep command-palette selection immediate.
 - [x] Use shadcn form controls and pair sliders with number fields in adjustable tool inspectors.
 - [x] Cover the reference tool catalog in the local browser research notes.
 - [x] Implement every catalog tool workspace.
 
-## Verification remaining
+## Verification
 
-- [ ] Resolve the File Inspector timeout in the Open files dialog and rerun the full browser suite.
-- [ ] Verify that exported PDF redactions remove the marked text from extraction.
-- [ ] Check PowerPoint chart and table rendering in the exported PDF.
+- [x] Resolve the File Inspector timeout in the Open files dialog and rerun the full browser suite.
+- [x] Verify that exported PDF redactions remove the marked text from extraction.
+- [x] Check PowerPoint chart and table rendering in the exported PDF.
 - [ ] Complete a final visual, interaction and accessibility review across all tools.
 
 ## Tool inventory
