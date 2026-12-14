@@ -1,103 +1,106 @@
-import { PhotoPage } from "@/components/photo/page"
+import {
+  PhotoPage,
+  IconKitPage,
+  MetaPage,
+  RequestPage,
+  PlaygroundPage,
+  DiagnosticsPage,
+  GridPage,
+  JsonStudioPage,
+  MockPage,
+  SciencePage,
+  ZonesPage,
+  EstimatePage,
+  NetworkPage,
+  KeygenPage,
+  PrivacyPage,
+  TokenPage,
+  Base64Page,
+  CipherPage,
+  ReferenceRoutes,
+  GitToolsPage,
+  SqlBuildPage,
+  RegexTesterPage,
+  RegexPartsPage,
+  CleanerPage,
+  RepeatsPage,
+  LoremPage,
+  MarkdownAuthor,
+  MarkdownToolsPage,
+  SqlPage,
+  FormatPage,
+  MeasurePage,
+  ScalePage,
+  BackgroundPage,
+  StylePage,
+  CapturePage,
+  GifMakerPage,
+  GifFramesPage,
+  VideoGifPage,
+  VideoEditorPage,
+  VideoFramePage,
+  AudioAnalysisPage,
+  SelectionPage,
+  JoinPage,
+  AudioEffectPage,
+  ParserPage,
+  LinkBuilderPage,
+  CompositionPage,
+  TransformPage,
+  ClockPage,
+  CalendarPage,
+  StatisticsPage,
+  NumeralsPage,
+  ArithmeticPage,
+  DrawPage,
+  LayoutPage,
+  StampPage,
+  FramePage,
+  MattePage,
+  ScanPage,
+  QrPage,
+  BarcodePage,
+  AuditPage,
+  ComparisonPage,
+  PostCounterPage,
+  JsonTransformPage,
+  SocialArtPage,
+  BusinessPage,
+  CodecWorkspace,
+  StyledWorkspace,
+  WorksheetPage,
+  PdfTextPage,
+  PdfRasterPage,
+  PdfReaderPage,
+  PresentationPage,
+  BatchWorkspace,
+  EffectsWorkspace,
+  FolderOverview,
+  ArchivePage,
+  RenamePage,
+  ProtectionPage,
+  OfficePage,
+  PrintPage,
+  ColorsPage,
+  ImageColorsPage,
+  SvgPage,
+  ImageArtPage,
+  ImageReviewPage,
+  LatexPage,
+  PdfReviewPage,
+  PdfEditPage,
+  FontPage,
+  GradientPage,
+  CodeImagePage,
+  BoxStylePage,
+  Workspace,
+} from "@/components/tool-workspaces"
 import { pageMetadata } from "@/core/site"
-import { IconKitPage } from "@/components/icon-kit-page"
-import { MetaPage } from "@/components/metadata/page"
-import { RequestPage } from "@/components/requests/page"
-import { PlaygroundPage } from "@/components/playground/page"
-import { DiagnosticsPage } from "@/components/diagnostics/page"
-import { GridPage } from "@/components/data/grid-page"
-import { JsonStudioPage } from "@/components/data/json-page"
-import { MockPage } from "@/components/data/mock-page"
-import { SciencePage } from "@/components/calculators/scientific-page"
-import { ZonesPage } from "@/components/calculators/zones-page"
-import { EstimatePage } from "@/components/calculators/estimate-page"
-import { NetworkPage } from "@/components/calculators/network-page"
-import { KeygenPage } from "@/components/security/keygen-page"
-import { PrivacyPage } from "@/components/security/privacy-page"
-import { TokenPage } from "@/components/security/token-page"
-import { Base64Page } from "@/components/base64/page"
-import { CipherPage } from "@/components/security/cipher-page"
-import { ReferenceRoutes } from "@/components/editors/reference-routes"
-import { GitToolsPage } from "@/components/git/page"
-import { SqlBuildPage } from "@/components/editors/sql-build-page"
-import { RegexTesterPage } from "@/components/editors/regex-tester-page"
-import { RegexPartsPage } from "@/components/editors/regex-parts-page"
-import { CleanerPage } from "@/components/editors/cleaner-page"
-import { RepeatsPage } from "@/components/editors/repeats-page"
-import { LoremPage } from "@/components/editors/lorem-page"
 import { cleanRoutes, extractRoutes } from "@/core/engines/clean-specs"
-import { MarkdownAuthor } from "@/components/editors/markdown-author"
-import { MarkdownToolsPage } from "@/components/editors/markdown-tools-page"
-import { SqlPage, FormatPage } from "@/components/editors/format-page"
-import { MeasurePage } from "@/components/design/measure-page"
-import { ScalePage } from "@/components/design/scale-page"
-import { BackgroundPage } from "@/components/design/background-page"
-import { StylePage } from "@/components/design/style-page"
-import { CapturePage } from "@/components/capture/page"
-import { GifMakerPage } from "@/components/gif/maker-page"
-import { GifFramesPage } from "@/components/gif/frames-page"
-import { VideoGifPage } from "@/components/gif/video-page"
-import { VideoEditorPage } from "@/components/video/editor-page"
-import { VideoFramePage } from "@/components/video/frame-page"
-import { AudioAnalysisPage } from "@/components/audio/analysis-page"
-import { SelectionPage } from "@/components/audio/selection-page"
-import { JoinPage } from "@/components/audio/join-page"
-import { AudioEffectPage } from "@/components/audio/effect-page"
-import { ParserPage } from "@/components/links/parser-page"
-import { LinkBuilderPage } from "@/components/links/builder-page"
-import { CompositionPage } from "@/components/composition-page"
-import { TransformPage } from "@/components/transform-page"
-import { ClockPage } from "@/components/calculators/clock-page"
-import { CalendarPage } from "@/components/calculators/calendar-page"
-import { StatisticsPage } from "@/components/calculators/statistics-page"
-import { NumeralsPage } from "@/components/calculators/numerals-page"
-import { ArithmeticPage } from "@/components/calculators/arithmetic-page"
 import { statIds, numeralIds } from "@/core/engines/number-lab-specs"
-import { DrawPage } from "@/components/draw/draw-page"
-import { LayoutPage } from "@/components/pdf/layout-page"
-import { StampPage } from "@/components/pdf/stamp-page"
-import { FramePage } from "@/components/frame-page"
-import { MattePage } from "@/components/matte-page"
-import { ScanPage } from "@/components/codes/scan-page"
-import { QrPage } from "@/components/codes/qr-page"
-import { BarcodePage } from "@/components/codes/barcode-page"
-import { AuditPage } from "@/components/pdf/audit-data"
-import { ComparisonPage } from "@/components/editors/comparison-page"
-import { PostCounterPage } from "@/components/social/post-counter-page"
-import { JsonTransformPage } from "@/components/editors/json-transform-page"
-import { SocialArtPage } from "@/components/social/art-page"
-import { BusinessPage } from "@/components/business/document-page"
-import { CodecWorkspace } from "@/components/editors/codec-workspace"
-import { StyledWorkspace } from "@/components/editors/styled-workspace"
-import { WorksheetPage } from "@/components/calculators/worksheet-page"
-import { PdfTextPage } from "@/components/pdf/text-page"
-import { PdfRasterPage } from "@/components/pdf/raster-page"
 import { isRasterPdf } from "@/core/engines/pdf-render-specs"
-import { PdfReaderPage } from "@/components/pdf/reader-page"
-import { PresentationPage } from "@/components/pdf/presentation-page"
-import { BatchWorkspace } from "@/components/batch-workspace"
-import { EffectsWorkspace } from "@/components/effects-workspace"
 import { liveIds, lookupTool } from "@/core/manifest"
 import { byId } from "@/catalog"
-import { FolderOverview } from "@/components/files/overview"
-import { ArchivePage } from "@/components/files/archive"
-import { RenamePage } from "@/components/files/rename"
-import { ProtectionPage } from "@/components/pdf/protection-page"
-import { OfficePage } from "@/components/pdf/office-page"
-import { PrintPage } from "@/components/pdf/print-page"
-import { ColorsPage } from "@/components/design/colors-page"
-import { ImageColorsPage } from "@/components/design/image-colors"
-import { SvgPage } from "@/components/design/svg-page"
-import { ImageArtPage } from "@/components/image-art/page"
-import { ImageReviewPage } from "@/components/image-art/review"
-import { LatexPage } from "@/components/editors/latex-page"
-import { PdfReviewPage } from "@/components/pdf/review-page"
-import { PdfEditPage } from "@/components/pdf/edit-page"
-import { FontPage } from "@/components/design/fonts-page"
-import { GradientPage } from "@/components/design/gradient-page"
-import { CodeImagePage } from "@/components/design/code-image-page"
-import { BoxStylePage } from "@/components/design/box-style-page"
-import { Workspace } from "@/components/workspace"
 import { notFound } from "next/navigation"
 export const dynamicParams = false
 export const generateStaticParams = () => liveIds.map((slug) => ({ slug }))
