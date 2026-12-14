@@ -17,11 +17,14 @@ export async function checkPlayground(browser: Browser, url: URL) {
       await p.getByText("console.log output appears here").waitFor()
       await p.getByRole("checkbox", { name: "Auto-run" }).click()
       await p.getByRole("button", { name: "JavaScript", exact: true }).click()
-      await p
-        .getByRole("textbox", { name: "JavaScript code" })
-        .fill('console.log("local sample", 42)')
-      await p.getByRole("button", { name: "Run", exact: true }).click()
+      const editor = p.getByRole("textbox", { name: "JavaScript code" })
+      await editor.fill('console.log("local sample", 42)')
+      const before = await editor.innerText()
+      if (lang === "HTML")
+        await p.getByRole("button", { name: "Run", exact: true }).click()
+      else await editor.press(lang === "CSS" ? "Control+Enter" : "Meta+Enter")
       await p.getByRole("log").getByText("local sample 42").waitFor()
+      assert.equal(await editor.innerText(), before)
       assert.equal(
         await p.locator("iframe").getAttribute("sandbox"),
         "allow-scripts",

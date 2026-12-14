@@ -96,6 +96,7 @@ export function PlaygroundPage({ id }: { id: string }) {
             key={lang}
             lang={lang}
             value={project[key]}
+            run={() => run(project)}
             change={(s) => P((p) => (p[key] === s ? p : { ...p, [key]: s }))}
           />
         </Card>

@@ -9,10 +9,12 @@ export function SourceEditor({
   lang,
   value,
   change,
+  run,
 }: {
   lang: string
   value: string
   change: (s: string) => void
+  run: () => void
 }) {
   const root = useRef<HTMLDivElement>(null),
     view = useRef<EditorView | null>(null),
@@ -78,5 +80,25 @@ export function SourceEditor({
         changes: { from: 0, to: v.state.doc.length, insert: value },
       })
   }, [value])
-  return <div ref={root} className="h-full min-h-80 min-w-0" />
+  return (
+    <div
+      ref={root}
+      className="h-full min-h-80 min-w-0"
+      onKeyDownCapture={(e) => {
+        // CodeMirror normally handles this chord by inserting a blank line.
+        if (
+          e.key !== "Enter" ||
+          e.metaKey === e.ctrlKey ||
+          e.altKey ||
+          e.shiftKey ||
+          e.nativeEvent.isComposing ||
+          e.defaultPrevented
+        )
+          return
+        e.preventDefault()
+        e.stopPropagation()
+        if (!e.repeat) run()
+      }}
+    />
+  )
 }
