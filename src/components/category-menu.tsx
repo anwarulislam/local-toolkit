@@ -1,10 +1,10 @@
 "use client"
-import { useRef, type RefObject } from "react"
+import { useRef, useState, type RefObject } from "react"
 import { Button } from "./ui/button"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ChevronRight } from "lucide-react"
-import { collections, byId } from "@/catalog"
+import { collections, byId, searchCatalog } from "@/catalog"
 import { liveIds } from "@/core/manifest"
 import { CategoryIcon, ToolIcon } from "./tool-icon"
 import {
@@ -29,30 +29,30 @@ function Results({
   input: RefObject<HTMLInputElement | null>
 }) {
   const router = useRouter(),
-    ids = c.ids.filter((id) => live.has(id))
+    [query, setQuery] = useState(""),
+    ids = (
+      query.trim() ? searchCatalog(query, c.id).map((t) => t.id) : c.ids
+    ).filter((id) => live.has(id))
   return (
     <>
-      <Command label={c.name + " tools"} loop>
+      <Command label={c.name + " tools"} loop shouldFilter={false}>
         <CommandInput
           ref={input}
+          value={query}
+          onValueChange={setQuery}
           autoFocus
           aria-label={"Search " + c.name + " tools"}
           placeholder={"Search " + c.name.toLowerCase() + " tools…"}
         />
         <CommandList>
-          <CommandEmpty>
-            {ids.length
-              ? "No matching tools. Try another search."
-              : "No tools available in this collection yet."}
-          </CommandEmpty>
+          <CommandEmpty>No matching tools. Try another search.</CommandEmpty>
           <CommandGroup>
             {ids.map((id) => {
               const t = byId.get(id)!
               return (
                 <CommandItem
                   key={id}
-                  value={t.name + " " + id}
-                  keywords={[t.summary]}
+                  value={id}
                   onSelect={() => {
                     close()
                     router.push("/tools/" + id + "/")
@@ -89,6 +89,19 @@ export function CategoryMenu({
   const open = active === c.id
   const input = useRef<HTMLInputElement>(null),
     trigger = useRef<HTMLButtonElement>(null)
+  if (!c.ids.length)
+    return (
+      <Link
+        href={"/" + c.id + "/"}
+        aria-label={c.name}
+        title={c.name}
+        onClick={onNavigate}
+        aria-current={current ? "page" : undefined}
+      >
+        <CategoryIcon id={c.id} />
+        <span>{c.name}</span>
+      </Link>
+    )
   const label = (
     <>
       <CategoryIcon id={c.id} />

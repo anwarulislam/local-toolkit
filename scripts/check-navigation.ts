@@ -138,7 +138,7 @@ export async function checkNavigation(browser: Browser, base: URL) {
     )
     await input.fill("no-match-zz")
     await p.getByText("No matching tools. Try another search.").waitFor()
-    await input.fill("batch resize")
+    await input.fill("batch reszie")
     await input.press("Enter")
     await p.waitForURL("**/tools/batch-resize/")
     await p.mouse.move(900, 750)

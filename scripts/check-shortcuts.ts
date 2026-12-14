@@ -91,8 +91,13 @@ export async function checkShortcuts(browser: Browser, base: URL) {
     )
     await type("Alt+r")
     const related = dialog("Related tools")
+    await p.waitForFunction(() =>
+      document.activeElement?.matches('[role="dialog"] [role="combobox"]'),
+    )
     for (let i = 0; i < 25; i++) await type("ArrowDown")
-    assert.ok((await related.getByRole("option").count()) > 24)
+    const item = related.getByRole("option").nth(25)
+    await item.waitFor()
+    assert.equal(await item.getAttribute("aria-selected"), "true")
     await related.getByRole("combobox").fill("csv to json")
     await related
       .getByRole("option", { name: /CSV to JSON/i })

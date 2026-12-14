@@ -38,10 +38,16 @@ const descriptions: Record<string, string> = {
   social: "Prepare content for social platforms.",
   security: "Generate passwords, keys and checksums.",
   media: "Generate and inspect audio and video.",
-  career: "Explore career opportunities.",
 }
 const available = new Set(liveIds)
-const pages = ["Recent", "Favorites", "Settings", "Privacy", "Contact"]
+const pages = [
+  "Recent",
+  "Favorites",
+  "Settings",
+  "Privacy",
+  "Contact",
+  "Career",
+]
 export function SearchPalette({
   library: l,
   mode,
@@ -179,7 +185,19 @@ export function SearchPalette({
               ? "Search more tools in " + related.name
               : "Search tools, categories, recent files and workspace pages."}
         </DialogDescription>
-        <Command label={title} shouldFilter={false} loop>
+        <Command
+          label={title}
+          shouldFilter={false}
+          loop
+          onValueChange={(key) => {
+            // A held arrow key can outrun scroll events and wrap a short list.
+            if (
+              regular.length > limit &&
+              key === "tool-" + regular[limit - 6]?.id
+            )
+              setLimit(limit + 24)
+          }}
+        >
           <div className="search-entry">
             <CommandInput
               value={q}
