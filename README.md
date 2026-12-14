@@ -17,7 +17,32 @@ Visit [localhost on port 3000](http://localhost:3000). No database, account, API
 
 ## Search and favorites
 
-Press **⌘K** on macOS or **Ctrl+K** on Windows and Linux. Search a tool, category or recent filename. Use the arrow keys to move, Enter to open, and Escape to close. Star a tool beside its title to pin it to Favorites, the dashboard and the top of search. [View the palette](docs/screenshots/command-palette.png) or read the [library behavior notes](docs/search-and-library.md).
+Press **⌘K** on macOS or **Ctrl+K** on Windows and Linux to find a tool, category, recent file or action. Use the arrow keys to move, Enter to open and Escape to close. Star a tool beside its title to pin it to Favorites, the dashboard and the top of search. The directory and sidebar understand multiword searches and common typos. In the directory, Enter opens the top match and ↓ moves focus to its card.
+
+Focus a dropdown and start typing to filter options. Use ↑ and ↓ to highlight a match and Enter to apply it. Escape closes the list without changing the value.
+
+## Keyboard shortcuts
+
+Press **?** or select the keyboard icon for a searchable list of actions available on the current page. Choose an action from that list to run it. On a phone, open search and tap **Shortcuts**.
+
+| Keys                 | Action                                         |
+| -------------------- | ---------------------------------------------- |
+| `/` or `Ctrl/⌘ K`    | Search tools, files and actions                |
+| `Alt O`              | Open files                                     |
+| `Alt B`              | Collapse or expand the desktop sidebar         |
+| `Alt R`              | Search related tools                           |
+| `Alt S`              | Add or remove the current favorite             |
+| `Alt I`              | Focus the first editable input or file chooser |
+| `Alt P`              | Focus or open tool options                     |
+| `Ctrl/⌘ Enter`       | Run the tool                                   |
+| `Ctrl/⌘ Shift Enter` | Copy the result                                |
+| `Ctrl/⌘ S`           | Download the result or open export options     |
+
+Run, copy and download shortcuts depend on the workspace and whether the action is ready. Use Option for Alt on a Mac. Single-key and Alt shortcuts stay out of text entry. Turn off **Single-key shortcuts** in Settings to disable `/` and `?`.
+
+In the shared text workspace, **Use result as input** sends the output back to the editor. **Undo** restores the previous input after clearing it or replacing it with an example, file or result. Editing the text discards that one-step backup.
+
+[Command palette](docs/screenshots/command-palette.png) · [Text workspace](docs/screenshots/text-workspace.png) · [Searchable options on mobile](docs/screenshots/search-options-mobile.png) · [Library behavior notes](docs/search-and-library.md)
 
 ## Open a file
 
@@ -57,18 +82,22 @@ The CLI accepts repeated inputs, for example `bun run tool batch-resize --input 
 
 ## Test, lint and format
 
-| Command                | Purpose                                              |
-| ---------------------- | ---------------------------------------------------- |
-| `bun test`             | Run engine, registry and integration tests           |
-| `bun run lint`         | Check code with Oxlint                               |
-| `bun run format`       | Format implementation files with Prettier            |
-| `bun run format:check` | Check formatting without changing files              |
-| `bun run typecheck`    | Check TypeScript                                     |
-| `bun run check`        | Run tests, lint, formatting checks and type checking |
-| `bun run build`        | Generate the production site in `out/`               |
-| `bun run preview`      | Serve the built site locally                         |
+| Command                   | Purpose                                                              |
+| ------------------------- | -------------------------------------------------------------------- |
+| `bun test`                | Run engine, registry and integration tests                           |
+| `bun run lint`            | Check code with Oxlint                                               |
+| `bun run format`          | Format implementation files with Prettier                            |
+| `bun run format:check`    | Check formatting without changing files                              |
+| `bun run typecheck`       | Check TypeScript                                                     |
+| `bun run check`           | Run tests, lint, formatting checks and type checking                 |
+| `bun run build`           | Generate the production site in `out/`                               |
+| `bun run preview`         | Serve the built site locally                                         |
+| `bun run test:browser`    | Test built routes, tool workflows, shortcuts and exports in Chromium |
+| `bun run test:workspaces` | Check every built tool for layout, labels and keyboard focus         |
 
-The [CI workflow](.github/workflows/check.yml) runs installation, checks, static export and Chromium smoke tests on Linux, macOS and Windows when GitHub Actions is enabled.
+Build before running either browser suite. Set `CHROMIUM_PATH` to an installed Chrome or Chromium executable if Playwright's browser is unavailable.
+
+The [CI workflow](.github/workflows/check.yml) runs installation, checks, static export and Chromium smoke tests on Linux, macOS and Windows when GitHub Actions is enabled. The Linux job also checks keyboard focus and desktop and phone layouts across the catalog.
 
 Use Bun for dependency installation, package scripts and tests on all platforms. Keep `bun.lock` in Git and use `bun add` or `bun add -d` to update it. Prettier is the formatter. Biome is the fallback if Prettier becomes unavailable.
 
