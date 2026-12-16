@@ -41,9 +41,21 @@ export async function requestCapture(o: Options): Promise<CaptureSource> {
     const stream = await devices.getUserMedia({
       video: o.mode === "Photo" || o.mode === "Webcam",
       audio:
-        o.mode === "Voice" || (o.mode === "Webcam" && o.microphone)
-          ? mic
-          : false,
+        o.mode === "Voice"
+          ? {
+              ...(mic === true ? {} : mic),
+              noiseSuppression:
+                typeof o.noiseSuppression === "boolean"
+                  ? o.noiseSuppression
+                  : undefined,
+              echoCancellation:
+                typeof o.echoCancellation === "boolean"
+                  ? o.echoCancellation
+                  : undefined,
+            }
+          : o.mode === "Webcam" && o.microphone
+            ? mic
+            : false,
     })
     parts.push(stream)
     return { stream, close }

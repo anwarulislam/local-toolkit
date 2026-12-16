@@ -91,6 +91,38 @@ export async function checkCapture(browser: Browser, url: URL) {
         assert.ok(raw.length > 150)
         if (id === "voice-recorder")
           assert.equal(new TextDecoder().decode(raw.slice(0, 4)), "RIFF")
+        if (id === "voice-recorder") {
+          const button = (name: string) =>
+            p.getByRole("button", { name, exact: true })
+          await p.locator("audio").evaluate(async (audio: HTMLAudioElement) => {
+            await audio.play()
+            audio.pause()
+          })
+          await p.getByLabel("Rename Recording 1").fill("Interview")
+          const original = p.waitForEvent("download")
+          await p.getByRole("button", { name: /^Download (WEBM|M4A)$/ }).click()
+          assert.match(
+            (await original).suggestedFilename(),
+            /^Interview\.(webm|m4a)$/,
+          )
+          await button("3s").click()
+          await button("Record").click()
+          await p.locator("main").getByText("Starting in 3").waitFor()
+          await button("Cancel").click()
+          await button("Off").click()
+          await button("Record").click()
+          await button("Pause").waitFor()
+          await p.waitForTimeout(800)
+          await button("Stop").click()
+          await p.getByLabel("Rename Recording 2").waitFor()
+          assert.equal(await p.locator("audio").count(), 2)
+          await button("Discard").first().click()
+          assert.equal(
+            await p.getByLabel("Rename Recording 1").inputValue(),
+            "Interview",
+          )
+          await button("Test microphone").click()
+        }
         await p.getByRole("button", { name: "Discard" }).click()
       }
       if (id !== "screen-recorder")

@@ -7,7 +7,7 @@ import {
   type CaptureSource,
 } from "@/core/engines/capture"
 import type { Options, Result } from "@/core/types"
-export function useCapture(o: Options) {
+export function useCapture(o: Options, onTake?: (result: Result) => void) {
   const source = useRef<CaptureSource | null>(null),
     session = useRef<ReturnType<typeof recordingSession> | null>(null),
     serial = useRef(0),
@@ -65,15 +65,17 @@ export function useCapture(o: Options) {
     E("")
     const token = serial.current
     try {
+      const previewing = !!source.current
       const src = await acquire(token)
       if (kind === "preview") return
-      if (kind === "photo") {
-        for (let n = 3; n > 0; n--) {
-          if (token !== serial.current) return
-          C(n)
-          await new Promise((r) => setTimeout(r, 1000))
-        }
+      const delay = kind === "photo" ? 3 : Number(o.countdown || 0)
+      for (let n = delay; n > 0; n--) {
         if (token !== serial.current) return
+        C(n)
+        await new Promise((r) => setTimeout(r, 1000))
+      }
+      if (token !== serial.current) return
+      if (kind === "photo") {
         const photo = await capturePhoto(src, !!o.mirror)
         if (token === serial.current) Photos((p) => [photo, ...p])
         return
@@ -86,7 +88,8 @@ export function useCapture(o: Options) {
       void s.finished
         .then((r) => {
           if (token === serial.current) {
-            R(r)
+            if (onTake) onTake(r)
+            else R(r)
             T(Number(r.metrics?.Duration || 0) * 1000)
           }
         })
@@ -98,7 +101,10 @@ export function useCapture(o: Options) {
           if (token === serial.current) {
             session.current = null
             P("idle")
-            if (o.mode === "Screen") {
+            if (
+              o.mode === "Screen" ||
+              (o.mode === "Voice" && (!previewing || !src.stream.active))
+            ) {
               src.close()
               source.current = null
               Stream(null)
@@ -140,6 +146,7 @@ export function useCapture(o: Options) {
     pause: () => {
       if (phase === "recording") {
         session.current?.pause()
+        T(session.current?.elapsed() ?? 0)
         P("paused")
       } else {
         session.current?.resume()
