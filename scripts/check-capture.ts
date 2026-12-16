@@ -42,6 +42,12 @@ export async function checkCapture(browser: Browser, url: URL) {
       value: () => synth({ video: true, audio: true }),
     })
   })
+  const button = (name: string) => p.getByRole("button", { name, exact: true })
+  async function downloadAll() {
+    const all = p.waitForEvent("download")
+    await button("Download all").click()
+    return unzipSync(await Bun.file((await (await all).path())!).bytes())
+  }
   try {
     for (const id of captureIds) {
       await p.goto(new URL("/tools/" + id + "/", url).href)
@@ -60,6 +66,16 @@ export async function checkCapture(browser: Browser, url: URL) {
           v = new DataView(raw.buffer, raw.byteOffset)
         assert.equal(v.getUint32(16), 160)
         assert.equal(v.getUint32(20), 100)
+        await button("Off").click()
+        await button("Take photo").click()
+        await p.getByLabel("Rename Photo 1").fill("Portrait")
+        await p.getByLabel("Rename Photo 2").fill("Portrait")
+        const photos = await downloadAll()
+        assert.deepEqual(Object.keys(photos).sort(), [
+          "Portrait (2).png",
+          "Portrait.png",
+        ])
+        assert.deepEqual(photos["Portrait (2).png"], raw)
       } else {
         await p.getByRole("button", { name: "Record", exact: true }).click()
         if (id !== "voice-recorder")
@@ -93,8 +109,6 @@ export async function checkCapture(browser: Browser, url: URL) {
         if (id === "voice-recorder")
           assert.equal(new TextDecoder().decode(raw.slice(0, 4)), "RIFF")
         if (id === "voice-recorder") {
-          const button = (name: string) =>
-            p.getByRole("button", { name, exact: true })
           await button("Play Recording 1").click()
           await button("Pause Recording 1").click()
           await p
@@ -128,11 +142,7 @@ export async function checkCapture(browser: Browser, url: URL) {
           await button("Stop").click()
           await p.getByLabel("Rename Recording 2").waitFor()
           assert.equal(await p.locator("audio").count(), 2)
-          const all = p.waitForEvent("download")
-          await button("Download all").click()
-          const archive = unzipSync(
-            await Bun.file((await (await all).path())!).bytes(),
-          )
+          const archive = await downloadAll()
           assert.equal(Object.keys(archive).length, 2)
           assert.ok(
             Object.keys(archive).some((name) =>
@@ -150,7 +160,28 @@ export async function checkCapture(browser: Browser, url: URL) {
           )
           await button("Test microphone").click()
         }
-        await p.getByRole("button", { name: "Discard" }).click()
+        await button("Discard").click()
+        if (id === "screen-recorder") {
+          await button("3s").click()
+          await button("Record").click()
+          await p.locator("main").getByText("Starting in 3").waitFor()
+          const preview = p.getByLabel("Live preview")
+          const stream = await preview.evaluateHandle(
+            (video: HTMLVideoElement) => video.srcObject as MediaStream,
+          )
+          await stream.evaluate((s) => {
+            const display = s.getVideoTracks()[0]
+            display.stop()
+            display.dispatchEvent(new Event("ended"))
+          })
+          await button("Record").waitFor()
+          assert.ok(
+            await stream.evaluate((s) =>
+              s.getTracks().every((t) => t.readyState === "ended"),
+            ),
+          )
+          await stream.dispose()
+        }
       }
       if (id !== "screen-recorder")
         await p.getByRole("button", { name: "Turn off" }).click()

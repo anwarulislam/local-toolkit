@@ -1,232 +1,235 @@
 "use client"
 import { useState } from "react"
 import Link from "next/link"
+import {
+  Camera,
+  Mic,
+  MonitorUp,
+  Video,
+  Pause,
+  Play,
+  Square,
+} from "lucide-react"
 import { BenchFrame } from "../bench-frame"
 import { Button, buttonVariants } from "../ui/button"
-import { Card } from "../ui/card"
-import { Checkbox } from "../ui/checkbox"
-import { Field, FieldLabel } from "../ui/field"
-import { VoiceRecorder } from "./voice-recorder"
 import { MediaError } from "../video/use-video"
-import { downloadResult } from "../pdf/use-document"
-import { useObjectUrl } from "../use-image-job"
-import { useCapture } from "./use-capture"
-import { CapturePreview } from "./preview"
 import { captureModes, captureIds } from "@/core/engines/capture-specs"
 import { audioClock } from "@/core/engines/pcm"
-import type { Result } from "@/core"
+import { useCapture } from "./use-capture"
+import { CapturePreview, MicMeter } from "./preview"
+import { useTakes, Takes } from "./takes"
+import { CaptureSettings } from "./settings"
+
+const icons = [MonitorUp, Video, Mic, Camera]
 export function CapturePage({ id }: { id: string }) {
-  if (id === "voice-recorder")
-    return (
-      <VoiceRecorder
-        id={id}
-        modes={(locked) => <CaptureModes mode="Voice" locked={locked} />}
-      />
-    )
-  return <CameraCapture id={id} />
-}
-function CameraCapture({ id }: { id: string }) {
-  const mode = captureModes[captureIds.indexOf(id)],
-    photo = mode === "Photo",
-    screen = mode === "Screen",
-    [microphone, M] = useState(true),
-    [system, S] = useState(true),
-    [mirror, F] = useState(true),
-    [tip, H] = useState(true),
-    c = useCapture({ mode, microphone, system, mirror }),
-    active = c.phase !== "idle",
-    locked = active || c.busy,
-    r = c.result,
-    blob = r?.value as Blob | undefined,
-    url = useObjectUrl(blob),
-    size = blob ? (blob.size / 1024).toFixed(1) + " KB" : "",
-    time = audioClock(c.elapsed / 1000),
-    save = (r: Result) => downloadResult(r.value, r.mime, r.filename)
-  function toggle(
-    label: string,
-    v: boolean,
-    set: (v: boolean) => void,
-    restart = false,
-  ) {
-    return (
-      <Field orientation="horizontal">
-        <Checkbox
-          id={label}
-          checked={v}
-          disabled={locked}
-          onCheckedChange={(b) => {
-            if (restart && c.stream) c.reset()
-            set(!!b)
-          }}
-        />
-        <FieldLabel htmlFor={label}>{label}</FieldLabel>
-      </Field>
-    )
-  }
-  return (
-    <BenchFrame
-      id={id}
-      status={
-        active
-          ? (c.phase === "paused" ? "Paused " : "Recording ") + time
-          : r
-            ? "Recorded " + time + " · " + size
-            : c.stream
-              ? "Ready"
-              : "Nothing is captured until you start"
-      }
-      commands={
-        active ? (
-          <>
-            <Button size="sm" variant="outline" onClick={c.pause}>
-              {c.phase === "paused" ? "Resume" : "Pause"}
-            </Button>
-            <Button size="sm" onClick={c.stop}>
-              Stop
-            </Button>
-          </>
-        ) : (
-          <Button
-            size="sm"
-            disabled={c.busy}
-            onClick={() => void c.act(photo ? "photo" : "record")}
-          >
-            {photo ? "Take photo" : "Record"}
-          </Button>
-        )
-      }
-    >
-      <div className="audio-workspace capture-workspace">
-        {screen && tip && (
-          <div className="capture-note">
-            <small>
-              Choose a screen, window or tab to record. Download the recording
-              before closing this page.
-            </small>
-            <Button
-              size="icon-xs"
-              aria-label="Dismiss tip"
-              variant="ghost"
-              onClick={() => H(false)}
-            >
-              ×
-            </Button>
-          </div>
-        )}
-        <MediaError error={c.error} />
-        <Card className="audio-card">
-          <CaptureModes mode={mode} locked={locked} />
-          <div className="capture-options">
-            {screen ? (
-              <>
-                {toggle("Include tab/system audio", system, S)}
-                {toggle("Include microphone", microphone, M)}
-              </>
-            ) : (
-              <>
-                {!photo && toggle("Record microphone", microphone, M, true)}
-                {toggle("Mirror preview", mirror, F)}
-              </>
-            )}
-            {!screen && !active && (
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={c.busy}
-                onClick={() => void c.act("preview")}
-              >
-                {c.stream ? "Turn off" : "Start camera"}{" "}
-              </Button>
-            )}
-          </div>
-          <div className="capture-pipeline">
-            <CapturePreview stream={c.stream} mirror={!screen && mirror} />
-            {!c.stream && (
-              <p>
-                {screen
-                  ? "Press Record, then choose a screen, window or tab"
-                  : "Camera is off"}
-              </p>
-            )}
-            {active && <b>● {time}</b>}
-            {c.count > 0 && <strong className="countdown">{c.count}</strong>}
-          </div>
-        </Card>
-        {r && url && (
-          <Card className="audio-card">
-            <strong>Recording · {size}</strong>
-            <video controls playsInline src={url} />
-            <header>
-              <Button size="sm" onClick={() => save(r)}>
-                Download {r.filename.split(".").pop()!.toUpperCase()}
-              </Button>
-              <Button size="sm" variant="ghost" onClick={c.discard}>
-                Discard
-              </Button>
-            </header>
-          </Card>
-        )}
-        {c.photos.length > 0 && (
-          <Card className="audio-card">
-            <strong>Photos ({c.photos.length})</strong>
-            <div className="gif-grid">
-              {c.photos.map((p, i) => (
-                <Photo
-                  key={p.filename + i}
-                  r={p}
-                  del={() => c.removePhoto(i)}
-                />
-              ))}
-            </div>
-          </Card>
-        )}
-        <small>
-          Recordings stay in this tab. Download what you want to keep before
-          closing it.
-        </small>
-      </div>
-    </BenchFrame>
-  )
-}
-function Photo({ r, del }: { r: Result; del: () => void }) {
-  const url = useObjectUrl(r.value as Blob)
-  return (
-    <div className="camera-photo">
-      {url && <img src={url} alt="Captured photo" />}
-      <Button
-        size="xs"
-        onClick={() => downloadResult(r.value, r.mime, r.filename)}
-      >
-        PNG
-      </Button>
-      <Button variant="ghost" size="xs" onClick={del}>
-        Discard
-      </Button>
-    </div>
-  )
+  return <Studio key={id} id={id} />
 }
 
-function CaptureModes({ mode, locked }: { mode: string; locked: boolean }) {
-  return (
-    <nav className="capture-modes" aria-label="Capture modes">
-      {captureModes.map((m, i) =>
-        locked ? (
-          <Button variant={mode === m ? "secondary" : "ghost"} disabled key={m}>
-            {m}
-          </Button>
-        ) : (
-          <Link
-            key={m}
-            aria-current={mode === m ? "page" : undefined}
-            className={buttonVariants({
-              variant: mode === m ? "secondary" : "ghost",
-            })}
-            href={"/tools/" + captureIds[i] + "/"}
-          >
-            {m}
-          </Link>
-        ),
+function Studio({ id }: { id: string }) {
+  const index = captureIds.indexOf(id),
+    mode = captureModes[index],
+    Icon = icons[index],
+    voice = mode === "Voice",
+    photo = mode === "Photo",
+    screen = mode === "Screen",
+    takes = useTakes(),
+    [settings, setSettings] = useState({
+      device: "",
+      camera: "",
+      microphone: true,
+      system: true,
+      mirror: true,
+      noiseSuppression: true,
+      echoCancellation: true,
+      countdown: photo ? 3 : 0,
+    }),
+    c = useCapture({ mode, ...settings }, takes.add),
+    active = c.phase !== "idle",
+    locked = active || c.busy,
+    paused = c.phase === "paused",
+    status = paused
+      ? "Paused"
+      : active
+        ? "Recording"
+        : c.count
+          ? "Starting in " + c.count
+          : c.busy
+            ? "Connecting…"
+            : c.stream
+              ? voice
+                ? "Microphone on"
+                : "Camera on"
+              : photo
+                ? "Ready for photo"
+                : "Ready to record",
+    time = audioClock(active ? c.elapsed / 1000 : 0),
+    [clock, fraction] = time.split(".")
+  const indicator = (
+    <div className="flex items-center gap-2 text-sm font-medium text-zinc-200">
+      <span
+        className={`size-2 rounded-full ${paused ? "bg-amber-400" : active ? "bg-rose-500" : c.stream ? "bg-emerald-400" : "bg-zinc-400"}`}
+      />
+      {status}
+    </div>
+  )
+  const controls = (
+    <div className="flex h-12 items-center justify-center gap-3">
+      {active && (
+        <Button
+          className="h-12 rounded-full bg-white/10 px-5 text-white hover:bg-white/20"
+          onClick={c.pause}
+        >
+          {paused ? <Play /> : <Pause />}
+          {paused ? "Resume" : "Pause"}
+        </Button>
       )}
-    </nav>
+      {c.busy ? (
+        <Button
+          variant="secondary"
+          className="h-12 rounded-full px-7"
+          onClick={c.reset}
+        >
+          Cancel
+        </Button>
+      ) : (
+        <Button
+          className="h-12 min-w-32 rounded-full bg-rose-600 px-7 text-base text-white shadow-[0_0_0_6px_#ff58751a] hover:bg-rose-700"
+          onClick={() => {
+            if (active) c.stop()
+            else {
+              takes.pause()
+              void c.act(photo ? "photo" : "record")
+            }
+          }}
+        >
+          {active ? (
+            <>
+              <Square fill="currentColor" />
+              Stop
+            </>
+          ) : (
+            <>
+              <Icon className="size-5" />
+              {photo ? "Take photo" : "Record"}
+            </>
+          )}
+        </Button>
+      )}
+    </div>
+  )
+  return (
+    <BenchFrame id={id} status={status}>
+      <div className="@container grid grid-cols-1 gap-4 p-3 sm:gap-5 sm:p-6">
+        <nav
+          className="grid w-full grid-cols-4 gap-1 rounded-xl border bg-card p-1 @lg:flex @lg:w-fit"
+          aria-label="Capture modes"
+        >
+          {captureModes.map((m, i) => {
+            const ModeIcon = icons[i],
+              content = (
+                <>
+                  <ModeIcon className="hidden size-4 @lg:block" />
+                  {m}
+                </>
+              ),
+              variant = mode === m ? "secondary" : "ghost",
+              className = "min-w-0 px-1 text-xs @lg:px-4 @lg:text-sm"
+            return locked ? (
+              <Button className={className} variant={variant} disabled key={m}>
+                {content}
+              </Button>
+            ) : (
+              <Link
+                key={m}
+                aria-current={mode === m ? "page" : undefined}
+                className={buttonVariants({ variant, className })}
+                href={"/tools/" + captureIds[i] + "/"}
+              >
+                {content}
+              </Link>
+            )
+          })}
+        </nav>
+        <MediaError error={c.error} />
+        <div className="grid gap-4 @2xl:grid-cols-[minmax(0,1fr)_clamp(18rem,24%,23rem)]">
+          {voice ? (
+            <section
+              aria-label="Recorder"
+              className="flex min-h-80 min-w-0 flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl bg-[#15151e] py-7 text-white [background-image:radial-gradient(ellipse_at_50%_55%,#33202f,transparent_72%)]"
+            >
+              {indicator}
+              <div
+                role="timer"
+                className="text-6xl font-medium tracking-tight tabular-nums sm:text-7xl"
+              >
+                {clock.padStart(5, "0")}
+                <span className="text-[.62em] text-zinc-400">.{fraction}</span>
+              </div>
+              <MicMeter stream={c.stream} phase={c.phase} />
+              {controls}
+            </section>
+          ) : (
+            <section
+              aria-label="Capture studio"
+              className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-[#15151e] text-white"
+            >
+              <div className="relative grid min-h-[clamp(15rem,41cqw,54vh)] flex-1 place-items-center bg-black/30">
+                <CapturePreview
+                  stream={c.stream}
+                  mirror={!screen && settings.mirror}
+                />
+                {!c.stream && (
+                  <div className="capture-viewfinder absolute inset-0 flex flex-col items-center justify-center gap-3 px-5 text-center">
+                    <div className="mb-1 rounded-2xl border border-white/10 bg-white/5 p-4 text-rose-300 shadow-lg">
+                      <Icon size={36} strokeWidth={1.5} />
+                    </div>
+                    <h2 className="text-xl font-semibold tracking-tight">
+                      {screen
+                        ? "Share your screen"
+                        : photo
+                          ? "Take a photo"
+                          : "Record with your webcam"}
+                    </h2>
+                    <p className="max-w-xs text-sm text-zinc-400">
+                      {screen
+                        ? "Choose a tab, window, or entire screen when you press Record."
+                        : "Start the camera to check your framing."}
+                    </p>
+                  </div>
+                )}
+                {c.stream && (
+                  <div className="absolute top-3 left-3 flex items-center gap-3 rounded-lg bg-black/70 px-3 py-1.5">
+                    {indicator}
+                    {active && (
+                      <span role="timer" className="text-sm tabular-nums">
+                        {time}
+                      </span>
+                    )}
+                  </div>
+                )}
+                {c.count > 0 && (
+                  <strong className="absolute rounded-full bg-black/60 p-6 text-6xl tabular-nums">
+                    {c.count}
+                  </strong>
+                )}
+              </div>
+              <div className="border-t border-white/10 py-5">{controls}</div>
+            </section>
+          )}
+          <CaptureSettings
+            mode={mode}
+            stream={c.stream}
+            locked={locked}
+            settings={settings}
+            set={(patch, restart) => {
+              if (restart) c.reset()
+              setSettings((prev) => ({ ...prev, ...patch }))
+            }}
+            preview={() => void c.act("preview")}
+          />
+        </div>
+        <Takes takes={takes} mode={mode} locked={locked} />
+      </div>
+    </BenchFrame>
   )
 }

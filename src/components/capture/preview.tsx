@@ -21,6 +21,7 @@ export function CapturePreview({
   return (
     <video
       aria-label="Live preview"
+      className="absolute inset-0 size-full object-contain"
       style={{ transform: mirror ? "scaleX(-1)" : undefined }}
       hidden={!stream}
       muted

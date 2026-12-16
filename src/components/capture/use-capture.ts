@@ -7,7 +7,7 @@ import {
   type CaptureSource,
 } from "@/core/engines/capture"
 import type { Options, Result } from "@/core/types"
-export function useCapture(o: Options, onTake?: (result: Result) => void) {
+export function useCapture(o: Options, onTake: (result: Result) => void) {
   const source = useRef<CaptureSource | null>(null),
     session = useRef<ReturnType<typeof recordingSession> | null>(null),
     serial = useRef(0),
@@ -17,9 +17,7 @@ export function useCapture(o: Options, onTake?: (result: Result) => void) {
     [busy, B] = useState(false),
     [error, E] = useState(""),
     [elapsed, T] = useState(0),
-    [count, C] = useState(0),
-    [result, R] = useState<Result | null>(null),
-    [photos, Photos] = useState<Result[]>([])
+    [count, C] = useState(0)
   const release = useCallback(() => {
     serial.current++
     session.current?.stop()
@@ -51,6 +49,14 @@ export function useCapture(o: Options, onTake?: (result: Result) => void) {
       throw new Error("Capture was cancelled.")
     }
     source.current = s
+    // MediaRecorder handles interruptions once recording has started.
+    const ended = () => {
+      if (source.current !== s || session.current) return
+      reset()
+      E("Capture ended before recording started.")
+    }
+    for (const track of s.stream.getTracks())
+      track.addEventListener("ended", ended, { once: true })
     Stream(s.stream)
     return s
   }
@@ -67,8 +73,11 @@ export function useCapture(o: Options, onTake?: (result: Result) => void) {
     try {
       const previewing = !!source.current
       const src = await acquire(token)
+      if (token !== serial.current) return
+      if (src.stream.getTracks().some((t) => t.readyState === "ended"))
+        throw new Error("The capture source is no longer available.")
       if (kind === "preview") return
-      const delay = kind === "photo" ? 3 : Number(o.countdown || 0)
+      const delay = Number(o.countdown || 0)
       for (let n = delay; n > 0; n--) {
         if (token !== serial.current) return
         C(n)
@@ -77,19 +86,19 @@ export function useCapture(o: Options, onTake?: (result: Result) => void) {
       if (token !== serial.current) return
       if (kind === "photo") {
         const photo = await capturePhoto(src, !!o.mirror)
-        if (token === serial.current) Photos((p) => [photo, ...p])
+        if (token === serial.current) onTake(photo)
         return
       }
+      if (src.stream.getTracks().some((t) => t.readyState === "ended"))
+        throw new Error("Capture ended before recording started.")
       const s = recordingSession(src, String(o.mode))
       session.current = s
       P("recording")
-      R(null)
       T(0)
       void s.finished
         .then((r) => {
           if (token === serial.current) {
-            if (onTake) onTake(r)
-            else R(r)
+            onTake(r)
             T(Number(r.metrics?.Duration || 0) * 1000)
           }
         })
@@ -103,7 +112,8 @@ export function useCapture(o: Options, onTake?: (result: Result) => void) {
             P("idle")
             if (
               o.mode === "Screen" ||
-              (o.mode === "Voice" && (!previewing || !src.stream.active))
+              (o.mode === "Voice" && !previewing) ||
+              src.stream.getTracks().some((t) => t.readyState === "ended")
             ) {
               src.close()
               source.current = null
@@ -135,13 +145,6 @@ export function useCapture(o: Options, onTake?: (result: Result) => void) {
     error,
     elapsed,
     count,
-    result,
-    photos,
-    discard: () => {
-      R(null)
-      T(0)
-    },
-    removePhoto: (i: number) => Photos((p) => p.filter((_, j) => i !== j)),
     stop: () => session.current?.stop(),
     pause: () => {
       if (phase === "recording") {
