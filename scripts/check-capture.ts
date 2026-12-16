@@ -1,3 +1,4 @@
+import { unzipSync } from "fflate"
 import assert from "node:assert/strict"
 import type { Browser } from "playwright-core"
 import { captureIds } from "../src/core/engines/capture-specs"
@@ -94,10 +95,16 @@ export async function checkCapture(browser: Browser, url: URL) {
         if (id === "voice-recorder") {
           const button = (name: string) =>
             p.getByRole("button", { name, exact: true })
-          await p.locator("audio").evaluate(async (audio: HTMLAudioElement) => {
-            await audio.play()
-            audio.pause()
-          })
+          await button("Play Recording 1").click()
+          await button("Pause Recording 1").click()
+          await p
+            .getByRole("slider", { name: "Seek recording" })
+            .press("ArrowRight")
+          assert.ok(
+            await p
+              .locator("audio")
+              .evaluate((el: HTMLAudioElement) => el.currentTime > 0),
+          )
           await p.getByLabel("Rename Recording 1").fill("Interview")
           const original = p.waitForEvent("download")
           await p.getByRole("button", { name: /^Download (WEBM|M4A)$/ }).click()
@@ -105,6 +112,11 @@ export async function checkCapture(browser: Browser, url: URL) {
             (await original).suggestedFilename(),
             /^Interview\.(webm|m4a)$/,
           )
+          await button("Trim").click()
+          await p.getByLabel("Trim start").press("PageUp")
+          await p.getByLabel("Trim end").press("PageDown")
+          await button("Apply trim").click()
+          await button("Restore original").waitFor()
           await button("3s").click()
           await button("Record").click()
           await p.locator("main").getByText("Starting in 3").waitFor()
@@ -116,6 +128,21 @@ export async function checkCapture(browser: Browser, url: URL) {
           await button("Stop").click()
           await p.getByLabel("Rename Recording 2").waitFor()
           assert.equal(await p.locator("audio").count(), 2)
+          const all = p.waitForEvent("download")
+          await button("Download all").click()
+          const archive = unzipSync(
+            await Bun.file((await (await all).path())!).bytes(),
+          )
+          assert.equal(Object.keys(archive).length, 2)
+          assert.ok(
+            Object.keys(archive).some((name) =>
+              /^Recording 2\.(webm|m4a)$/.test(name),
+            ),
+          )
+          const trimmed = archive["Interview.wav"]
+          assert.equal(new TextDecoder().decode(trimmed.slice(0, 4)), "RIFF")
+          assert.ok(trimmed.length > 44 && trimmed.length < raw.length * 0.9)
+          await button("Restore original").click()
           await button("Discard").first().click()
           assert.equal(
             await p.getByLabel("Rename Recording 1").inputValue(),

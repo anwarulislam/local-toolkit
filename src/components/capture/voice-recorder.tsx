@@ -1,32 +1,24 @@
 "use client"
-import { useState, useEffect, useRef, type ReactNode } from "react"
+import { useState, useEffect, type ReactNode } from "react"
 import {
-  AudioLines,
   Mic,
   MicOff,
   Pause,
   Play,
   Square,
-  Download,
-  Trash2,
   SlidersHorizontal,
   Timer,
-  LockKeyhole,
 } from "lucide-react"
 import { BenchFrame } from "../bench-frame"
 import { Button } from "../ui/button"
 import { Switch } from "../ui/switch"
-import { Input } from "../ui/input"
 import { MenuSelect } from "../menu-select"
 import { MediaError } from "../video/use-video"
-import { downloadResult } from "../pdf/use-document"
-import { useObjectUrl } from "../use-image-job"
-import { audioClock, decodeAudio, wavBytes } from "@/core/engines/pcm"
-import type { Result } from "@/core"
+import { audioClock } from "@/core/engines/pcm"
 import { useCapture } from "./use-capture"
 import { MicMeter } from "./preview"
 
-type Take = { id: number; result: Result }
+import { useTakes, Takes } from "./takes"
 export function VoiceRecorder({
   id,
   modes,
@@ -34,14 +26,12 @@ export function VoiceRecorder({
   id: string
   modes: (locked: boolean) => ReactNode
 }) {
-  const [takes, setTakes] = useState<Take[]>([]),
-    next = useRef(0),
+  const takes = useTakes(),
     [device, setDevice] = useState(""),
     [devices, setDevices] = useState<MediaDeviceInfo[]>([]),
     [noise, setNoise] = useState(true),
     [echo, setEcho] = useState(true),
     [countdown, setCountdown] = useState(0),
-    list = useRef<HTMLDivElement>(null),
     c = useCapture(
       {
         mode: "Voice",
@@ -50,10 +40,7 @@ export function VoiceRecorder({
         echoCancellation: echo,
         countdown,
       },
-      (result) => {
-        const take = { id: ++next.current, result }
-        setTakes((prev) => [take, ...prev])
-      },
+      takes.add,
     ),
     active = c.phase !== "idle",
     locked = active || c.busy,
@@ -97,15 +84,12 @@ export function VoiceRecorder({
       media.removeEventListener("devicechange", refresh)
     }
   }, [c.stream])
-  function silencePlayback() {
-    list.current?.querySelectorAll("audio").forEach((a) => a.pause())
-  }
   return (
     <BenchFrame id={id} status={status}>
-      <div className="mx-auto grid max-w-5xl gap-4 p-3 sm:gap-5 sm:p-6 lg:py-9">
+      <div className="@container grid grid-cols-1 gap-4 p-3 sm:gap-5 sm:p-6">
         {modes(locked)}
         <MediaError error={c.error} />
-        <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="grid gap-4 @2xl:grid-cols-[minmax(0,1fr)_clamp(18rem,24%,23rem)]">
           <section
             aria-label="Recorder"
             className="flex min-h-80 min-w-0 flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl bg-[#15151e] py-7 text-white [background-image:radial-gradient(ellipse_at_50%_55%,#33202f,transparent_72%)]"
@@ -148,7 +132,7 @@ export function VoiceRecorder({
                   onClick={() => {
                     if (active) c.stop()
                     else {
-                      silencePlayback()
+                      takes.pause()
                       void c.act("record")
                     }
                   }}
@@ -260,127 +244,8 @@ export function VoiceRecorder({
             </div>
           </section>
         </div>
-        <section ref={list} className="min-w-0 rounded-2xl border bg-card">
-          <header className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4">
-            <h2 className="flex items-center gap-2 text-sm font-semibold">
-              <AudioLines size={18} />
-              Recordings{" "}
-              <span className="rounded-md bg-muted px-2 text-xs leading-5">
-                {takes.length}
-              </span>
-            </h2>
-            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <LockKeyhole size={13} />
-              Download to keep before leaving this page.
-            </p>
-          </header>
-          {takes.length === 0 ? (
-            <div className="p-8 text-center text-sm text-muted-foreground">
-              Your recordings will appear here.
-            </div>
-          ) : (
-            takes.map((t) => (
-              <Recording
-                key={t.id}
-                take={t}
-                locked={locked}
-                discard={() =>
-                  setTakes((prev) => prev.filter((item) => item !== t))
-                }
-              />
-            ))
-          )}
-        </section>
+        <Takes takes={takes} mode="Voice" locked={locked} />
       </div>
     </BenchFrame>
-  )
-}
-function Recording({
-  take,
-  discard,
-  locked,
-}: {
-  take: Take
-  discard: () => void
-  locked: boolean
-}) {
-  const { result: r, id } = take,
-    blob = r.value as Blob,
-    url = useObjectUrl(blob),
-    ext = r.filename.split(".").pop()!,
-    initial = "Recording " + id,
-    [name, setName] = useState(initial),
-    [error, setError] = useState(""),
-    [saving, setSaving] = useState(false),
-    filename = name.trim().replace(/[\\/:*?"<>|]/g, "-") || initial
-  async function wav() {
-    setSaving(true)
-    setError("")
-    try {
-      const pcm = await decodeAudio(blob)
-      downloadResult(
-        new Blob([wavBytes(pcm, "16-bit")], { type: "audio/wav" }),
-        "audio/wav",
-        filename + ".wav",
-      )
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not convert recording.")
-    } finally {
-      setSaving(false)
-    }
-  }
-  return (
-    <div className="grid min-w-0 gap-3 border-b p-4 last:border-0">
-      <div className="flex flex-wrap items-center gap-3">
-        <Input
-          className="w-44 max-w-full"
-          aria-label={"Rename " + initial}
-          value={name}
-          maxLength={120}
-          onChange={(e) => setName(e.target.value)}
-          onBlur={() => setName(filename)}
-        />
-        <span className="text-xs text-muted-foreground">
-          {audioClock(Number(r.metrics?.Duration || 0))} ·{" "}
-          {(blob.size / 1024).toFixed(1)} KB
-        </span>
-        <div className="ml-auto flex flex-wrap items-center gap-2">
-          <Button
-            size="sm"
-            onClick={() => downloadResult(blob, r.mime, filename + "." + ext)}
-          >
-            <Download />
-            Download {ext.toUpperCase()}
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            disabled={saving}
-            onClick={() => void wav()}
-          >
-            {saving ? "Converting…" : "Download WAV"}
-          </Button>
-          <Button
-            size="icon"
-            variant="ghost"
-            aria-label="Discard"
-            title="Discard"
-            onClick={discard}
-          >
-            <Trash2 />
-          </Button>
-        </div>
-      </div>
-      {url && (
-        <audio
-          className="h-10 w-full"
-          aria-label={filename}
-          controls={!locked}
-          src={url}
-          preload="metadata"
-        />
-      )}
-      <MediaError error={error} />
-    </div>
   )
 }
