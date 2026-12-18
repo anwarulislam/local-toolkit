@@ -35,7 +35,7 @@ export async function checkPrivacy(browser: Browser, url: URL) {
         document.querySelector(".bench-stage strong")?.textContent?.split("-")
           .length === 3,
     )
-    await p.getByRole("button", { name: "Secret key", exact: true }).click()
+    await p.getByRole("tab", { name: "Secret key", exact: true }).click()
     await p.getByText("BASE64URL", { exact: true }).waitFor()
   } finally {
     await p.close()

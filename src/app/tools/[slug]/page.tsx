@@ -139,7 +139,13 @@ export default async function Tool({ params }: Props) {
   if (group === "cipher") return <CipherPage id={slug} key={slug} />
   if (group === "base64") return <Base64Page id={slug} key={slug} />
   if (group === "token") return <TokenPage id={slug} key={slug} />
-  if (group === "privacy") return <PrivacyPage id={slug} key={slug} />
+  if (
+    group === "privacy" ||
+    (group === "random" &&
+      slug !== "uuid-generator" &&
+      slug !== "nanoid-generator")
+  )
+    return <PrivacyPage id={slug} key={slug} />
   if (group === "keygen") return <KeygenPage id={slug} key={slug} />
   if (group === "network") return <NetworkPage id={slug} key={slug} />
   if (group === "estimate") return <EstimatePage id={slug} key={slug} />
