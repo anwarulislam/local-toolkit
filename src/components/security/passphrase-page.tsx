@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import { base64, base64urlnopad, hex } from "@scure/base"
 import {
   Binary,
+  Cat,
   BookText,
   Download,
   Eye,
@@ -24,12 +25,15 @@ import { ToolControl } from "../editors/tool-form"
 import { CopyButton } from "../copy-button"
 import { downloadResult } from "../pdf/use-document"
 
+import { CatPassword } from "./cat-password"
+
 const generators = [
   ["Password", "password-generator", LockKeyhole],
   ["Passphrase", "passphrase-generator", BookText],
   ["PIN", "pin-generator", Hash],
   ["Random string", "random-string", Binary],
   ["Secret key", "secret-generator", KeyRound],
+  ["Cat Password", "cat", Cat],
 ] as const
 type Mode = (typeof generators)[number][0]
 function initialMode(id: string): Mode {
@@ -67,21 +71,25 @@ export function PassphrasePage({ id }: { id: string }) {
         >
           <TabsList
             aria-label="Generator"
-            className="data-horizontal:h-auto max-w-full flex-wrap justify-start gap-1 rounded-xl border bg-card p-1"
+            className="data-horizontal:h-auto grid w-full grid-cols-3 @4xl:flex @4xl:w-fit justify-start gap-1 rounded-xl border bg-card p-1"
           >
             {generators.map(([name, , Icon]) => (
               <TabsTrigger
                 key={name}
                 value={name}
-                className="h-9 flex-none px-2 text-xs data-active:bg-secondary @2xl:px-4 @2xl:text-sm"
+                className="h-9 min-w-0 flex-none px-0 text-[11px] data-active:bg-secondary @md:text-xs @4xl:px-3 @5xl:px-4 @5xl:text-sm"
               >
-                <Icon />
+                <Icon className="hidden @md:block" />
                 {name}
               </TabsTrigger>
             ))}
           </TabsList>
           <TabsContent key={mode} value={mode} className="min-w-0">
-            <Generator mode={mode} id={id} />
+            {mode === "Cat Password" ? (
+              <CatPassword />
+            ) : (
+              <Generator mode={mode} id={id} />
+            )}
           </TabsContent>
         </Tabs>
       )}
