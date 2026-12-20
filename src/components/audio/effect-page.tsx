@@ -1,5 +1,6 @@
 "use client"
 import { useState, useMemo, useEffect } from "react"
+import { AudioConverter } from "./converter"
 import { BenchFrame } from "../bench-frame"
 import { describeTool, type Options } from "@/core"
 import {
@@ -31,6 +32,13 @@ type Processed = {
   rate: number
 }
 export function AudioEffectPage({ id }: { id: string }) {
+  return describeTool(id).fields.some((f) => f.key === "format") ? (
+    <AudioConverter id={id} key={id} />
+  ) : (
+    <Effects id={id} />
+  )
+}
+function Effects({ id }: { id: string }) {
   const spec = describeTool(id),
     defaults = useMemo(
       () => Object.fromEntries(spec.fields.map((f) => [f.key, f.initial])),
@@ -156,11 +164,6 @@ export function AudioEffectPage({ id }: { id: string }) {
         />
       ) : (
         <div className="audio-workspace">
-          {id === "audio-converter" && (
-            <small>
-              Choose a sample rate and bit depth to export a WAV file.
-            </small>
-          )}
           <Card className="audio-card">
             <Field>
               <FieldLabel htmlFor="fx-select">Effect</FieldLabel>
