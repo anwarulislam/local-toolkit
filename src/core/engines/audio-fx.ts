@@ -79,6 +79,7 @@ export function applyAudioEffect(a: PCM, o: Options): PCM {
   }
   if (e === 6) {
     const mode = o.channels
+    if (mode === "Mono → stereo") guardSamples(n, 2)
     return {
       rate,
       channels:
@@ -137,6 +138,25 @@ export function applyAudioEffect(a: PCM, o: Options): PCM {
   }
 }
 export const runAudioFx: Engine = async (input, o) => {
+  if (o.format) {
+    const { convertAudio, convertedName } = await import("./audio-convert")
+    const file = input as File
+    const { blob, duration, rate, channels } = await convertAudio(
+      await decodeAudio(file),
+      o,
+    )
+    return {
+      value: blob,
+      mime: blob.type,
+      filename: convertedName(file.name || "audio", o),
+      metrics: {
+        Duration: duration,
+        "Sample rate": rate,
+        Channels: channels,
+        "Output bytes": blob.size,
+      },
+    }
+  }
   const file = input as Blob,
     a = applyAudioEffect(await decodeAudio(file), o),
     value = new Blob([wavBytes(a, String(o.depth))], { type: "audio/wav" })

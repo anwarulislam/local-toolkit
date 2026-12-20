@@ -39,11 +39,17 @@ export const chanModes = [
   ]
 export const audioAccept =
   "audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aif,.aiff,.aac,.opus,.webm"
+export const formats = ["WAV", "MP3", "FLAC", "M4A", "OGG"]
+export const bitrates = ["96", "128", "192", "256", "320"]
+export const layouts = ["Original", "Mono", "Stereo"]
 export const audioFxSpecs: Spec[] = effectIds.map((id, i) => ({
   id,
   input: "file",
   browser: true,
-  accept: audioAccept,
+  accept:
+    id === "audio-converter"
+      ? audioAccept + ",video/*,.mp4,.mov,.mkv"
+      : audioAccept,
   fields: [
     select("effect", "Effect", audioEffects, audioEffects[i]),
     numeric("speed", "Speed (pitch changes too)", 0.25, 4, 0.05, 1.25),
@@ -56,6 +62,14 @@ export const audioFxSpecs: Spec[] = effectIds.map((id, i) => ({
     select("channels", "Channels", chanModes),
     select("rate", "Sample rate", rates),
     select("depth", "WAV bit depth", depths),
+    ...(id === "audio-converter"
+      ? [
+          select("format", "Output format", formats),
+          select("layout", "Output channels", layouts),
+          select("bitrate", "Bitrate (kbps)", bitrates, "192"),
+          numeric("quality", "Vorbis quality", 0, 10, 1, 6),
+        ]
+      : []),
   ],
 }))
 export const effectSuffix = [

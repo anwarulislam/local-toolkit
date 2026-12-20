@@ -84,3 +84,27 @@ test("channel conversion and removal of leading, trailing and interior silence",
     }).channels.length,
   ).toBe(2)
 })
+
+test("audio converter exports playable containers at the selected rate and layout", async () => {
+  const { parseBuffer } = await import("music-metadata")
+  const file = new File([wavBytes(a, "16-bit")], "tone.wav")
+  for (const format of ["MP3", "OGG", "M4A", "FLAC", "WAV"]) {
+    const result = await runTool("audio-converter", file, {
+      format,
+      rate: "48000",
+      layout: "Stereo",
+    })
+    const blob = result.value as Blob
+    expect(result.filename).toBe(
+      format === "WAV" ? "tone-convert.wav" : "tone." + format.toLowerCase(),
+    )
+    const { format: meta } = await parseBuffer(
+      new Uint8Array(await blob.arrayBuffer()),
+      blob.type,
+      { duration: true },
+    )
+    expect(meta.numberOfChannels).toBe(2)
+    expect(meta.sampleRate).toBe(48000)
+    expect(Math.abs(meta.duration! - 1)).toBeLessThan(0.1)
+  }
+})
