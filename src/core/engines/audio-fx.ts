@@ -1,5 +1,5 @@
 import { SoundTouch, SimpleFilter } from "soundtouchjs"
-import { audioEffects, effectSuffix } from "./audio-fx-specs"
+import { audioEffects, effectSuffix, convertedName } from "./audio-fx-specs"
 import {
   decodeAudio,
   guardSamples,
@@ -139,7 +139,7 @@ export function applyAudioEffect(a: PCM, o: Options): PCM {
 }
 export const runAudioFx: Engine = async (input, o) => {
   if (o.format) {
-    const { convertAudio, convertedName } = await import("./audio-convert")
+    const { convertAudio } = await import("./audio-convert")
     const file = input as File
     const { blob, duration, rate, channels } = await convertAudio(
       await decodeAudio(file),

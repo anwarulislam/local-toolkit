@@ -61,6 +61,7 @@ export function suggestTools(files: readonly Descriptor[]) {
     "csv-to-json",
     "word-counter",
     "zip-browser",
+    "audio-converter",
     "file-inspector",
     "zip-create",
   ]
@@ -78,6 +79,7 @@ export function suggestTools(files: readonly Descriptor[]) {
         (s.id !== "file-compare" || files.length === 2) &&
         (s.id !== "duplicate-files" || files.length > 1) &&
         (files.length === 1 ||
+          s.id === "audio-converter" ||
           s.input === "files" ||
           s.input === "text-or-files") &&
         (!s.accept || files.every((f) => accepts(s.accept, f))),

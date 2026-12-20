@@ -28,7 +28,7 @@ const operations = [
   ["ChartColumn", /chart|plot|graph|margin|profit/],
   ["Captions", /caption|subtitle/],
   ["Link2", /link|url/],
-  ["AudioLines", /audio|tone|sound|noise|voice/],
+  ["AudioLines", /audio|tone|sound|noise|voice|^(wav|mp3|flac|m4a|ogg)-to-/],
   ["Film", /video|movie/],
   ["Table2", /csv|row|column|sheet/],
   ["ScanLine", /scan|ocr|qr-|barcode/],

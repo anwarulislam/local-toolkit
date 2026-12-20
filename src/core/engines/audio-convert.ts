@@ -1,6 +1,6 @@
 import type { Options } from "../types"
 import { applyAudioEffect } from "./audio-fx"
-import { audioEffects, effectSuffix } from "./audio-fx-specs"
+import { audioEffects, lossyRates } from "./audio-fx-specs"
 import { seconds, wavBytes, type PCM } from "./pcm"
 
 const block = 16384
@@ -114,9 +114,7 @@ export async function convertAudio(input: PCM, o: Options) {
   if (!lossless && a.channels.length > 2)
     throw new Error("Choose mono to mix more than two channels.")
   const rate =
-    o.rate === "Original" &&
-    !lossless &&
-    ![32000, 44100, 48000].includes(a.rate)
+    o.rate === "Original" && !lossless && !lossyRates.includes(String(a.rate))
       ? "44100"
       : o.rate
   a = applyAudioEffect(a, { effect: audioEffects[7], rate })
@@ -133,19 +131,4 @@ export async function convertAudio(input: PCM, o: Options) {
     rate: a.rate,
     channels: a.channels.length,
   }
-}
-export function convertedName(name: string, o: Options) {
-  const ext = String(o.format).toLowerCase()
-  const suffix = effectSuffix[audioEffects.indexOf(String(o.effect))]
-  const original = name.replace(/\.[^.]+$/, "") || "audio"
-  return (
-    original +
-    (suffix !== "convert" ||
-    name.toLowerCase().endsWith("." + ext) ||
-    ext === "wav"
-      ? "-" + suffix
-      : "") +
-    "." +
-    ext
-  )
 }

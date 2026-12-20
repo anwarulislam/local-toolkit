@@ -6,7 +6,7 @@ import { liveIds } from "../src/core/manifest"
 
 test("catalog has unique tools, valid owners and resolvable memberships", () => {
   const ids = new Set(catalog.tools.map((t) => t.id))
-  expect(ids.size).toBe(549)
+  expect(ids.size).toBe(569)
   expect(catalog.tools.length).toBe(ids.size)
   expect(catalog.collections.map((c) => c.id)).toEqual(categories)
   for (const collection of catalog.collections)
@@ -59,6 +59,7 @@ test("published checklist marks every unique tool against the current manifest",
 
 test("catalog search ranks the task, accepts typos and respects all category memberships", async () => {
   const { searchCatalog } = await import("../src/catalog")
+  expect(searchCatalog("wav to mp3")[0].id).toBe("wav-to-mp3")
   expect(searchCatalog("image resiz")[0].id).toBe("image-resize")
   expect(searchCatalog("word counter")[0].id).toBe("word-counter")
   expect(searchCatalog("pdf-merge")[0].id).toBe("pdf-merge")

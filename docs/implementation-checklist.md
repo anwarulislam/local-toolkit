@@ -1,6 +1,6 @@
 # Local Toolkit implementation checklist
 
-**549 of 549 tools implemented · 0 remaining.**
+**569 of 569 tools implemented · 0 remaining.**
 
 A checked tool has a registered processing engine and a workspace in the static build. An unchecked tool is in the catalog and has no released implementation. Each tool appears once under its owning category, even when several categories link to it. The checkmarks track availability. Browser tests cover the layouts and shared interactions. Manual review of individual options and assistive technology support remains separate.
 
@@ -604,7 +604,7 @@ This collection has no tools of its own.
 
 ### Media
 
-40 of 40 implemented.
+60 of 60 implemented.
 
 - [x] Audio Inspector (`audio-inspector`)
 - [x] Waveform Viewer (`audio-waveform`)
@@ -635,7 +635,27 @@ This collection has no tools of its own.
 - [x] Normalize Audio (`normalize-audio`)
 - [x] Remove Silence (`remove-silence`)
 - [x] Stereo ↔ Mono (`stereo-to-mono`)
-- [x] Audio to WAV Converter (`audio-converter`)
+- [x] Audio Converter (`audio-converter`)
+- [x] WAV to MP3 (`wav-to-mp3`)
+- [x] WAV to FLAC (`wav-to-flac`)
+- [x] WAV to M4A (`wav-to-m4a`)
+- [x] WAV to OGG (`wav-to-ogg`)
+- [x] MP3 to WAV (`mp3-to-wav`)
+- [x] MP3 to FLAC (`mp3-to-flac`)
+- [x] MP3 to M4A (`mp3-to-m4a`)
+- [x] MP3 to OGG (`mp3-to-ogg`)
+- [x] FLAC to WAV (`flac-to-wav`)
+- [x] FLAC to MP3 (`flac-to-mp3`)
+- [x] FLAC to M4A (`flac-to-m4a`)
+- [x] FLAC to OGG (`flac-to-ogg`)
+- [x] M4A to WAV (`m4a-to-wav`)
+- [x] M4A to MP3 (`m4a-to-mp3`)
+- [x] M4A to FLAC (`m4a-to-flac`)
+- [x] M4A to OGG (`m4a-to-ogg`)
+- [x] OGG to WAV (`ogg-to-wav`)
+- [x] OGG to MP3 (`ogg-to-mp3`)
+- [x] OGG to FLAC (`ogg-to-flac`)
+- [x] OGG to M4A (`ogg-to-m4a`)
 - [x] Audio Joiner (`audio-joiner`)
 - [x] Tone Generator (`tone-generator`)
 - [x] White / Pink / Brown Noise (`noise-generator`)

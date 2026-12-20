@@ -1,3 +1,4 @@
+import { audioPairs } from "../src/core/engines/audio-fx-specs"
 import { mkdir } from "node:fs/promises"
 export const categories = [
   "images",
@@ -42,6 +43,29 @@ export async function readPlans() {
     ))
       tools.push({ id: m[1], name: clean(m[2]), summary: clean(m[3]), owner })
   }
+  // Format presets share the converter's implementation and supported codecs.
+  const position = tools.findIndex((t) => t.id === "audio-converter")
+  const media = collections.find((c) => c.id === "media")!
+  Object.assign(tools[position], {
+    name: "Audio Converter",
+    summary:
+      "Convert audio to WAV, MP3, FLAC, M4A or OGG. Change sample rate, channels and quality in batches.",
+  })
+  tools.splice(
+    position + 1,
+    0,
+    ...audioPairs.map(({ id, from, to }) => ({
+      id,
+      name: from + " to " + to,
+      owner: "media",
+      summary: `Convert ${from} files to ${to} in your browser. Preview the result and download individual files or a ZIP.`,
+    })),
+  )
+  media.ids.splice(
+    media.ids.indexOf("audio-converter") + 1,
+    0,
+    ...audioPairs.map((pair) => pair.id),
+  )
   const unique = new Set(tools.map((x) => x.id))
   if (
     unique.size !== tools.length ||
